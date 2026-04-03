@@ -4087,7 +4087,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-404</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Quotation date<br>quotation date</td>
+      <td valign="top">Quotation date</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
