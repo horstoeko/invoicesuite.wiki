@@ -1,5 +1,6 @@
 # Table of Contents
 
+- [Table of Contents](#table-of-contents)
 - [Overview](#overview)
 - [Source of the mapping](#source-of-the-mapping)
 - [How to use this page](#how-to-use-this-page)
@@ -74,9 +75,9 @@ The following table lists all annotated standard BT rules currently found in the
 
 <table>
   <colgroup>
-    <col style="width: 12%;">
-    <col style="width: 14%;">
-    <col style="width: 74%;">
+    <col style="width: 15%;">
+    <col style="width: 15%;">
+    <col style="width: 70%;">
   </colgroup>
   <thead>
     <tr>
@@ -1647,9 +1648,9 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
 
 <table>
   <colgroup>
-    <col style="width: 12%;">
-    <col style="width: 14%;">
-    <col style="width: 74%;">
+    <col style="width: 15%;">
+    <col style="width: 15%;">
+    <col style="width: 70%;">
   </colgroup>
   <thead>
     <tr>
