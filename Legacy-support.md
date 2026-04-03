@@ -36,7 +36,7 @@ This is why the documentation for legacy support always starts from the `horstoe
 - the old `horstoeko/zugferd` package is the historical reference
 - the compatibility layer exists so that old projects can be migrated with less friction
 
-In practical terms, this means that you can install InvoiceSuite and still write code such as:
+In practical terms, this means that you install InvoiceSuite as the replacement package and can still write code such as:
 
 ```php
 use horstoeko\zugferd\ZugferdDocumentBuilder;
@@ -67,6 +67,8 @@ This gives you three major benefits:
 - you can replace the package dependency first
 - you can keep working legacy code alive
 - you can migrate to the native InvoiceSuite API step by step later
+
+Because `horstoeko/invoicesuite` declares a Composer conflict with `horstoeko/zugferd`, both packages are not meant to be installed side by side. The compatibility layer is therefore designed as a **replacement path**, not as a parallel-installation model.
 
 # How the legacy layer works
 
@@ -139,11 +141,13 @@ This means the compatibility layer is broad enough for the usual lifecycle of a 
 
 # Using the legacy API with InvoiceSuite
 
-The main migration entry point is simple: install InvoiceSuite, then keep using the old namespace where that helps.
+The main migration entry point is simple: replace the old package with InvoiceSuite, then keep using the old namespace where that helps.
 
 ```bash
 composer require horstoeko/invoicesuite
 ```
+
+Because the package declares a Composer conflict with `horstoeko/zugferd`, you should not plan for a setup where both packages coexist in the same installation. The intended migration path is to remove the old package dependency and let InvoiceSuite provide the legacy namespace through its built-in compatibility layer.
 
 ## Creating a document with the legacy builder
 
@@ -463,10 +467,13 @@ There is no single correct migration strategy. In practice, three strategies wor
 
 This is the most conservative path.
 
-- replace the old dependency with `horstoeko/invoicesuite`
+- remove the old `horstoeko/zugferd` dependency
+- install `horstoeko/invoicesuite` as the replacement package
 - keep the old `horstoeko\zugferd` namespace in application code
 - keep using legacy builders, readers, settings, validators, and quick descriptors
 - verify the existing business workflows on top of the new core
+
+Because `horstoeko/invoicesuite` declares `horstoeko/zugferd` as a Composer conflict, this replacement is intentionally exclusive. In other words: the migration strategy is **replace first, then stabilize**, not **install both and switch later**.
 
 This is usually the best first step for productive systems.
 
@@ -478,7 +485,7 @@ This is often the most practical medium-term approach.
 - use `getDocumentBuilderInstance()` and `getDocumentReaderInstance()` when you need native InvoiceSuite features
 - migrate new modules directly to `InvoiceSuiteDocumentBuilder`, `InvoiceSuiteDocumentReader`, and provider IDs
 
-This allows old and new styles to coexist while you gradually modernize the codebase.
+Here, “hybrid” means a hybrid **API style inside the same codebase**, not a hybrid Composer installation. The old and new programming models can coexist in your application, while the installed package remains only `horstoeko/invoicesuite`.
 
 ## Strategy 3: full migration to native InvoiceSuite APIs
 
