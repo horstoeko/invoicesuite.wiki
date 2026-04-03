@@ -3,26 +3,46 @@
 <!-- omit in toc -->
 ## Table of contents
 
-- [Overview](#overview)
-- [What this page is about](#what-this-page-is-about)
-- [Important: not every provider supports PDF embedding](#important-not-every-provider-supports-pdf-embedding)
-- [Providers with PDF support](#providers-with-pdf-support)
-- [Providers without PDF support](#providers-without-pdf-support)
-- [How PDF embedding works in InvoiceSuite](#how-pdf-embedding-works-in-invoicesuite)
-- [Step 1: Create the electronic invoice as usual](#step-1-create-the-electronic-invoice-as-usual)
-- [Step 2: Use an existing PDF as the visual document](#step-2-use-an-existing-pdf-as-the-visual-document)
-- [Step 3: Combine the invoice XML and the PDF](#step-3-combine-the-invoice-xml-and-the-pdf)
-- [Complete example](#complete-example)
-- [Creating the PDF document directly from XML content](#creating-the-pdf-document-directly-from-xml-content)
-- [Public methods of `InvoiceSuitePdfDocumentBuilder`](#public-methods-of-invoicesuitepdfdocumentbuilder)
-- [Invoice attachment versus additional attachments](#invoice-attachment-versus-additional-attachments)
-- [Relationship types of the embedded invoice XML](#relationship-types-of-the-embedded-invoice-xml)
-- [Additional attachments in detail](#additional-attachments-in-detail)
-- [Metadata and creator information](#metadata-and-creator-information)
-- [Deterministic output](#deterministic-output)
-- [Attachment pane visibility](#attachment-pane-visibility)
-- [Reading back an embedded invoice from a PDF](#reading-back-an-embedded-invoice-from-a-pdf)
-- [Summary](#summary)
+- [Creating an electronic invoice PDF document](#creating-an-electronic-invoice-pdf-document)
+  - [Overview](#overview)
+  - [What this page is about](#what-this-page-is-about)
+  - [Important: not every provider supports PDF embedding](#important-not-every-provider-supports-pdf-embedding)
+  - [Providers with PDF support](#providers-with-pdf-support)
+    - [Notes](#notes)
+  - [Providers without PDF support](#providers-without-pdf-support)
+  - [How PDF embedding works in InvoiceSuite](#how-pdf-embedding-works-in-invoicesuite)
+    - [Stage 1: Create the XML invoice](#stage-1-create-the-xml-invoice)
+    - [Stage 2: Embed the XML into a PDF](#stage-2-embed-the-xml-into-a-pdf)
+  - [Step 1: Create the electronic invoice as usual](#step-1-create-the-electronic-invoice-as-usual)
+  - [Step 2: Use an existing PDF as the visual document](#step-2-use-an-existing-pdf-as-the-visual-document)
+  - [Step 3: Combine the invoice XML and the PDF](#step-3-combine-the-invoice-xml-and-the-pdf)
+  - [Complete example](#complete-example)
+  - [Creating the PDF document directly from XML content](#creating-the-pdf-document-directly-from-xml-content)
+  - [Public methods of `InvoiceSuitePdfDocumentBuilder`](#public-methods-of-invoicesuitepdfdocumentbuilder)
+    - [Factory methods](#factory-methods)
+    - [Output methods](#output-methods)
+    - [Creator metadata methods](#creator-metadata-methods)
+    - [Invoice attachment relationship methods](#invoice-attachment-relationship-methods)
+    - [Additional attachment methods](#additional-attachment-methods)
+    - [Deterministic mode methods](#deterministic-mode-methods)
+    - [PDF meta information methods](#pdf-meta-information-methods)
+    - [Attachment pane visibility methods](#attachment-pane-visibility-methods)
+  - [Invoice attachment versus additional attachments](#invoice-attachment-versus-additional-attachments)
+    - [1. The invoice attachment](#1-the-invoice-attachment)
+    - [2. Additional attachments](#2-additional-attachments)
+  - [Relationship types of the embedded invoice XML](#relationship-types-of-the-embedded-invoice-xml)
+  - [Additional attachments in detail](#additional-attachments-in-detail)
+    - [What additional attachments are for](#what-additional-attachments-are-for)
+    - [Add an additional file from disk](#add-an-additional-file-from-disk)
+    - [Add an additional file from content](#add-an-additional-file-from-content)
+    - [Relationship types for additional attachments](#relationship-types-for-additional-attachments)
+    - [Filename and MIME type handling](#filename-and-mime-type-handling)
+    - [Inspect queued additional attachments](#inspect-queued-additional-attachments)
+  - [Metadata and creator information](#metadata-and-creator-information)
+  - [Deterministic output](#deterministic-output)
+  - [Attachment pane visibility](#attachment-pane-visibility)
+  - [Reading back an embedded invoice from a PDF](#reading-back-an-embedded-invoice-from-a-pdf)
+  - [Summary](#summary)
 
 ## Overview
 
@@ -37,7 +57,6 @@ into a single file.
 
 In InvoiceSuite, this is handled by `InvoiceSuitePdfDocumentBuilder`.
 
----
 
 ## What this page is about
 
@@ -51,7 +70,6 @@ This page explains how to:
 
 The important point is that InvoiceSuite does **not** generate the visual PDF invoice layout itself in this step. Instead, it takes an **existing PDF** and adds the XML invoice as an embedded attachment.
 
----
 
 ## Important: not every provider supports PDF embedding
 
@@ -70,7 +88,6 @@ A provider is considered PDF-capable only if it defines all of the following:
 
 So before creating a PDF-embedded invoice, always make sure that the provider you selected actually supports PDF.
 
----
 
 ## Providers with PDF support
 
@@ -104,7 +121,6 @@ Its default invoice XML attachment filename is also:
 
 - `xrechnung.xml`
 
----
 
 ## Providers without PDF support
 
@@ -118,7 +134,6 @@ In the current codebase, the following providers do **not** support PDF embeddin
 
 If you try to build a PDF-embedded invoice for one of these providers, the required PDF configuration is not available.
 
----
 
 ## How PDF embedding works in InvoiceSuite
 
@@ -149,7 +164,6 @@ InvoiceSuitePdfDocumentBuilder
 
 This means the XML invoice remains the authoritative structured invoice document, while the PDF serves as the human-readable representation.
 
----
 
 ## Step 1: Create the electronic invoice as usual
 
@@ -196,7 +210,6 @@ $documentBuilder->setDocumentSummation(
 
 At this point, you have a normal electronic invoice builder. Nothing PDF-specific has happened yet.
 
----
 
 ## Step 2: Use an existing PDF as the visual document
 
@@ -213,7 +226,6 @@ In practice, this means you usually have:
 - one system or process that creates the invoice PDF layout
 - InvoiceSuite adding the structured invoice XML afterwards
 
----
 
 ## Step 3: Combine the invoice XML and the PDF
 
@@ -235,7 +247,6 @@ $pdfBuilder->generatePdfDocumentAndSaveToFile(__DIR__ . '/invoice-with-xml.pdf')
 
 This creates a new PDF that contains the electronic invoice XML as an embedded attachment.
 
----
 
 ## Complete example
 
@@ -314,7 +325,6 @@ $pdfBuilder
 
 This example is deliberately simple. In a real application, you would usually build the invoice data more completely before embedding it into the PDF.
 
----
 
 ## Creating the PDF document directly from XML content
 
@@ -346,7 +356,6 @@ $pdfBuilder = InvoiceSuitePdfDocumentBuilder::createFromDocumentContentAndPdfCon
 
 This is especially useful in service-oriented or API-driven applications where files are not necessarily stored on disk.
 
----
 
 ## Public methods of `InvoiceSuitePdfDocumentBuilder`
 
@@ -430,7 +439,6 @@ These are advanced methods that let you influence the generated PDF metadata mor
 
 These methods control whether the PDF viewer should open with the attachments pane visible.
 
----
 
 ## Invoice attachment versus additional attachments
 
@@ -478,7 +486,6 @@ Examples:
 
 This distinction matters because the XML invoice and the additional attachments have different semantics, different default relationship types, and different filename rules.
 
----
 
 ## Relationship types of the embedded invoice XML
 
@@ -508,7 +515,6 @@ In the PDF constructor base class, the default relationship type for the invoice
 
 That default makes sense for hybrid invoices because the XML and the visual PDF are typically two representations of the same invoice content.
 
----
 
 ## Additional attachments in detail
 
@@ -603,7 +609,6 @@ $attachments = $pdfBuilder->getaddAdditionalDocument();
 
 Each entry contains the attachment content, filename, display name, relationship type, and MIME type.
 
----
 
 ## Metadata and creator information
 
@@ -626,7 +631,6 @@ For advanced scenarios, you can also customize metadata templates for:
 
 or use a metadata callback if you need central control over the generated meta information.
 
----
 
 ## Deterministic output
 
@@ -640,7 +644,6 @@ $pdfBuilder->setDeterministicModeToEnabled();
 
 If you do not need deterministic output, you can simply ignore this feature.
 
----
 
 ## Attachment pane visibility
 
@@ -660,7 +663,6 @@ $pdfBuilder->setAttachmentPaneVisibility(false);
 
 This affects viewer behavior only. It does not change the embedded invoice XML or the additional attachments themselves.
 
----
 
 ## Reading back an embedded invoice from a PDF
 
@@ -688,7 +690,6 @@ $otherAttachments = $pdfReader->getAdditionalDocumentAttachments();
 
 This is particularly helpful for validation, ingestion, or archive scenarios.
 
----
 
 ## Summary
 

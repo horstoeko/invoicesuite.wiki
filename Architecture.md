@@ -80,7 +80,6 @@ On top of that, the library provides additional building blocks for:
 - **Visualization**
 - **Legacy compatibility**
 
----
 
 ## Architecture at a glance
 
@@ -118,7 +117,6 @@ DTO Layer
     └── neutral, cross-format invoice model
 ```
 
----
 
 ## Core principle
 
@@ -138,7 +136,6 @@ This allows application code to always work with the same central classes, regar
 
 The public API stays stable, while all format-specific behavior is encapsulated inside providers and their readers/builders.
 
----
 
 ## The central idea: the provider concept
 
@@ -191,7 +188,6 @@ $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii')
 So the library does not guess or auto-detect the target format during document creation.
 When writing, the application explicitly decides **which target format** should be produced.
 
----
 
 ## Reader and builder as format-neutral facades
 
@@ -242,7 +238,6 @@ This has two major benefits:
 - the library exposes a **unified entry point**
 - the actual business logic remains **encapsulated per format**
 
----
 
 ## Automatic provider discovery
 
@@ -262,7 +257,6 @@ The process is:
 This is an important part of the extensibility story:
 New formats are integrated by adding a new provider, not by extending a central switch statement.
 
----
 
 ## How a document format is recognized
 
@@ -292,7 +286,6 @@ Depending on the format, a provider may use different criteria:
 This means the recognition logic lives exactly where it belongs:
 **inside the format definition itself**.
 
----
 
 ## Anatomy of a provider
 
@@ -410,7 +403,6 @@ It allows a provider to store all format- or profile-relevant constants, such as
 
 This keeps the business logic flexible and avoids duplicating constants across multiple classes.
 
----
 
 ## Reader and builder per provider
 
@@ -434,7 +426,6 @@ A concrete builder is responsible for:
 - creating a document from a DTO
 - serializing the result again
 
----
 
 ## Serializer and root object
 
@@ -462,7 +453,6 @@ The serializer configuration is also defined by the provider:
 
 This allows each format to bring its own clean serialization setup.
 
----
 
 ## DTO layer as a neutral exchange model
 
@@ -516,7 +506,6 @@ This enables common scenarios such as:
 - building a document without directly working on UBL or CII classes
 - reusing the same business data for multiple output formats
 
----
 
 ## Cross-format conversion
 
@@ -546,7 +535,6 @@ In addition, the facades offer convenience methods such as:
 
 This underlines that reader and builder are two views of the same architectural model.
 
----
 
 ## Current provider families
 
@@ -585,7 +573,6 @@ This shows that XRechnung is not treated as one monolithic format, but according
 
 - `fatturapa`
 
----
 
 ## PDF layer
 
@@ -620,7 +607,6 @@ The rules for this are again defined by the provider, for example:
 
 This means the PDF logic is not global either. It is described per format.
 
----
 
 ## Validation
 
@@ -643,7 +629,6 @@ KoSIT validation is a separate rule-based validation layer and is especially rel
 The important point is:
 The provider remains the authoritative source for identifying the document format and its technical capabilities.
 
----
 
 ## Visualization
 
@@ -656,7 +641,6 @@ It is not part of the core format definition, but a convenience layer built on t
 
 So visualization builds on the document architecture, but does not replace it.
 
----
 
 ## Legacy compatibility
 
@@ -670,7 +654,6 @@ Architecturally, this matters because it allows:
 
 The compatibility layer therefore acts as an adapter around the new core.
 
----
 
 ## Why this architecture was chosen
 
@@ -708,7 +691,6 @@ The DTO layer enables cross-format processing without coupling application code 
 
 Recognition, serialization, PDF behavior, and validation are described in the provider and its surrounding classes, not in one global special-case implementation.
 
----
 
 ## Summary
 
