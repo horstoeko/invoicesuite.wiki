@@ -72,521 +72,3098 @@ You will also notice that some BT rules point to more than one method. This usua
 
 The following table lists all annotated standard BT rules currently found in the codebase.
 
-| BT rule | Profile | Description | Class::method(s) |
-|---|---|---|---|
-| `BT-1` | MINIMUM | The document no issued by the seller | `InvoiceSuiteZfFxProviderBuilder::setDocumentNo()` |
-| `BT-2-00` | MINIMUM | Date of the document. The date when the document was issued by the seller | `InvoiceSuiteZfFxProviderBuilder::setDocumentDate()` |
-| `BT-3` | MINIMUM | The type of the document | `InvoiceSuiteZfFxProviderBuilder::setDocumentType()` |
-| `BT-5` | MINIMUM | Code for the invoice currency | `InvoiceSuiteZfFxProviderBuilder::setDocumentCurrency()` |
-| `BT-6` | BASIC WL | Code for the tax currency | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxCurrency()` |
-| `BT-7-00` | EN 16931 | Date on which tax is due | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-8` | BASIC WL | Code for the date on which tax is due | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-9` | BASIC WL | Date by which payment is due | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentTerm()` |
-| `BT-10` | MINIMUM | An identifier assigned by the buyer and used for internal routing | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerReference()` |
-| `BT-11` | EN 16931 | Project number | `InvoiceSuiteZfFxProviderBuilder::setDocumentProjectReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProjectReference()` |
-| `BT-11-0` | EN 16931 | Project name | `InvoiceSuiteZfFxProviderBuilder::setDocumentProjectReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProjectReference()` |
-| `BT-12` | BASIC WL | Contract number | `InvoiceSuiteZfFxProviderBuilder::setDocumentContractReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentContractReference()` |
-| `BT-13` | MINIMUM | Buyers's order number | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerOrderReference()` |
-| `BT-14` | EN 16931 | Seller's order confirmation number | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerOrderReference()` |
-| `BT-15` | EN 16931 | Receipt notification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentReceivingAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentReceivingAdviceReference()` |
-| `BT-16` | BASIC WL | Shipping notification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentDespatchAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentDespatchAdviceReference()` |
-| `BT-17` | EN 16931 | Additional document number | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-17-0` | EN 16931 | Additional document type code | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-18` | EN 16931 | Additional document number | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-18-0` | EN 16931 | Additional document type code | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-18-1` | EN 16931 | Additional document reference-type code | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-19` | BASIC WL | Posting reference of the byuer | `InvoiceSuiteZfFxProviderBuilder::setDocumentPostingReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPostingReference()` |
-| `BT-20` | _BASIC WL | Text description of the payment terms | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentTerm()` |
-| `BT-20-1` | BASIC WL | Switch that indicates whether the following data refer to an surcharge or a discount, true means that this an charge | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-21` | BASIC WL | Qualification of the free text for the invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentNote()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentNote()` |
-| `BT-21-1` | BASIC WL | Switch that indicates whether the following data refer to an surcharge or a discount, true means that this an charge | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-22` | BASIC WL | Free text containing unstructured information that is relevant to the invoice as a whole | `InvoiceSuiteZfFxProviderBuilder::setDocumentNote()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentNote()` |
-| `BT-25` | BASIC WL | Identification of an invoice previously sent | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()` |
-| `BT-26` | BASIC WL | Date of the previous invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()` |
-| `BT-27` | MINIMUM | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerName()` |
-| `BT-28` | BASIC WL | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerLegalOrganisation()` |
-| `BT-29` | BASIC WL | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerId()` |
-| `BT-29-0` | BASIC WL | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerGlobalId()` |
-| `BT-29-1` | BASIC WL | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerGlobalId()` |
-| `BT-30` | MINIMUM | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerLegalOrganisation()` |
-| `BT-30-1` | MINIMUM | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerLegalOrganisation()` |
-| `BT-31` | MINIMUM | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()` |
-| `BT-31-0` | MINIMUM | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()` |
-| `BT-32` | MINIMUM | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()` |
-| `BT-32-0` | MINIMUM | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()` |
-| `BT-34` | BASIC WL | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerCommunication()` |
-| `BT-34-1` | BASIC WL | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerCommunication()` |
-| `BT-35` | BASIC WL | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-36` | BASIC WL | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-37` | BASIC WL | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-38` | BASIC WL | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-39` | BASIC WL | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-40` | MINIMUM | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-41` | EN 16931 | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()` |
-| `BT-41-0` | EN 16931 | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()` |
-| `BT-42` | EN 16931 | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()` |
-| `BT-43` | EN 16931 | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()` |
-| `BT-44` | MINIMUM | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerName()` |
-| `BT-45` | EN 16931 | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerLegalOrganisation()` |
-| `BT-46` | BASIC WL | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerId()` |
-| `BT-46-0` | BASIC WL | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerGlobalId()` |
-| `BT-46-1` | BASIC WL | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerGlobalId()` |
-| `BT-47` | MINIMUM | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerLegalOrganisation()` |
-| `BT-47-1` | MINIMUM | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerLegalOrganisation()` |
-| `BT-48` | BASIC WL | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerTaxRegistration()` |
-| `BT-48-0` | BASIC WL | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerTaxRegistration()` |
-| `BT-49` | BASIC WL | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerCommunication()` |
-| `BT-49-1` | BASIC WL | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerCommunication()` |
-| `BT-50` | BASIC WL | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-51` | BASIC WL | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-52` | BASIC WL | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-53` | BASIC WL | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-54` | BASIC WL | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-55` | BASIC WL | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-56` | EN 16931 | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()` |
-| `BT-56-0` | EN 16931 | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()` |
-| `BT-57` | EN 16931 | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()` |
-| `BT-58` | EN 16931 | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()` |
-| `BT-59` | BASIC WL | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeName()` |
-| `BT-60` | BASIC WL | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeId()` |
-| `BT-60-0` | BASIC WL | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeGlobalId()` |
-| `BT-60-1` | BASIC WL | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeGlobalId()` |
-| `BT-61` | BASIC WL | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeLegalOrganisation()` |
-| `BT-61-1` | BASIC WL | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeLegalOrganisation()` |
-| `BT-62` | BASIC WL | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeName()` |
-| `BT-63` | BASIC WL | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeTaxRegistration()` |
-| `BT-63-0` | BASIC WL | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeTaxRegistration()` |
-| `BT-64` | BASIC WL | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-65` | BASIC WL | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-66` | BASIC WL | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-67` | BASIC WL | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-68` | BASIC WL | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-69` | BASIC WL | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-70` | BASIC WL | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToName()` |
-| `BT-71` | BASIC WL | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToId()` |
-| `BT-71-0` | BASIC WL | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToGlobalId()` |
-| `BT-71-1` | BASIC WL | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToGlobalId()` |
-| `BT-72` | BASIC WL | Actual delivery date | `InvoiceSuiteZfFxProviderBuilder::setDocumentSupplyChainEvent()` |
-| `BT-73` | BASIC WL | Start of the billing period | `InvoiceSuiteZfFxProviderBuilder::setDocumentBillingPeriod()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBillingPeriod()` |
-| `BT-74` | BASIC WL | End of the billing period | `InvoiceSuiteZfFxProviderBuilder::setDocumentBillingPeriod()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBillingPeriod()` |
-| `BT-75` | BASIC WL | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
-| `BT-76` | BASIC WL | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
-| `BT-77` | BASIC WL | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
-| `BT-78` | BASIC WL | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
-| `BT-79` | BASIC WL | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
-| `BT-80` | BASIC WL | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
-| `BT-81` | BASIC WL | Expected or used means of payment expressed as a code | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()` |
-| `BT-82` | EN 16931 | Expected or used means of payment expressed in text form | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()` |
-| `BT-83` | BASIC WL | Text value used to link the payment to the invoice issued by the seller<br>A text value used to link the payment to the invoice issued by the seller | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentReference()` |
-| `BT-84` | BASIC WL | Payment account identifier | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()` |
-| `BT-84-0` | BASIC WL | National account number (not for SEPA) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()` |
-| `BT-85` | EN 16931 | Name of the payment account | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()` |
-| `BT-86` | EN 16931 | Identifier of the payment service provider | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()` |
-| `BT-87` | EN 16931 | Primary account number (PAN) of the payment card | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsPaymentCard()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsPaymentCard()` |
-| `BT-88` | EN 16931 | Name of the payment card holder | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsPaymentCard()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsPaymentCard()` |
-| `BT-89` | BASIC WL | Identification of the mandate reference | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentTerm()` |
-| `BT-90` | BASIC WL | Creditor identifier | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentCreditorReferenceID()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentCreditorReferenceID()` |
-| `BT-91` | BASIC WL | Identifier of the account to be debited | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitNoSepa()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitNoSepa()` |
-| `BT-92` | BASIC WL | Amount of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-93` | BASIC WL | The base amount that may be used in conjunction with the percentage of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-94` | BASIC WL | Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20 | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-95` | BASIC WL | Coded description of the tax category | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-95-0` | BASIC WL | Coded description of the tax type | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-96` | BASIC WL | Tax Rate (Percentage) | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-97` | BASIC WL | Reason given as a code for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-98` | BASIC WL | Reason given in text form for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-99` | BASIC WL | Amount of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-100` | BASIC WL | The base amount that may be used in conjunction with the percentage of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-101` | BASIC WL | Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20 | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-104` | BASIC WL | Reason given as a code for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-105` | BASIC WL | Reason given in text form for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()` |
-| `BT-106` | BASIC WL | Sum of the net amounts of all invoice lines | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-107` | BASIC WL | Sum of the discounts | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-108` | BASIC WL | Sum of the charges | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-109` | MINIMUM | Total invoice amount excluding sales tax | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-110` | MINIMUM | Total amount of the invoice sales tax (in the invoice currency) | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-111` | BASIC WL | Total amount of the invoice sales tax (in the ledger currency) | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-112` | MINIMUM | Total invoice amount including sales tax | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-113` | BASIC WL | Prepayment amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-114` | EN16931 | Rounding amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-115` | MINIMUM | Payment amount due | `InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()` |
-| `BT-116` | BASIC WL | Tax base amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-117` | BASIC WL | Tax total amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-118` | BASIC WL | Coded description of the tax category | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-118-0` | BASIC WL | Coded description of the tax type | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-119` | BASIC WL | Tax Rate (Percentage) | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-120` | BASIC WL | Reason for tax exemption (free text) | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-121` | BASIC WL | Reason for tax exemption (Code) | `InvoiceSuiteZfFxProviderBuilder::setDocumentTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTax()` |
-| `BT-122` | EN 16931 | Additional document number | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-122-0` | EN 16931 | Additional document type code | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-123` | EN 16931 | Additional document description | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-125` | EN 16931 | Additional document attachment | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-126` | BASIC | Identification of the position | `InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()` |
-| `BT-127` | BASIC | Text that contains unstructured information that is relevant to the invoice item | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNote()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionNote()` |
-| `BT-128` | EN 16931 | Object identification at the level on position-level | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalObjectReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalObjectReference()` |
-| `BT-128-0` | EN 16931 | Labelling of the object identifier | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalObjectReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalObjectReference()` |
-| `BT-128-1` | EN 16931 | Schema identifier, Type of identifier for an item on which the invoice item is based | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalObjectReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalObjectReference()` |
-| `BT-129` | BASIC | Invoiced quantity | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-130` | BASIC | Invoiced quantity unit | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-131` | BASIC | Net amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()` |
-| `BT-132` | EN 16931 | Buyer's order confirmation line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBuyerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionBuyerOrderReference()` |
-| `BT-133` | EN 16931 | Posting reference of the byuer | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionPostingReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionPostingReference()` |
-| `BT-134` | BASIC | Start of the billing period | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBillingPeriod()` |
-| `BT-135` | BASIC | End of the billing period | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBillingPeriod()` |
-| `BT-136` | BASIC | Amount of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-137` | EN 16931 | The base amount that may be used in conjunction with the percentage of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-138` | EN 16931 | Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20 | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-139` | BASIC | Reason given in text form for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-140` | BASIC | Reason given as a code for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-141` | BASIC | Amount of the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-144` | BASIC | Reason given in text form for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-145` | BASIC | Reason given as a code for the surcharge or discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()` |
-| `BT-146` | BASIC | Unit price excluding sales tax after deduction of the discount on the item price | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPrice()` |
-| `BT-147` | BASIC | Discount amount or charge amount on the item price | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()` |
-| `BT-147-02` | BASIC | Switch for charge/discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()` |
-| `BT-148` | BASIC | Unit price excluding sales tax before deduction of the discount on the item price | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()` |
-| `BT-149` | BASIC | Number of item units for which the price applies | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPrice()` |
-| `BT-149-1` | BASIC | Number of item units for which the price applies | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()` |
-| `BT-150` | BASIC | Unit code of the number of item units for which the price applies | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPrice()` |
-| `BT-150-1` | BASIC | Unit code of the number of item units for which the price applies | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()` |
-| `BT-151` | BASIC | Coded description of the tax category | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()` |
-| `BT-151-0` | BASIC | Coded description of the tax type | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()` |
-| `BT-152` | BASIC | Tax Rate (Percentage) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()` |
-| `BT-153` | BASIC | Name of the product (product name) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-154` | EN 16931 | Product description of the item, the item description makes it possible to describe the item | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-155` | EN 16931 | Identifier assigned to the product by the seller | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-156` | EN 16931 | Identifier assigned to the product by the buyer | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-157` | BASIC | Product global id | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-157-1` | BASIC | Type of the product global id | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-158` | EN 16931 | Classification identifier | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()` |
-| `BT-158-1` | EN 16931 | Identifier for the identification scheme of the item classification | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()` |
-| `BT-158-2` | EN 16931 | Version of the identification scheme | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()` |
-| `BT-159` | EN 16931 | Code indicating the country the goods came from | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-160` | EN 16931 | Name of the attribute or characteristic ("Colour") | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()` |
-| `BT-161` | EN 16931 | Value of the attribute or characteristic ("Red") | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()` |
-| `BT-162` | BASIC WL | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()` |
-| `BT-163` | BASIC WL | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()` |
-| `BT-164` | BASIC WL | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()` |
-| `BT-165` | BASIC WL | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()` |
+<table>
+  <colgroup>
+    <col style="width: 10%;">
+    <col style="width: 12%;">
+    <col style="width: 58%;">
+    <col style="width: 20%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th align="left">BT rule</th>
+      <th align="left">Profile</th>
+      <th align="left">Description</th>
+      <th align="left">Class::method(s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top"><code>BT-1</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">The document no issued by the seller</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentNo()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-2-00</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Date of the document. The date when the document was issued by the seller</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDate()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-3</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">The type of the document</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentType()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-5</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Code for the invoice currency</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentCurrency()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-6</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Code for the tax currency</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxCurrency()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-7-00</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Date on which tax is due</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-8</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Code for the date on which tax is due</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-9</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Date by which payment is due</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-10</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">An identifier assigned by the buyer and used for internal routing</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-11</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Project number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProjectReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProjectReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-11-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Project name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProjectReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProjectReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-12</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Contract number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentContractReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-13</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Buyers's order number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-14</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Seller's order confirmation number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-15</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Receipt notification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentReceivingAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentReceivingAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-16</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Shipping notification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDespatchAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentDespatchAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-17</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-17-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document type code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-18</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-18-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document type code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-18-1</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document reference-type code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-19</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Posting reference of the byuer</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPostingReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPostingReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-20</code></td>
+      <td valign="top">_BASIC WL</td>
+      <td valign="top">Text description of the payment terms</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-20-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Switch that indicates whether the following data refer to an surcharge or a discount, true means that this an charge</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-21</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Qualification of the free text for the invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentNote()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentNote()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-21-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Switch that indicates whether the following data refer to an surcharge or a discount, true means that this an charge</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-22</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Free text containing unstructured information that is relevant to the invoice as a whole</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentNote()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentNote()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-25</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Identification of an invoice previously sent</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-26</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Date of the previous invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-27</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-28</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-29</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-29-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-29-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-30</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-30-1</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-31</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-31-0</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-32</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-32-0</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-34</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-34-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-35</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-36</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-37</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-38</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-39</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-40</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-41</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-41-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-42</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-43</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-44</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-45</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-46</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-46-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-46-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-47</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-47-1</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-48</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-48-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-49</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-49-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-50</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-51</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-52</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-53</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-54</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-55</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-56</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-56-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-57</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-58</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-59</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-60</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-60-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-60-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-61</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-61-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-62</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-63</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-63-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-64</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-65</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-66</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-67</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-68</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-69</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-70</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-71</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-71-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-71-1</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-72</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Actual delivery date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSupplyChainEvent()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-73</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Start of the billing period</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBillingPeriod()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBillingPeriod()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-74</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">End of the billing period</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBillingPeriod()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBillingPeriod()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-75</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-76</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-77</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-78</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-79</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-80</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-81</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Expected or used means of payment expressed as a code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-82</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Expected or used means of payment expressed in text form</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-83</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Text value used to link the payment to the invoice issued by the seller<br>A text value used to link the payment to the invoice issued by the seller</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-84</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Payment account identifier</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-84-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">National account number (not for SEPA)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-85</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of the payment account</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-86</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Identifier of the payment service provider</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-87</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Primary account number (PAN) of the payment card</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsPaymentCard()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsPaymentCard()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-88</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of the payment card holder</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsPaymentCard()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsPaymentCard()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-89</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Identification of the mandate reference</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-90</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Creditor identifier</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentCreditorReferenceID()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentCreditorReferenceID()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-91</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Identifier of the account to be debited</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitNoSepa()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-92</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Amount of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-93</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The base amount that may be used in conjunction with the percentage of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-94</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-95</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Coded description of the tax category</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-95-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Coded description of the tax type</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-96</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Tax Rate (Percentage)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-97</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Reason given as a code for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-98</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Reason given in text form for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-99</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Amount of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-100</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">The base amount that may be used in conjunction with the percentage of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-101</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-104</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Reason given as a code for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-105</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Reason given in text form for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-106</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Sum of the net amounts of all invoice lines</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-107</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Sum of the discounts</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-108</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Sum of the charges</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-109</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Total invoice amount excluding sales tax</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-110</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Total amount of the invoice sales tax (in the invoice currency)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-111</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Total amount of the invoice sales tax (in the ledger currency)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-112</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Total invoice amount including sales tax</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-113</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Prepayment amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-114</code></td>
+      <td valign="top">EN16931</td>
+      <td valign="top">Rounding amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-115</code></td>
+      <td valign="top">MINIMUM</td>
+      <td valign="top">Payment amount due</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-116</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Tax base amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-117</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Tax total amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-118</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Coded description of the tax category</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-118-0</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Coded description of the tax type</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-119</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Tax Rate (Percentage)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-120</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Reason for tax exemption (free text)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-121</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Reason for tax exemption (Code)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-122</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-122-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document type code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-123</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document description</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-125</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Additional document attachment</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-126</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Identification of the position</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-127</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Text that contains unstructured information that is relevant to the invoice item</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNote()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionNote()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-128</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Object identification at the level on position-level</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalObjectReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalObjectReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-128-0</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Labelling of the object identifier</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalObjectReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalObjectReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-128-1</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Schema identifier, Type of identifier for an item on which the invoice item is based</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalObjectReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalObjectReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-129</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Invoiced quantity</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-130</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Invoiced quantity unit</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-131</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Net amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-132</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Buyer's order confirmation line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBuyerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionBuyerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-133</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Posting reference of the byuer</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionPostingReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionPostingReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-134</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Start of the billing period</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBillingPeriod()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-135</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">End of the billing period</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBillingPeriod()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-136</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Amount of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-137</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">The base amount that may be used in conjunction with the percentage of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-138</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-139</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Reason given in text form for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-140</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Reason given as a code for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-141</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Amount of the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-144</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Reason given in text form for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-145</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Reason given as a code for the surcharge or discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-146</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Unit price excluding sales tax after deduction of the discount on the item price</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPrice()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-147</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Discount amount or charge amount on the item price</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-147-02</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Switch for charge/discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-148</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Unit price excluding sales tax before deduction of the discount on the item price</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-149</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Number of item units for which the price applies</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPrice()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-149-1</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Number of item units for which the price applies</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-150</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Unit code of the number of item units for which the price applies</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPrice()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-150-1</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Unit code of the number of item units for which the price applies</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-151</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Coded description of the tax category</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-151-0</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Coded description of the tax type</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-152</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Tax Rate (Percentage)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-153</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Name of the product (product name)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-154</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Product description of the item, the item description makes it possible to describe the item</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-155</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Identifier assigned to the product by the seller</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-156</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Identifier assigned to the product by the buyer</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-157</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Product global id</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-157-1</code></td>
+      <td valign="top">BASIC</td>
+      <td valign="top">Type of the product global id</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-158</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Classification identifier</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-158-1</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Identifier for the identification scheme of the item classification</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-158-2</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Version of the identification scheme</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-159</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Code indicating the country the goods came from</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-160</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Name of the attribute or characteristic ("Colour")</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-161</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Value of the attribute or characteristic ("Red")</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-162</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-163</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-164</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-165</code></td>
+      <td valign="top">BASIC WL</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+  </tbody>
+</table>
 
 # Extended BT rules
 
 The following table lists all annotated `BT-X-*` rules currently found in the codebase. These are extension-level annotations used by the Factur-X / ZUGFeRD builder layer.
 
-| BT rule | Profile | Description | Class::method(s) |
-|---|---|---|---|
-| `BT-X-1-00` | EXTENDED | Indicates that the document is a copy | `InvoiceSuiteZfFxProviderBuilder::setDocumentIsCopy()` |
-| `BT-X-2` | EXTENDED | The documenttype as free text | `InvoiceSuiteZfFxProviderBuilder::setDocumentDescription()` |
-| `BT-X-3-00` | EXTENDED | Indicates that the document is a test | `InvoiceSuiteZfFxProviderBuilder::setDocumentIsTest()` |
-| `BT-X-4` | EXTENDED | Language indicator. The language code in which the document was written | `InvoiceSuiteZfFxProviderBuilder::setDocumentLanguage()` |
-| `BT-X-5` | EXTENDED | Code to classify the content of the free text of the invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentNote()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentNote()` |
-| `BT-X-6-000` | EXTENDED | Contractual due date of the document | `InvoiceSuiteZfFxProviderBuilder::setDocumentCompleteDate()` |
-| `BT-X-7` | EXTENDED | Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included | `InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()` |
-| `BT-X-8` | EXTENDED | Type to specify whether the invoice line is | `InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()` |
-| `BT-X-9` | EXTENDED | Code to classify the content of the free text of the invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNote()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionNote()` |
-| `BT-X-10` | EXTENDED | Code for qualifying the free text for the invoice item | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNote()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionNote()` |
-| `BT-X-11` | EXTENDED | Type (Code) of product characteristic | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()` |
-| `BT-X-12` | EXTENDED | Value of the characteristic (numerical measured) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()` |
-| `BT-X-12-0` | EXTENDED | Unit of value of the characteristic | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()` |
-| `BT-X-15` | EXTENDED | Product global id | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-15-1` | EXTENDED | Type of the product global id | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-16` | EXTENDED | Identifier assigned to the product by the seller | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-17` | EXTENDED | Identifier assigned to the product by the buyer | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-18` | EXTENDED | Name of the product (product name) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-19` | EXTENDED | Product description of the item, the item description makes it possible to describe the item | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-20` | EXTENDED | Quantity Quantity of the referenced product contained | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-20-1` | EXTENDED | Unit code of the quantity of the referenced product contained | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-21` | EXTENDED | Buyer's order confirmation number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBuyerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionBuyerOrderReference()` |
-| `BT-X-22` | EXTENDED | Buyer's order confirmation date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBuyerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionBuyerOrderReference()` |
-| `BT-X-24` | EXTENDED | Buyer's order confirmation number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()` |
-| `BT-X-25` | EXTENDED | Buyer's order confirmation line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()` |
-| `BT-X-26` | EXTENDED | Contract date<br>Buyer's order confirmation date | `InvoiceSuiteZfFxProviderBuilder::setDocumentContractReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentContractReference()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()` |
-| `BT-X-27` | EXTENDED | Additional document number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-29` | EXTENDED | Additional document line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-30` | EXTENDED | Additional document type code | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-31` | EXTENDED | Additional document attachment | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-32` | EXTENDED | Additional document reference-type code | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-33` | EXTENDED | Additional document date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-34` | EXTENDED | Discount or charge on the item price in percent | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()` |
-| `BT-X-35` | EXTENDED | Base amount of the discount or charge | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()` |
-| `BT-X-36` | EXTENDED | Reason for discount or charge (free text) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()` |
-| `BT-X-37` | EXTENDED | Tax total amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()` |
-| `BT-X-38` | EXTENDED | Coded description of the tax type | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()` |
-| `BT-X-39` | EXTENDED | Reason for tax exemption (free text) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()` |
-| `BT-X-40` | EXTENDED | Coded description of the tax category | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()` |
-| `BT-X-41` | EXTENDED | Reason for tax exemption (Code) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()` |
-| `BT-X-42` | EXTENDED | Tax Rate (Percentage) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()` |
-| `BT-X-43` | EXTENDED | Ultimate customer order number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateCustomerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateCustomerOrderReference()` |
-| `BT-X-44` | EXTENDED | Ultimate customer order line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateCustomerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateCustomerOrderReference()` |
-| `BT-X-45` | EXTENDED | Ultimate customer order date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateCustomerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateCustomerOrderReference()` |
-| `BT-X-46` | EXTENDED | Charge Free quantity | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-X-46-0` | EXTENDED | Charge Free quantity unit | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-X-47` | EXTENDED | Package quantity | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-X-47-0` | EXTENDED | Package quantity unit | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-X-48` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToId()` |
-| `BT-X-49` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToGlobalId()` |
-| `BT-X-49-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToGlobalId()` |
-| `BT-X-50` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToName()` |
-| `BT-X-51` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToLegalOrganisation()` |
-| `BT-X-51-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToLegalOrganisation()` |
-| `BT-X-52` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToLegalOrganisation()` |
-| `BT-X-54` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()` |
-| `BT-X-54-1` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()` |
-| `BT-X-55` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()` |
-| `BT-X-56` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()` |
-| `BT-X-57` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()` |
-| `BT-X-65` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToCommunication()` |
-| `BT-X-65-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToCommunication()` |
-| `BT-X-66` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToTaxRegistration()` |
-| `BT-X-66-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToTaxRegistration()` |
-| `BT-X-67` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToId()` |
-| `BT-X-68` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToGlobalId()` |
-| `BT-X-68-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToGlobalId()` |
-| `BT-X-69` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToName()` |
-| `BT-X-70` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToLegalOrganisation()` |
-| `BT-X-70-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToLegalOrganisation()` |
-| `BT-X-71` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToLegalOrganisation()` |
-| `BT-X-72` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()` |
-| `BT-X-72-1` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()` |
-| `BT-X-73` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()` |
-| `BT-X-74` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()` |
-| `BT-X-75` | EXTENDED | E-Mail address of the contact point<br>The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToCommunication()` |
-| `BT-X-75-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToCommunication()` |
-| `BT-X-76` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-77` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-78` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-79` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-80` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-81` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-82` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()` |
-| `BT-X-83` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToCommunication()` |
-| `BT-X-83-0` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToCommunication()` |
-| `BT-X-84` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToTaxRegistration()` |
-| `BT-X-84-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToTaxRegistration()` |
-| `BT-X-85` | EXTENDED |  | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSupplyChainEvent()` |
-| `BT-X-86` | EXTENDED | Shipping notification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDespatchAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDespatchAdviceReference()` |
-| `BT-X-87` | EXTENDED | Shipping notification line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDespatchAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDespatchAdviceReference()` |
-| `BT-X-88` | EXTENDED | Shipping notification date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDespatchAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDespatchAdviceReference()` |
-| `BT-X-89` | EXTENDED | Receipt notification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReceivingAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReceivingAdviceReference()` |
-| `BT-X-90` | EXTENDED | Receipt notification line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReceivingAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReceivingAdviceReference()` |
-| `BT-X-91` | EXTENDED | Receipt notification date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReceivingAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReceivingAdviceReference()` |
-| `BT-X-92` | EXTENDED | Delivery slip number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDeliveryNoteReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDeliveryNoteReference()` |
-| `BT-X-93` | EXTENDED | Delivery slip line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDeliveryNoteReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDeliveryNoteReference()` |
-| `BT-X-94` | EXTENDED | Delivery slip date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDeliveryNoteReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDeliveryNoteReference()` |
-| `BT-X-95` | EXTENDED | Tax total amount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()` |
-| `BT-X-96` | EXTENDED | Reason for tax exemption (free text) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()` |
-| `BT-X-97` | EXTENDED | Reason for tax exemption (Code) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()` |
-| `BT-X-99` | EXTENDED | Type of the posting reference | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionPostingReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionPostingReference()` |
-| `BT-X-107` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()` |
-| `BT-X-115` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()` |
-| `BT-X-116` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeId()` |
-| `BT-X-117` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeGlobalId()` |
-| `BT-X-117-1` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeGlobalId()` |
-| `BT-X-118` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()` |
-| `BT-X-118-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()` |
-| `BT-X-119` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()` |
-| `BT-X-120` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()` |
-| `BT-X-121` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()` |
-| `BT-X-122` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()` |
-| `BT-X-123` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()` |
-| `BT-X-124` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()` |
-| `BT-X-125` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeCommunication()` |
-| `BT-X-125-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeCommunication()` |
-| `BT-X-126` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserId()` |
-| `BT-X-127` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserGlobalId()` |
-| `BT-X-127-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserGlobalId()` |
-| `BT-X-128` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserName()` |
-| `BT-X-129` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserLegalOrganisation()` |
-| `BT-X-129-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserLegalOrganisation()` |
-| `BT-X-130` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserLegalOrganisation()` |
-| `BT-X-131` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()` |
-| `BT-X-132` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()` |
-| `BT-X-133` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()` |
-| `BT-X-134` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()` |
-| `BT-X-135` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()` |
-| `BT-X-138` | EXTENDED | Name with which an article can be classified according to type or quality | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()` |
-| `BT-X-143` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserCommunication()` |
-| `BT-X-143-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserCommunication()` |
-| `BT-X-145` | EXTENDED | The code indicating the type of delivery for these commercial delivery terms. To be selected from the entries in the list UNTDID 4053 + INCOTERMS | `InvoiceSuiteZfFxProviderBuilder::setDocumentDeliveryTerms()` |
-| `BT-X-146` | EXTENDED | Seller's order confirmation date | `InvoiceSuiteZfFxProviderBuilder::setDocumentSellerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentSellerOrderReference()` |
-| `BT-X-147` | EXTENDED | Buyer's order date | `InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerOrderReference()` |
-| `BT-X-149` | EXTENDED | Additional document date | `InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()` |
-| `BT-X-150` | EXTENDED |  | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateCustomerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateCustomerOrderReference()` |
-| `BT-X-151` | EXTENDED |  | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateCustomerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateCustomerOrderReference()` |
-| `BT-X-153` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToLegalOrganisation()` |
-| `BT-X-153-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToLegalOrganisation()` |
-| `BT-X-154` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToLegalOrganisation()` |
-| `BT-X-155` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()` |
-| `BT-X-156` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()` |
-| `BT-X-157` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()` |
-| `BT-X-158` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()` |
-| `BT-X-159` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()` |
-| `BT-X-160` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToCommunication()` |
-| `BT-X-160-0` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToCommunication()` |
-| `BT-X-161` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToTaxRegistration()` |
-| `BT-X-161-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipToTaxRegistration()` |
-| `BT-X-162` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToId()` |
-| `BT-X-163` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToGlobalId()` |
-| `BT-X-163-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToGlobalId()` |
-| `BT-X-164` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToName()` |
-| `BT-X-165` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToLegalOrganisation()` |
-| `BT-X-165-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToLegalOrganisation()` |
-| `BT-X-166` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToLegalOrganisation()` |
-| `BT-X-167` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()` |
-| `BT-X-168` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()` |
-| `BT-X-169` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()` |
-| `BT-X-170` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()` |
-| `BT-X-171` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()` |
-| `BT-X-172` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-173` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-174` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-175` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-176` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-177` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-178` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()` |
-| `BT-X-180` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToTaxRegistration()` |
-| `BT-X-180-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToTaxRegistration()` |
-| `BT-X-181` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromId()` |
-| `BT-X-182` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromGlobalId()` |
-| `BT-X-182-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromGlobalId()` |
-| `BT-X-183` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromName()` |
-| `BT-X-184` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromLegalOrganisation()` |
-| `BT-X-184-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromLegalOrganisation()` |
-| `BT-X-185` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromLegalOrganisation()` |
-| `BT-X-186` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()` |
-| `BT-X-187` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()` |
-| `BT-X-188` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()` |
-| `BT-X-189` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()` |
-| `BT-X-190` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()` |
-| `BT-X-191` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-192` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-193` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-194` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-195` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-196` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-197` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()` |
-| `BT-X-199` | EXTENDED | Tax identification number<br>The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromCommunication()` |
-| `BT-X-199-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).<br>The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromCommunication()` |
-| `BT-X-200` | EXTENDED | Shipping notification date | `InvoiceSuiteZfFxProviderBuilder::setDocumentDespatchAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentDespatchAdviceReference()` |
-| `BT-X-201` | EXTENDED | Receipt notification date | `InvoiceSuiteZfFxProviderBuilder::setDocumentReceivingAdviceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentReceivingAdviceReference()` |
-| `BT-X-202` | EXTENDED | Delivery slip number | `InvoiceSuiteZfFxProviderBuilder::setDocumentDeliveryNoteReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentDeliveryNoteReference()` |
-| `BT-X-203` | EXTENDED | Delivery slip date | `InvoiceSuiteZfFxProviderBuilder::setDocumentDeliveryNoteReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentDeliveryNoteReference()` |
-| `BT-X-205` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerId()` |
-| `BT-X-206` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerGlobalId()` |
-| `BT-X-206-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerGlobalId()` |
-| `BT-X-207` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerName()` |
-| `BT-X-208` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerLegalOrganisation()` |
-| `BT-X-208-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerLegalOrganisation()` |
-| `BT-X-209` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerLegalOrganisation()` |
-| `BT-X-210` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()` |
-| `BT-X-211` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()` |
-| `BT-X-212` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()` |
-| `BT-X-213` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()` |
-| `BT-X-214` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()` |
-| `BT-X-215` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-216` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-217` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-218` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-219` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-220` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-221` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()` |
-| `BT-X-222` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerCommunication()` |
-| `BT-X-222-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerCommunication()` |
-| `BT-X-223` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerTaxRegistration()` |
-| `BT-X-223-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerTaxRegistration()` |
-| `BT-X-224` | EXTENDED | An identifier of the party. In many systems, identification is key information. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeId()` |
-| `BT-X-225` | EXTENDED | A global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeGlobalId()` |
-| `BT-X-225-0` | EXTENDED | Type of the global identifier of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeGlobalId()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeGlobalId()` |
-| `BT-X-226` | EXTENDED | The full formal name under which the party is registered | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeName()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeName()` |
-| `BT-X-227` | EXTENDED | Identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeLegalOrganisation()` |
-| `BT-X-227-0` | EXTENDED | Type of the identification number of the legal registration of the party | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeLegalOrganisation()` |
-| `BT-X-228` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeLegalOrganisation()` |
-| `BT-X-229` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()` |
-| `BT-X-230` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()` |
-| `BT-X-231` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()` |
-| `BT-X-232` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()` |
-| `BT-X-233` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()` |
-| `BT-X-234` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-235` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-236` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-237` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-238` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-239` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-240` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()` |
-| `BT-X-241` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeCommunication()` |
-| `BT-X-241-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeCommunication()` |
-| `BT-X-242` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeTaxRegistration()` |
-| `BT-X-242-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeTaxRegistration()` |
-| `BT-X-243` | EXTENDED | Name by which the party is known, if different from the party's name | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeLegalOrganisation()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeLegalOrganisation()` |
-| `BT-X-244` | EXTENDED | Name of contact person or department or office for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()` |
-| `BT-X-245` | EXTENDED | Name of the department for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()` |
-| `BT-X-246` | EXTENDED | Telephone number for the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()` |
-| `BT-X-247` | EXTENDED | Fax number of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()` |
-| `BT-X-248` | EXTENDED | E-Mail address of the contact point | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()` |
-| `BT-X-249` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-250` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-251` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-252` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-253` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-254` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-255` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()` |
-| `BT-X-256` | EXTENDED | The party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeCommunication()` |
-| `BT-X-256-0` | EXTENDED | The type for the party's electronic address | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeCommunication()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeCommunication()` |
-| `BT-X-257` | EXTENDED | Tax identification number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeTaxRegistration()` |
-| `BT-X-257-0` | EXTENDED | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number). | `InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeTaxRegistration()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeTaxRegistration()` |
-| `BT-X-264` | EXTENDED | Further information of the billing period (Obsolete) | `InvoiceSuiteZfFxProviderBuilder::setDocumentBillingPeriod()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentBillingPeriod()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBillingPeriod()` |
-| `BT-X-271` | EXTENDED | Identification of the service fee | `InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()` |
-| `BT-X-272` | EXTENDED | Amount of the service fee | `InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()` |
-| `BT-X-273` | EXTENDED | Coded description of the tax category | `InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()` |
-| `BT-X-273-0` | EXTENDED | Coded description of the tax type | `InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()` |
-| `BT-X-274` | EXTENDED | Tax Rate (Percentage) | `InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()` |
-| `BT-X-276` | EXTENDED | Due date reference date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()` |
-| `BT-X-277` | EXTENDED | Maturity period (basis) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()` |
-| `BT-X-278` | EXTENDED | Maturity period (unit) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()` |
-| `BT-X-279` | EXTENDED | Base amount of the payment penalty | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()` |
-| `BT-X-280` | EXTENDED | Percentage of the payment penalty | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()` |
-| `BT-X-281` | EXTENDED | Amount of the payment penalty | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()` |
-| `BT-X-282` | EXTENDED | Due date reference date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()` |
-| `BT-X-283` | EXTENDED | Maturity period (basis) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()` |
-| `BT-X-284` | EXTENDED | Maturity period (unit) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()` |
-| `BT-X-285` | EXTENDED | Base amount of the payment discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()` |
-| `BT-X-286` | EXTENDED | Percentage of the payment discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()` |
-| `BT-X-287` | EXTENDED | Amount of the payment discount | `InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()` |
-| `BT-X-290` | EXTENDED | Type of the posting reference | `InvoiceSuiteZfFxProviderBuilder::setDocumentPostingReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPostingReference()` |
-| `BT-X-299` | EXTENDED | Additional document description | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()` |
-| `BT-X-301` | EXTENDED | ID of the product (product id, Order-X interoperable) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()` |
-| `BT-X-304` | EXTENDED | Identification of the parent position | `InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()` |
-| `BT-X-305` | EXTENDED | ID of the product (product id, Order-X interoperable) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-X-308` | EXTENDED | ID of the product (product id, Order-X interoperable) | `InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-309` | EXTENDED | Id assigned by the industry | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()`<br>`InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()` |
-| `BT-X-310` | EXTENDED | Buyer's order confirmation number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuotationReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionQuotationReference()` |
-| `BT-X-311` | EXTENDED | Buyer's order confirmation line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuotationReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionQuotationReference()` |
-| `BT-X-312` | EXTENDED | Buyer's order confirmation date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuotationReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionQuotationReference()` |
-| `BT-X-313` | EXTENDED | Reason code for discount or charge (free text) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()` |
-| `BT-X-327` | EXTENDED | Sum of the charges | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()` |
-| `BT-X-328` | EXTENDED | Sum of the discounts | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()` |
-| `BT-X-329` | EXTENDED | Total amount of the line (in the invoice currency) | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()` |
-| `BT-X-330` | EXTENDED | Total invoice line amount including sales tax | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()` |
-| `BT-X-331` | EXTENDED | Identification of an invoice previously sent | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()` |
-| `BT-X-332` | EXTENDED | Type code of previous invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()` |
-| `BT-X-333` | EXTENDED | Date of the previous invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()` |
-| `BT-X-396` | EXTENDED | Zip code of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-397` | EXTENDED | The main line in the address. This is usually the street name and house number or the post office box. | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-398` | EXTENDED | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-399` | EXTENDED | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line. | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-400` | EXTENDED | Name of the city or municipality in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-401` | EXTENDED | Country in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-402` | EXTENDED | Region or federal state in which the party's address is located | `InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()` |
-| `BT-X-403` | EXTENDED | Quotation number<br>quotation number | `InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()` |
-| `BT-X-404` | EXTENDED | Quotation date<br>quotation date | `InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()` |
-| `BT-X-533` | EXTENDED | Unique model identifier of the product | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-X-534` | EXTENDED | Batch (lot) identifier of the product | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-X-535` | EXTENDED | Brand name of the product | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-X-536` | EXTENDED | Model name of the product | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()` |
-| `BT-X-537` | EXTENDED | Seller's order confirmation number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSellerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionSellerOrderReference()` |
-| `BT-X-538` | EXTENDED | Seller's order confirmation line number | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSellerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionSellerOrderReference()` |
-| `BT-X-539` | EXTENDED | Seller's order confirmation date | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSellerOrderReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionSellerOrderReference()` |
-| `BT-X-540` | EXTENDED | Identification of an invoice line previously sent | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()` |
-| `BT-X-555` | EXTENDED | Type code of previous invoice | `InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()`<br>`InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()` |
-| `BT-X-561` | EXTENDED | Per Package unit quantity | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
-| `BT-X-561-0` | EXTENDED | Per Package unit quantity unit | `InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()` |
+<table>
+  <colgroup>
+    <col style="width: 10%;">
+    <col style="width: 12%;">
+    <col style="width: 58%;">
+    <col style="width: 20%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th align="left">BT rule</th>
+      <th align="left">Profile</th>
+      <th align="left">Description</th>
+      <th align="left">Class::method(s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top"><code>BT-X-1-00</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Indicates that the document is a copy</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentIsCopy()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-2</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The documenttype as free text</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDescription()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-3-00</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Indicates that the document is a test</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentIsTest()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-4</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Language indicator. The language code in which the document was written</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentLanguage()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-5</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Code to classify the content of the free text of the invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentNote()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentNote()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-6-000</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Contractual due date of the document</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentCompleteDate()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-7</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Indicates whether the invoice item contains prices that must be taken into account when calculating the invoice amount or whether only information is included</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-8</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type to specify whether the invoice line is</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-9</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Code to classify the content of the free text of the invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNote()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionNote()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-10</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Code for qualifying the free text for the invoice item</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNote()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionNote()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-11</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type (Code) of product characteristic</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-12</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Value of the characteristic (numerical measured)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-12-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Unit of value of the characteristic</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductCharacteristic()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductCharacteristic()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-15</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Product global id</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-15-1</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the product global id</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-16</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identifier assigned to the product by the seller</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-17</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identifier assigned to the product by the buyer</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-18</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the product (product name)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-19</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Product description of the item, the item description makes it possible to describe the item</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-20</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Quantity Quantity of the referenced product contained</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-20-1</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Unit code of the quantity of the referenced product contained</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-21</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBuyerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionBuyerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-22</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBuyerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionBuyerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-24</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-25</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-26</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Contract date<br>Buyer's order confirmation date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-27</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-29</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-30</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document type code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-31</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document attachment</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-32</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document reference-type code</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-33</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-34</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Discount or charge on the item price in percent</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-35</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Base amount of the discount or charge</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-36</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for discount or charge (free text)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-37</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax total amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-38</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Coded description of the tax type</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-39</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for tax exemption (free text)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-40</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Coded description of the tax category</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-41</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for tax exemption (Code)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-42</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax Rate (Percentage)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionNetPriceTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-43</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Ultimate customer order number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateCustomerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateCustomerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-44</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Ultimate customer order line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateCustomerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateCustomerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-45</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Ultimate customer order date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateCustomerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateCustomerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-46</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Charge Free quantity</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-46-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Charge Free quantity unit</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-47</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Package quantity</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-47-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Package quantity unit</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-48</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-49</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-49-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-50</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-51</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-51-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-52</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-54</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-54-1</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-55</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-56</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-57</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-65</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-65-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-66</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-66-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-67</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-68</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-68-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-69</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-70</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-70-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-71</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-72</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-72-1</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-73</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-74</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-75</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point<br>The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-75-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-76</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-77</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-78</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-79</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-80</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-81</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-82</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-83</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-83-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-84</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-84-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-85</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top"></td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSupplyChainEvent()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-86</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Shipping notification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDespatchAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDespatchAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-87</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Shipping notification line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDespatchAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDespatchAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-88</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Shipping notification date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDespatchAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDespatchAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-89</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Receipt notification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReceivingAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReceivingAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-90</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Receipt notification line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReceivingAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReceivingAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-91</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Receipt notification date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReceivingAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReceivingAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-92</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Delivery slip number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDeliveryNoteReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDeliveryNoteReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-93</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Delivery slip line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDeliveryNoteReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDeliveryNoteReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-94</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Delivery slip date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionDeliveryNoteReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionDeliveryNoteReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-95</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax total amount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-96</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for tax exemption (free text)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-97</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for tax exemption (Code)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-99</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the posting reference</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionPostingReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionPostingReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-107</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-115</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-116</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-117</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-117-1</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-118</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-118-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-119</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-120</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-121</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-122</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-123</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-124</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-125</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-125-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-126</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-127</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-127-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-128</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-129</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-129-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-130</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-131</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-132</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-133</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-134</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-135</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-138</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name with which an article can be classified according to type or quality</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductClassification()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionProductClassification()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-143</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-143-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-145</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The code indicating the type of delivery for these commercial delivery terms. To be selected from the entries in the list UNTDID 4053 + INCOTERMS</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDeliveryTerms()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-146</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Seller's order confirmation date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-147</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-149</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-150</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top"></td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateCustomerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateCustomerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-151</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top"></td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateCustomerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateCustomerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-153</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-153-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-154</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-155</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-156</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-157</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-158</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-159</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-160</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-160-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-161</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-161-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-162</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-163</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-163-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-164</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-165</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-165-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-166</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-167</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-168</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-169</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-170</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-171</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-172</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-173</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-174</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-175</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-176</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-177</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-178</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-180</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-180-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-181</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-182</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-182-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-183</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-184</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-184-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-185</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-186</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-187</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-188</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-189</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-190</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-191</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-192</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-193</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-194</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-195</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-196</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-197</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-199</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number<br>The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-199-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).<br>The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-200</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Shipping notification date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDespatchAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentDespatchAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-201</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Receipt notification date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentReceivingAdviceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentReceivingAdviceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-202</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Delivery slip number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDeliveryNoteReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentDeliveryNoteReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-203</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Delivery slip date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentDeliveryNoteReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentDeliveryNoteReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-205</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-206</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-206-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-207</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-208</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-208-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-209</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-210</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-211</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-212</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-213</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-214</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-215</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-216</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-217</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-218</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-219</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-220</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-221</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-222</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-222-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-223</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-223-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-224</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-225</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-225-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-226</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-227</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-227-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-228</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-229</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-230</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-231</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-232</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-233</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-234</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-235</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-236</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-237</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-238</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-239</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-240</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-241</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-241-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-242</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-242-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-243</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-244</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-245</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-246</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-247</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-248</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-249</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-250</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-251</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-252</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-253</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-254</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-255</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-256</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-256-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-257</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-257-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-264</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Further information of the billing period (Obsolete)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBillingPeriod()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBillingPeriod()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionBillingPeriod()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-271</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification of the service fee</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-272</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Amount of the service fee</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-273</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Coded description of the tax category</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-273-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Coded description of the tax type</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-274</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax Rate (Percentage)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentLogisticServiceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentLogisticServiceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-276</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Due date reference date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-277</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Maturity period (basis)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-278</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Maturity period (unit)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-279</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Base amount of the payment penalty</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-280</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Percentage of the payment penalty</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-281</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Amount of the payment penalty</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentPenaltyTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentPenaltyTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-282</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Due date reference date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-283</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Maturity period (basis)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-284</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Maturity period (unit)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-285</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Base amount of the payment discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-286</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Percentage of the payment discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-287</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Amount of the payment discount</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentDiscountTermsInLastPaymentTerm()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentDiscountTermsInLastPaymentTerm()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-290</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the posting reference</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPostingReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPostingReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-299</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional document description</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionAdditionalReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionAdditionalReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-301</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">ID of the product (product id, Order-X interoperable)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-304</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification of the parent position</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPosition()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-305</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">ID of the product (product id, Order-X interoperable)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-308</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">ID of the product (product id, Order-X interoperable)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-309</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Id assigned by the industry</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionReferencedProduct()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionReferencedProduct()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-310</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionQuotationReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-311</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionQuotationReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-312</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Buyer's order confirmation date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionQuotationReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-313</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason code for discount or charge (free text)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-327</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Sum of the charges</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-328</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Sum of the discounts</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-329</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Total amount of the line (in the invoice currency)</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-330</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Total invoice line amount including sales tax</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSummation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-331</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification of an invoice previously sent</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-332</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type code of previous invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-333</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Date of the previous invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-396</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-397</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-398</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-399</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-400</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-401</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-402</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-403</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Quotation number<br>quotation number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-404</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Quotation date<br>quotation date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-533</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Unique model identifier of the product</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-534</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Batch (lot) identifier of the product</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-535</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Brand name of the product</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-536</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Model name of the product</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionProductDetails()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-537</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Seller's order confirmation number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSellerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionSellerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-538</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Seller's order confirmation line number</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSellerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionSellerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-539</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Seller's order confirmation date</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionSellerOrderReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionSellerOrderReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-540</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification of an invoice line previously sent</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-555</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type code of previous invoice</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-561</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Per Package unit quantity</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-561-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Per Package unit quantity unit</td>
+      <td valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionQuantities()</code></td>
+    </tr>
+  </tbody>
+</table>
