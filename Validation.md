@@ -1,0 +1,617 @@
+<!-- omit in toc -->
+# Table of contents
+
+- [Overview](#overview)
+- [Validation concepts](#validation-concepts)
+- [XSD validation](#xsd-validation)
+- [KoSIT validation](#kosit-validation)
+- [Working with validation results](#working-with-validation-results)
+- [Practical examples](#practical-examples)
+- [Recommendations](#recommendations)
+
+# Overview
+
+InvoiceSuite currently provides two validation entry points:
+
+- `InvoiceSuiteXsdDocumentValidator`
+- `InvoiceSuiteKositDocumentValidator`
+
+Both validators operate on **electronic invoice XML**. They do not validate the visual PDF layer itself. If you work with a PDF document that contains an embedded invoice, you must first extract the embedded XML and then validate that XML content.
+
+The two validators serve different purposes:
+
+- **XSD validation** checks whether the XML document is structurally valid against an XML schema.
+- **KoSIT validation** checks the document against the KoSIT validator and its configured validation scenarios. In the current codebase, the built-in defaults are aimed at **XRechnung validation**.
+
+In practice, this means:
+
+- use **XSD validation** when you want a fast structural check for a supported provider
+- use **KoSIT validation** when you need rule-based validation for XRechnung scenarios
+- use both when you want stronger confidence in document correctness
+
+Both validators inherit from the same abstract validation base and therefore share the same basic factory pattern:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$xsdValidator = InvoiceSuiteXsdDocumentValidator::createFromContent($xmlContent);
+$kositValidator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent);
+```
+
+They also share the same validation entry point:
+
+```php
+$validator->validate();
+```
+
+And they both collect their results in the internal **message bag** instead of returning a plain `true` or `false` flag.
+
+# Validation concepts
+
+Before looking at the two validators separately, it helps to understand the common validation model used by InvoiceSuite.
+
+## Factory methods
+
+Both validators can be created in four different ways:
+
+- `createFromFile(string $fromFilename)`
+- `createFromContent(string $fromDocumentContent)`
+- `createFromDocumentReader(InvoiceSuiteDocumentReader $fromDocumentReader)`
+- `createFromDocumentBuilder(InvoiceSuiteDocumentBuilder $fromDocumentBuilder)`
+
+That gives you a lot of flexibility.
+
+Use `createFromFile(...)` if you already have an XML file on disk:
+
+```php
+$validator = InvoiceSuiteXsdDocumentValidator::createFromFile(__DIR__ . '/invoice.xml');
+```
+
+Use `createFromContent(...)` if your application works with XML strings:
+
+```php
+$validator = InvoiceSuiteXsdDocumentValidator::createFromContent($xmlContent);
+```
+
+Use `createFromDocumentReader(...)` if you have already read the invoice with `InvoiceSuiteDocumentReader` and want to validate the exact same XML content:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
+$validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentReader($reader);
+```
+
+Use `createFromDocumentBuilder(...)` if you have just generated a document and want to validate the generated XML before saving or sending it:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
+// fill the document here
+
+$validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder($builder);
+```
+
+## Validation does not return a boolean directly
+
+The important point is that `validate()` returns the validator instance, not a simple success flag.
+
+That means the normal workflow is:
+
+1. create validator
+2. call `validate()`
+3. inspect the message bag
+4. decide whether the validation should be treated as successful
+
+A simple pattern looks like this:
+
+```php
+$validator->validate();
+
+if ($validator->hasErrorMessagesInMessageBag()) {
+    echo "Validation failed\n";
+} else {
+    echo "Validation finished without errors\n";
+}
+```
+
+## Validators work on XML, not on PDF as such
+
+Both validators check XML content. If you work with a hybrid PDF invoice, extract the invoice XML first and validate that XML.
+
+A practical pattern looks like this:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuitePdfDocumentReader;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$pdfReader = InvoiceSuitePdfDocumentReader::createFromFile(__DIR__ . '/invoice-with-xml.pdf');
+$invoiceAttachment = $pdfReader->getInvoiceDocumentAttachment();
+
+if ($invoiceAttachment !== null) {
+    $validator = InvoiceSuiteXsdDocumentValidator::createFromContent(
+        $invoiceAttachment->getAttachmentContent()
+    );
+
+    $validator->validate();
+}
+```
+
+# XSD validation
+
+`InvoiceSuiteXsdDocumentValidator` is the structural validator in InvoiceSuite.
+
+It loads the XML into a `DOMDocument` and validates it against an XSD file using `schemaValidate(...)`. If validation fails, the libxml errors are transferred into the InvoiceSuite message bag.
+
+## What XSD validation is good for
+
+XSD validation is a very good choice when you want to answer questions like these:
+
+- Is this invoice XML well-formed?
+- Does it match the structural schema expected by the selected provider?
+- Did document generation produce XML that is formally valid for this syntax family?
+
+It is especially useful directly after building a document, because it gives quick structural feedback.
+
+## Provider-aware XSD resolution
+
+One of the nicest features of `InvoiceSuiteXsdDocumentValidator` is that it can resolve the XSD automatically.
+
+If you create it from a builder or a reader, it takes the validation XSD directly from the current provider.
+
+If you create it from raw XML content, it first resolves the matching provider and then takes the provider's configured XSD file.
+
+So in many cases, the shortest complete workflow is already enough:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$validator = InvoiceSuiteXsdDocumentValidator::createFromFile(__DIR__ . '/invoice.xml');
+$validator->validate();
+```
+
+## Providers with XSD support in the current codebase
+
+In the current codebase, XSD validation is available for the provider families that expose a validation XSD file through the provider.
+
+That currently includes:
+
+- `zffxminimum`
+- `zffxbasic`
+- `zffxbasicwl`
+- `zffxcomfort`
+- `zffxextended`
+- `xrechnungcii`
+- `xrechnungublinvoice`
+- `xrechnungublcreditnote`
+- `peppol30invoice`
+- `peppol30creditnote`
+- `fatturapa`
+
+The actual XSD file is determined by the provider. For example, the ZUGFeRD / Factur-X providers point to their profile-specific XSD files, Peppol and XRechnung UBL point to UBL schema files, and FatturaPA points to its own schema file.
+
+## Overriding the XSD file manually
+
+If needed, you can override the XSD file manually with `setXsdFilename(...)`.
+
+That is useful when you want to:
+
+- validate against a custom schema file
+- pin validation to a specific local schema copy
+- test alternative schema versions
+
+Example:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$validator = InvoiceSuiteXsdDocumentValidator::createFromContent($xmlContent)
+    ->setXsdFilename(__DIR__ . '/schemas/custom-invoice.xsd');
+
+$validator->validate();
+```
+
+The validator checks that the file exists and is readable before accepting it.
+
+## Limits of XSD validation
+
+XSD validation is structural validation. That is very useful, but it is not the same as full business-rule validation.
+
+A document may still be XSD-valid while being incomplete or unsuitable for a stricter business profile. This is the main reason why KoSIT validation exists in addition to XSD validation.
+
+# KoSIT validation
+
+`InvoiceSuiteKositDocumentValidator` is the rule-based validator in InvoiceSuite.
+
+It is designed to run the official KoSIT validator application and evaluate the resulting validation report. In the current codebase, the built-in defaults target an **XRechnung** validation setup.
+
+## What KoSIT validation is good for
+
+KoSIT validation is the better choice when you want to answer questions like these:
+
+- Is this XRechnung document acceptable for the configured validation scenarios?
+- Does the document pass more than just XML schema checks?
+- Are there profile-specific warnings or errors reported by the KoSIT toolchain?
+
+For XRechnung-related workflows, this is usually the more meaningful final validation step.
+
+## Default local validation setup
+
+In local mode, the validator currently works with these built-in defaults:
+
+- validator application ZIP download URL
+- validator scenario ZIP download URL
+- validator JAR filename
+- validator scenario filename
+
+The shipped defaults currently point to:
+
+- KoSIT validator distribution `1.5.0`
+- XRechnung validation configuration `3.0.2` from release `2025-03-21`
+
+These defaults come directly from the current class implementation.
+
+## Local mode requirements
+
+When you use KoSIT validation in local mode, the validator checks these requirements:
+
+- the input must be XML
+- the PHP `zip` extension must be available
+- Java must be installed and found on the machine
+
+If one of these requirements is missing, the validator records an error message and stops.
+
+## Local mode workflow
+
+The local validator workflow is roughly this:
+
+1. check whether the content is XML
+2. check local requirements
+3. download the validator ZIP archive
+4. download the scenario ZIP archive
+5. unpack both archives
+6. write the XML to a temporary file
+7. run the Java validator
+8. parse the validator XML report
+9. transfer report entries into the InvoiceSuite message bag
+10. clean up the working directory unless cleanup has been disabled
+
+A minimal example looks like this:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
+
+$validator = InvoiceSuiteKositDocumentValidator::createFromFile(__DIR__ . '/xrechnung.xml');
+$validator->validate();
+```
+
+## Remote mode
+
+`InvoiceSuiteKositDocumentValidator` can also use a remote validator host that runs the KoSIT validator in daemon mode.
+
+This is useful if:
+
+- your application servers should not run Java locally
+- you want to centralize validator management
+- you want to control the validator version outside the PHP application
+
+In remote mode, the validator sends the XML document to the configured host by HTTP POST with content type `application/xml`.
+
+A complete setup looks like this:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
+
+$validator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent)
+    ->activateRemoteValidation('127.0.0.1', 8080);
+
+$validator->validate();
+```
+
+You can also configure the parts separately:
+
+```php
+$validator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent)
+    ->enableRemoteMode()
+    ->setRemoteModeHost('validator.example.org')
+    ->setRemoteModePort(8080);
+```
+
+In remote mode, the validator checks these requirements:
+
+- the input must be XML
+- the PHP `curl` extension must be available
+- a remote host must be configured
+- a remote port must be configured
+- the remote validator endpoint must be reachable
+
+## Customizing the KoSIT setup
+
+The KoSIT validator offers several configuration methods that are useful in real projects.
+
+### Change the base directory
+
+The validator uses a working directory below `sys_get_temp_dir()` by default. The real directory name is derived from the configured download URLs.
+
+You can change the base directory like this:
+
+```php
+$validator->setBaseDirectory(__DIR__ . '/var/kosit');
+```
+
+This is useful if you want more control over temporary files or want to keep validator artifacts in a project-specific location.
+
+### Change download URLs
+
+You can override the download URLs if you want to use a different validator version or a different scenario package:
+
+```php
+$validator
+    ->setValidatorDownloadUrl('https://example.org/validator.zip')
+    ->setValidatorScenarioDownloadUrl('https://example.org/scenarios.zip');
+```
+
+### Change archive and internal filenames
+
+You can also override the expected filenames:
+
+```php
+$validator
+    ->setValidatorAppZipFilename('my-validator.zip')
+    ->setValidatorScenarioZipFilename('my-scenarios.zip')
+    ->setValidatorAppJarFilename('validationtool.jar')
+    ->setValidatorAppScenarioFilename('scenarios.xml');
+```
+
+This is primarily useful for advanced deployments and tests.
+
+### Keep downloaded and unpacked files for troubleshooting
+
+By default, the validator cleans up the working directory after validation. That is convenient in production, but not always ideal during setup.
+
+For troubleshooting, you can disable cleanup:
+
+```php
+$validator->disableCleanup();
+```
+
+That helps when you want to inspect:
+
+- downloaded archives
+- unpacked validator files
+- generated temporary XML files
+- generated KoSIT report files
+
+To switch back to the default behavior, call:
+
+```php
+$validator->enableCleanup();
+```
+
+# Working with validation results
+
+Both validators write their findings into the internal message bag.
+
+This is important because validation may produce:
+
+- informational messages
+- warnings
+- errors
+
+So the message bag is more expressive than a plain boolean return value.
+
+## Checking for errors and warnings
+
+A typical pattern looks like this:
+
+```php
+$validator->validate();
+
+if ($validator->hasErrorMessagesInMessageBag()) {
+    echo "Validation failed\n";
+}
+
+if ($validator->hasWarningMessagesInMessageBag()) {
+    echo "Validation produced warnings\n";
+}
+```
+
+You can also count messages by severity:
+
+```php
+printf(
+    "Info: %d, Warning: %d, Error: %d\n",
+    $validator->countInfoMessagesInMessageBag(),
+    $validator->countWarningMessagesInMessageBag(),
+    $validator->countErrorMessagesInMessageBag()
+);
+```
+
+## Iterating over all messages
+
+The message bag implements iteration, so you can loop over all messages very easily:
+
+```php
+$validator->validate();
+
+foreach ($validator->getMessageBag() as $message) {
+    printf(
+        "[%s] %s\n",
+        $message->getMessageSeverityValue(),
+        $message->getMessageContent()
+    );
+}
+```
+
+This is usually the most useful output pattern in CLI tools and test diagnostics.
+
+## Reading severity-specific messages only
+
+If you only care about errors, you can request those directly:
+
+```php
+foreach ($validator->getErrorMessagesInMessageBag() as $message) {
+    echo $message->getMessageContent() . "\n";
+}
+```
+
+The same pattern exists for info and warning messages.
+
+## Typical result behavior
+
+In practice, the results usually look like this:
+
+- **XSD validator**
+  - adds libxml-based error messages when schema validation fails
+  - typically stays quiet when the XML is valid
+- **KoSIT validator**
+  - may add informational process output
+  - may add warnings and errors parsed from the KoSIT XML report
+  - may also add environment and connectivity errors if local or remote setup is incomplete
+
+# Practical examples
+
+This section combines the most common validation scenarios into short, reusable patterns.
+
+## Example 1: validate an existing XML file with XSD
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$validator = InvoiceSuiteXsdDocumentValidator::createFromFile(__DIR__ . '/invoice.xml');
+$validator->validate();
+
+if ($validator->hasErrorMessagesInMessageBag()) {
+    foreach ($validator->getErrorMessagesInMessageBag() as $message) {
+        echo $message->getMessageContent() . "\n";
+    }
+}
+```
+
+This is the simplest entry point when you already have the XML as a file.
+
+## Example 2: validate generated XML directly from a builder
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
+
+$builder
+    ->setDocumentNo('471102')
+    ->setDocumentType('380')
+    ->setDocumentDate(DateTime::createFromFormat('Ymd', '20241115'))
+    ->setDocumentCurrency('EUR');
+
+$validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder($builder);
+$validator->validate();
+
+if ($validator->hasErrorMessagesInMessageBag()) {
+    echo "The generated document is not XSD-valid.\n";
+}
+```
+
+This is a very practical pattern when you want to validate before saving or transmitting the generated invoice.
+
+## Example 3: validate already-read XML from a reader
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
+$validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentReader($reader);
+
+$validator->validate();
+```
+
+This keeps the validation tied to the same document instance that you are already reading in your application.
+
+## Example 4: run KoSIT validation locally
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
+
+$validator = InvoiceSuiteKositDocumentValidator::createFromFile(__DIR__ . '/xrechnung.xml')
+    ->disableCleanup();
+
+$validator->validate();
+
+foreach ($validator->getMessageBag() as $message) {
+    printf(
+        "[%s] %s\n",
+        $message->getMessageSeverityValue(),
+        $message->getMessageContent()
+    );
+}
+```
+
+This example is good for first-time setup because keeping the files can make troubleshooting much easier.
+
+## Example 5: run KoSIT validation against a remote validator host
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
+
+$validator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent)
+    ->activateRemoteValidation('validator.internal', 8080);
+
+$validator->validate();
+
+if ($validator->hasErrorMessagesInMessageBag()) {
+    echo "Remote KoSIT validation reported errors.\n";
+}
+```
+
+This pattern is useful if Java is not available on the PHP host or if you want to run validation centrally.
+
+## Example 6: validate XML extracted from a PDF invoice
+
+```php
+use horstoeko\invoicesuite\InvoiceSuitePdfDocumentReader;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$pdfReader = InvoiceSuitePdfDocumentReader::createFromFile(__DIR__ . '/invoice-with-xml.pdf');
+$invoiceAttachment = $pdfReader->getInvoiceDocumentAttachment();
+
+if ($invoiceAttachment === null) {
+    throw new RuntimeException('No embedded invoice XML found in PDF.');
+}
+
+$validator = InvoiceSuiteXsdDocumentValidator::createFromContent(
+    $invoiceAttachment->getAttachmentContent()
+);
+
+$validator->validate();
+```
+
+This example shows the correct boundary between PDF handling and validation: the validator still validates XML, but the XML may have been obtained from a PDF workflow.
+
+# Recommendations
+
+In everyday use, these are good practical rules.
+
+## Use XSD validation as the first validation step
+
+XSD validation is fast, direct, and provider-aware. It is a very good first check after generating or importing an invoice document.
+
+## Use KoSIT validation for XRechnung scenarios
+
+If your workflow targets XRechnung, KoSIT validation should usually be the final validation step, because it is designed to apply more than just structural schema checks.
+
+## Inspect the message bag, not just a single success flag
+
+The validators are designed to give you rich feedback. Use the message bag and do not reduce the result to a single boolean too early.
+
+## Keep cleanup disabled during setup and debugging
+
+Especially with KoSIT validation, `disableCleanup()` is extremely helpful while you are testing Java availability, download URLs, scenario packages, or report parsing.
+
+## Remember that validator support depends on the input and, in the XSD case, on provider support
+
+The XSD validator only works meaningfully when a provider can supply a valid XSD file. The KoSIT validator works on XML input and uses its configured validation toolchain and scenarios, which in the default setup are aimed at XRechnung.
