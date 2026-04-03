@@ -1,5 +1,3 @@
-# Architecture
-
 <!-- omit in toc -->
 ## Table of contents
 
@@ -50,7 +48,7 @@
 
 ## Overview
 
-InvoiceSuite is built as a **provider-based architecture**.  
+InvoiceSuite is built as a **provider-based architecture**.
 Its main goal is to unify different e-invoicing standards behind one consistent API without mixing format-specific rules.
 
 At its core, the architecture consists of five layers:
@@ -143,7 +141,7 @@ The public API stays stable, while all format-specific behavior is encapsulated 
 
 The **provider concept** is the core architectural principle of InvoiceSuite.
 
-A provider fully describes one concrete document format or profile.  
+A provider fully describes one concrete document format or profile.
 It is therefore much more than an identifier. It is the **central format definition**.
 
 Every provider derives from:
@@ -187,7 +185,7 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
 ```
 
-So the library does not guess or auto-detect the target format during document creation.  
+So the library does not guess or auto-detect the target format during document creation.
 When writing, the application explicitly decides **which target format** should be produced.
 
 ---
@@ -233,7 +231,7 @@ $builder
 
 ### Delegation through forwarding
 
-Both reader and builder are intentionally thin facades.  
+Both reader and builder are intentionally thin facades.
 Missing methods are forwarded via `__call` to the concrete reader or builder of the active provider.
 
 This has two major benefits:
@@ -245,7 +243,7 @@ This has two major benefits:
 
 ## Automatic provider discovery
 
-InvoiceSuite does not hard-code all providers in one central list.  
+InvoiceSuite does not hard-code all providers in one central list.
 Instead, providers are discovered automatically.
 
 This is handled by `InvoiceSuiteClassFinder`.
@@ -258,15 +256,15 @@ The process is:
 4. register them as available providers
 5. cache the result
 
-This is an important part of the extensibility story:  
+This is an important part of the extensibility story:
 New formats are integrated by adding a new provider, not by extending a central switch statement.
 
 ---
 
 ## How a document format is recognized
 
-Format recognition happens **inside the provider itself**.  
-The central reader only asks:  
+Format recognition happens **inside the provider itself**.
+The central reader only asks:
 **“Which provider can process this content?”**
 
 For this, every provider implements:
@@ -288,14 +286,14 @@ Depending on the format, a provider may use different criteria:
 - **FatturaPA**
   - checks the root structure and header elements
 
-This means the recognition logic lives exactly where it belongs:  
+This means the recognition logic lives exactly where it belongs:
 **inside the format definition itself**.
 
 ---
 
 ## Anatomy of a provider
 
-A provider is the format-specific description unit.  
+A provider is the format-specific description unit.
 Conceptually, a custom provider typically looks like this:
 
 ```php
@@ -397,7 +395,7 @@ class MyFormatProvider extends InvoiceSuiteAbstractDocumentFormatProvider
 
 ### Why provider parameters matter
 
-`getParameters()` is intentionally open-ended.  
+`getParameters()` is intentionally open-ended.
 It allows a provider to store all format- or profile-relevant constants, such as:
 
 - context parameters
@@ -448,7 +446,7 @@ The provider determines the root class:
 public function getRootClassName(): string
 ```
 
-The builder initializes an empty document model from this class.  
+The builder initializes an empty document model from this class.
 The reader deserializes incoming content directly into that root class.
 
 The serializer configuration is also defined by the provider:
@@ -597,7 +595,7 @@ This layer is provider-dependent as well.
 
 ### PDF reader
 
-The PDF reader extracts attachments from a PDF and looks for the embedded invoice document.  
+The PDF reader extracts attachments from a PDF and looks for the embedded invoice document.
 A provider is considered only if:
 
 - the embedded content matches the provider
@@ -632,14 +630,14 @@ Currently, the most relevant validators are:
 
 ### XSD validation
 
-XSD validation uses the schema file provided by the provider.  
+XSD validation uses the schema file provided by the provider.
 A provider is suitable for XSD validation if it exposes a valid XSD file.
 
 ### KoSIT validation
 
 KoSIT validation is a separate rule-based validation layer and is especially relevant for XRechnung.
 
-The important point is:  
+The important point is:
 The provider remains the authoritative source for identifying the document format and its technical capabilities.
 
 ---
@@ -721,5 +719,5 @@ The central collaboration model is:
 - **DTOs** as the neutral exchange model
 - **PDF, validation, and visualization layers** as complementary building blocks
 
-The provider concept is the most important architectural element:  
+The provider concept is the most important architectural element:
 It makes it possible to integrate new formats without unnecessarily complicating the public API or existing formats.

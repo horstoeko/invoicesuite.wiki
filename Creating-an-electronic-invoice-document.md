@@ -1,5 +1,3 @@
-# Creating an electronic invoice document
-
 This page explains how to generate an electronic invoice with InvoiceSuite.
 
 The examples on this page are based on the provided sample files:
@@ -19,14 +17,25 @@ Both examples use the provider `zffxcomfort`, which generates a **Factur-X / ZUG
   - [1. Create the builder](#1-create-the-builder)
   - [2. Fill the document header](#2-fill-the-document-header)
   - [3. Add seller and buyer data](#3-add-seller-and-buyer-data)
+    - [Seller data](#seller-data)
+    - [Buyer data](#buyer-data)
   - [4. Add delivery, references, taxes, payment information, and totals](#4-add-delivery-references-taxes-payment-information-and-totals)
+    - [Delivery date](#delivery-date)
+    - [Buyer reference](#buyer-reference)
+    - [Tax breakdown](#tax-breakdown)
+    - [Payment terms and payment means](#payment-terms-and-payment-means)
+    - [Document totals](#document-totals)
   - [5. Add invoice lines](#5-add-invoice-lines)
+    - [First line item](#first-line-item)
+    - [Second line item](#second-line-item)
   - [6. Save the XML document](#6-save-the-xml-document)
 - [Workflow B: build the invoice from DTOs](#workflow-b-build-the-invoice-from-dtos)
   - [1. Create the document header DTO](#1-create-the-document-header-dto)
   - [2. Add invoice line DTOs](#2-add-invoice-line-dtos)
   - [3. Generate the document from the DTO structure](#3-generate-the-document-from-the-dto-structure)
 - [How to read the BT annotations in the Factur-X / ZUGFeRD builder](#how-to-read-the-bt-annotations-in-the-factur-x--zugferd-builder)
+  - [Why these annotations are helpful](#why-these-annotations-are-helpful)
+  - [Important limitation](#important-limitation)
 - [Which workflow should you use?](#which-workflow-should-you-use)
 - [Practical advice](#practical-advice)
 
