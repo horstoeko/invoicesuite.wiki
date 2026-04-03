@@ -265,7 +265,7 @@ The following table lists all annotated standard BT rules currently found in the
     </tr>
     <tr>
       <td valign="top"><code>BT-20</code></td>
-      <td valign="top">_BASIC WL</td>
+      <td valign="top">BASIC WL</td>
       <td valign="top">Text description of the payment terms</td>
     </tr>
     <tr>
