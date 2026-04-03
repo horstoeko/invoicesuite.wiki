@@ -1,17 +1,3 @@
-## Overview
-
-InvoiceSuite provides a central configuration class named `InvoiceSuiteSettings`.
-
-This class contains **global, static settings** that influence selected parts of the library, especially XML serialization behavior and the configuration of the internal JMS serializer.
-
-However, these settings are **not applied uniformly to every format provider**. This is an important architectural detail:
-
-- some providers actively use `InvoiceSuiteSettings`
-- some providers only use parts of it
-- some providers do not use the formatting-related settings at all
-
-Because of that, `InvoiceSuiteSettings` should be understood as a **shared configuration entry point for supported serializer features**, not as a universal configuration layer that automatically affects every format in the same way.
-
 <!-- omit in toc -->
 ## Table of contents
 
@@ -47,6 +33,20 @@ Because of that, `InvoiceSuiteSettings` should be understood as a **shared confi
 - [What `InvoiceSuiteSettings` does not do](#what-invoicesuitesettings-does-not-do)
 - [Recommendations](#recommendations)
 - [Summary](#summary)
+
+## Overview
+
+InvoiceSuite provides a central configuration class named `InvoiceSuiteSettings`.
+
+This class contains **global, static settings** that influence selected parts of the library, especially XML serialization behavior and the configuration of the internal JMS serializer.
+
+However, these settings are **not applied uniformly to every format provider**. This is an important architectural detail:
+
+- some providers actively use `InvoiceSuiteSettings`
+- some providers only use parts of it
+- some providers do not use the formatting-related settings at all
+
+Because of that, `InvoiceSuiteSettings` should be understood as a **shared configuration entry point for supported serializer features**, not as a universal configuration layer that automatically affects every format in the same way.
 
 ## The configuration class
 

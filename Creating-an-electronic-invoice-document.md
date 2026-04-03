@@ -1,15 +1,7 @@
-This page explains how to generate an electronic invoice with InvoiceSuite.
-
-The examples on this page are based on the provided sample files:
-
-- `01_BuildInvoice.php`
-- `01_BuildInvoiceFromDTO.php`
-
-Both examples use the provider `zffxcomfort`, which generates a **Factur-X / ZUGFeRD COMFORT** invoice document. The same overall workflow also applies to other providers, although available methods, supported features, and profile restrictions may differ.
-
 <!-- omit in toc -->
 ## Table of contents
 
+- [Information](#information)
 - [Overview](#overview)
 - [Before you start](#before-you-start)
 - [Choose the target format](#choose-the-target-format)
@@ -38,6 +30,17 @@ Both examples use the provider `zffxcomfort`, which generates a **Factur-X / ZUG
   - [Important limitation](#important-limitation)
 - [Which workflow should you use?](#which-workflow-should-you-use)
 - [Practical advice](#practical-advice)
+
+## Information
+
+This page explains how to generate an electronic invoice with InvoiceSuite.
+
+The examples on this page are based on the provided sample files:
+
+- `01_BuildInvoice.php`
+- `01_BuildInvoiceFromDTO.php`
+
+Both examples use the provider `zffxcomfort`, which generates a **Factur-X / ZUGFeRD COMFORT** invoice document. The same overall workflow also applies to other providers, although available methods, supported features, and profile restrictions may differ.
 
 ## Overview
 
