@@ -1,83 +1,155 @@
 # Table of Contents
 
+<!-- omit in toc -->
 - [Overview](#overview)
-- [Architecture model](#architecture-model)
-- [Provider concept](#provider-concept)
-- [Document flow](#document-flow)
-- [DTO layer](#dto-layer)
-- [Format families and supporting layers](#format-families-and-supporting-layers)
-- [Summary](#summary)
+- [Architecture](#architecture)
+  - [The central idea](#the-central-idea)
+  - [The main building blocks](#the-main-building-blocks)
+  - [A typical processing flow](#a-typical-processing-flow)
+- [The provider concept](#the-provider-concept)
+  - [What a provider defines](#what-a-provider-defines)
+  - [Why the provider model matters](#why-the-provider-model-matters)
+  - [A conceptual provider skeleton](#a-conceptual-provider-skeleton)
+- [How reading and building work](#how-reading-and-building-work)
+  - [Reading a document](#reading-a-document)
+  - [Building a document](#building-a-document)
+  - [Forwarding and the unified API](#forwarding-and-the-unified-api)
+- [How formats are discovered and recognized](#how-formats-are-discovered-and-recognized)
+- [The DTO layer](#the-dto-layer)
+- [Current format families](#current-format-families)
+- [Supporting layers](#supporting-layers)
+- [Why the architecture is structured this way](#why-the-architecture-is-structured-this-way)
 
 # Overview
 
-InvoiceSuite is built as a provider-based architecture. Its goal is to offer one consistent API for different electronic invoice formats without mixing format-specific rules into one monolithic implementation.
+InvoiceSuite is designed as a **provider-based architecture** for electronic invoices. The main goal is to offer one stable API for multiple invoice syntaxes and profiles while keeping the format-specific rules in well-separated components.
 
-In practice, this means that application code works with a small number of central entry points, while the actual document logic is delegated to the provider, reader, builder, serializer, and model classes that belong to the selected format.
+From an application point of view, the library exposes only a few central entry points. Internally, however, the processing is split into providers, format-specific readers and builders, format-bound model classes, and a neutral DTO layer. This makes the library easier to extend and easier to use at the same time.
 
-# Architecture model
+# Architecture
 
-At a high level, the architecture is built around three ideas:
+## The central idea
 
-1. a unified public API for reading and creating documents
-2. a provider layer that defines the concrete document format
-3. a neutral DTO layer for cross-format data exchange
+InvoiceSuite deliberately separates three concerns:
 
-The main public entry points are:
+- a **unified public API**
+- **format-specific implementations**
+- a **neutral exchange model**
 
-- `InvoiceSuiteDocumentReader`
-- `InvoiceSuiteDocumentBuilder`
+That separation allows application code to work with the same central classes regardless of whether the actual document is created or read as:
 
-The internal structure behind these classes looks like this:
+- ZUGFeRD / Factur-X
+- XRechnung CII
+- XRechnung UBL
+- Peppol BIS Billing 3.0
+- FatturaPA
+
+The public API stays stable, while the format-specific behavior is encapsulated in the provider layer.
+
+## The main building blocks
+
+At a high level, the architecture consists of five layers.
+
+1. **Public entry points**
+   - `InvoiceSuiteDocumentReader`
+   - `InvoiceSuiteDocumentBuilder`
+
+2. **Provider layer**
+   - classes derived from `InvoiceSuiteAbstractDocumentFormatProvider`
+
+3. **Format-specific reader and builder layer**
+   - readers derived from `InvoiceSuiteAbstractDocumentFormatReader`
+   - builders derived from `InvoiceSuiteAbstractDocumentFormatBuilder`
+
+4. **Format-bound model classes**
+   - for example CII, UBL, or FatturaPA root objects
+
+5. **Neutral DTO layer**
+   - DTO classes in `src/documents/dto`
+
+A compact picture looks like this:
 
 ```text
-Application Code
-    │
-    ├── InvoiceSuiteDocumentReader
-    │       └── delegates to the reader of the matching provider
-    │
-    └── InvoiceSuiteDocumentBuilder
-            └── delegates to the builder of the selected provider
+Application code
+    |
+    +-- InvoiceSuiteDocumentReader
+    |       |
+    |       +-- provider detection
+    |       +-- concrete reader
+    |       +-- format-bound model
+    |       +-- optional conversion to DTO
+    |
+    +-- InvoiceSuiteDocumentBuilder
+            |
+            +-- provider selection by unique ID
+            +-- concrete builder
+            +-- format-bound model
+            +-- optional creation from DTO
 
 Provider
-    │
-    ├── defines format characteristics
-    ├── defines the root model class
-    ├── defines reader and builder classes
-    ├── defines serializer configuration
-    ├── defines PDF support
-    └── defines XSD validation
-
-Concrete Reader / Builder
-    │
-    ├── works with format-bound model classes
-    ├── reads or writes document data
-    ├── serializes or deserializes XML
-    └── converts to or from DTO
+    |
+    +-- format identity
+    +-- recognition logic
+    +-- root class
+    +-- reader class
+    +-- builder class
+    +-- serializer configuration
+    +-- PDF support
+    +-- XSD validation
 ```
 
-This separation keeps the public API stable while allowing each supported format to keep its own syntax rules, serializer settings, and helper logic.
+## A typical processing flow
 
-# Provider concept
+When you **read** a document, the library starts with the serialized content and asks the available providers which one can handle it. Once a provider matches, its concrete reader is instantiated and deserializes the content into the correct root class.
 
-The provider concept is the most important architectural principle in InvoiceSuite.
+When you **build** a document, the flow is the other way around. The application explicitly chooses a provider, the provider chooses the correct builder and root class, and the builder writes the data into the format-specific model. The result can then be serialized as XML or used as the source for a hybrid PDF.
 
-Every format is represented by a class derived from `InvoiceSuiteAbstractDocumentFormatProvider`. A provider is more than a simple identifier. It is the formal description of one concrete document format or profile.
+# The provider concept
 
-A provider typically defines:
+The provider concept is the architectural core of InvoiceSuite.
 
-- a unique provider ID
-- the document content type, for example XML
-- a human-readable description
-- format-specific parameters such as profile or customization identifiers
-- the root model class
-- the reader class
-- the builder class
-- serializer metadata directories, handlers, listeners, subscribers, and groups
-- the logic that decides whether serialized content matches the format
-- PDF-related configuration
-- the XSD file used for schema validation
+A provider is not just an identifier. It is the formal description of a concrete document format or profile. Each provider inherits from:
 
-A simplified custom provider looks like this:
+```php
+horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider
+```
+
+## What a provider defines
+
+A provider typically defines all technical characteristics that belong to a format:
+
+- a **unique ID** such as `zffxcomfort` or `peppol30invoice`
+- the **content type**, for example XML
+- a **human-readable description**
+- format-specific **parameters** such as profile constants or identifiers
+- the **root class** of the document model
+- the concrete **reader class**
+- the concrete **builder class**
+- the **JMS serializer configuration**
+- the **recognition logic** for incoming content
+- the **PDF attachment rules** and the PDF constructor class
+- the **XSD filename** used for schema validation
+
+This means the provider answers questions such as:
+
+- How can this format be recognized?
+- Which object class should be used as the root document?
+- Which reader and builder belong to this format?
+- Which serializer metadata, handlers, listeners, and subscribers are needed?
+- Can this format be embedded into a PDF?
+- Which XSD belongs to this format?
+
+## Why the provider model matters
+
+This model has a few important consequences.
+
+First, InvoiceSuite does not need one giant switch statement for all supported invoice syntaxes. Second, new formats can be added locally by creating a new provider and the related reader and builder classes. Third, format-specific behavior stays close to the format instead of being scattered across the library.
+
+For applications, the benefit is that the public API remains stable even when more providers are added later.
+
+## A conceptual provider skeleton
+
+A custom provider conceptually looks like this:
 
 ```php
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
@@ -108,11 +180,6 @@ class MyFormatProvider extends InvoiceSuiteAbstractDocumentFormatProvider
         ];
     }
 
-    public function getSerializedContentMatchesScheme(string $serializedContent): bool
-    {
-        return true;
-    }
-
     public function getRootClassName(): string
     {
         return MyRootDocument::class;
@@ -127,18 +194,23 @@ class MyFormatProvider extends InvoiceSuiteAbstractDocumentFormatProvider
     {
         return MyFormatBuilder::class;
     }
+
+    public function getSerializedContentMatchesScheme(string $serializedContent): bool
+    {
+        return true;
+    }
 }
 ```
 
-The provider also contains the recognition logic for incoming content. This is why format detection does not live in one central switch statement. Instead, the central reader asks each provider whether it can handle the content.
+The real providers usually define more details, especially serializer metadata, handler classes, PDF support, and validation settings. But the basic idea is already visible in this reduced skeleton: one provider brings together everything that makes a format work.
 
-That design brings two important benefits. First, the format-specific logic stays close to the format itself. Second, adding a new format is straightforward: implement a new provider, connect it to a reader and builder, and let the discovery mechanism find it.
+# How reading and building work
 
-# Document flow
+## Reading a document
 
-Reading and building use the same architectural pattern: a small public facade delegates to the concrete implementation of the active provider.
+The main entry point for reading is `InvoiceSuiteDocumentReader`.
 
-To read a document, application code creates a reader from serialized content:
+A minimal example looks like this:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
@@ -146,27 +218,90 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 $reader = InvoiceSuiteDocumentReader::createFromContent($xmlContent);
 ```
 
-Internally, InvoiceSuite resolves the available providers, asks each one whether it matches the content, and then instantiates the corresponding concrete reader.
+Internally, the library performs these steps:
 
-To create a document, the provider is selected explicitly:
+1. collect the available providers
+2. ask each provider whether the content matches its scheme
+3. pick the first matching provider
+4. create the concrete reader class for that provider
+5. deserialize the content into the provider-specific root object
+
+The caller does not need to know in advance whether the content is CII, UBL, ZUGFeRD, Peppol, or FatturaPA.
+
+## Building a document
+
+The main entry point for creating a document is `InvoiceSuiteDocumentBuilder`.
+
+A minimal example looks like this:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 
 $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
+
+$builder
+    ->setDocumentNo('RE-2026-0001')
+    ->setDocumentCurrency('EUR');
 ```
 
-This is an important distinction. Reading is driven by provider recognition. Building is driven by explicit provider choice.
+Here the provider is selected explicitly, because the target format must be known before the document can be constructed. The provider determines the concrete builder class, the root class, the serializer setup, and all profile-specific behavior.
 
-Both facades are intentionally thin. Missing methods are forwarded through `__call` to the concrete reader or builder of the active provider. This keeps the entry points simple while still exposing rich format-specific behavior.
+## Forwarding and the unified API
 
-The concrete document representation is based on the provider-defined root model class together with JMS Serializer. The provider decides which class is used as the document root and which serializer configuration is applied. The builder initializes that root object for document creation, and the reader deserializes incoming content into that same root object.
+Both `InvoiceSuiteDocumentReader` and `InvoiceSuiteDocumentBuilder` act as thin facades. Missing method calls are forwarded to the active concrete reader or builder via `__call`.
 
-# DTO layer
+This is an important architectural detail because it allows InvoiceSuite to provide one entry point per direction of work while still keeping the actual business logic in provider-specific classes.
 
-The DTO layer provides a neutral, format-independent exchange model under `src/documents/dto`. It represents invoice data such as header values, parties, addresses, notes, taxes, prices, positions, references, payment terms, and totals without exposing the application to a specific XML syntax.
+From the outside, the library feels unified. Internally, the format-specific implementation remains cleanly separated.
 
-A reader can convert a provider-specific document into DTOs:
+# How formats are discovered and recognized
+
+Providers are not hard-coded in one central registry. Instead, InvoiceSuite discovers them automatically through `InvoiceSuiteClassFinder`.
+
+The general idea is:
+
+1. inspect the Composer class map
+2. find all subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`
+3. register them as available providers
+4. cache the result
+
+Once the providers are known, the reader can use their recognition logic.
+
+The decisive method is:
+
+```php
+public function getSerializedContentMatchesScheme(string $serializedContent): bool
+```
+
+Typical recognition markers are:
+
+- **CII / ZUGFeRD / Factur-X / XRechnung CII**
+  - `GuidelineSpecifiedDocumentContextParameter`
+- **UBL / Peppol / XRechnung UBL**
+  - `CustomizationID` and `ProfileID`
+- **FatturaPA**
+  - format-specific root and header structure
+
+This puts the recognition logic exactly where it belongs: inside the format definition itself.
+
+# The DTO layer
+
+One of the most useful architectural features of InvoiceSuite is the DTO layer under `src/documents/dto`.
+
+The DTO classes provide a neutral, cross-format invoice model for concepts such as:
+
+- document header
+- parties and addresses
+- notes
+- references
+- line items
+- taxes
+- totals
+- payment terms
+
+This layer is important because it decouples the **business invoice model** from the **technical target syntax**.
+
+Reading into a DTO can look like this:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
@@ -177,7 +312,7 @@ $dto = null;
 $reader->convertToDTO($dto);
 ```
 
-A builder can create a provider-specific document from DTOs:
+Building from a DTO can look like this:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
@@ -186,47 +321,88 @@ $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoic
 $builder->createFromDTO($dto);
 ```
 
-This makes several common use cases much easier:
+The DTO layer makes scenarios such as these much easier:
 
-- reading one format and processing it in business code
-- converting from one format into another
-- building invoices from application-level objects instead of XML model classes
-- reusing the same business data for multiple output formats
+- reading one format and processing it in application code
+- converting from one format family to another
+- building a document without manually touching UBL or CII model classes
+- reusing the same business data for several target formats
 
-The DTO layer is therefore not just a convenience API. It is the architectural bridge between the external application model and the internal document formats.
+A simple conversion flow therefore becomes possible:
 
-# Format families and supporting layers
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 
-InvoiceSuite currently groups its document logic into several provider families.
+$reader = InvoiceSuiteDocumentReader::createFromContent($sourceXml);
 
-The ZUGFeRD / Factur-X family includes providers such as:
+$dto = null;
+$reader->convertToDTO($dto);
 
-- `zffxminimum`
-- `zffxbasic`
-- `zffxbasicwl`
-- `zffxcomfort`
-- `zffxextended`
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungublinvoice');
+$builder->createFromDTO($dto);
 
-XRechnung is represented in two syntax families:
+$convertedXml = $builder->getContent();
+```
 
-- CII-based: `xrechnungcii`
-- UBL-based: `xrechnungublinvoice`, `xrechnungublcreditnote`
+# Current format families
 
-Peppol BIS Billing 3.0 is represented by:
+In the current codebase, the provider architecture is grouped around a few important families.
 
-- `peppol30invoice`
-- `peppol30creditnote`
+- **ZUGFeRD / Factur-X**
+  - `zffxminimum`
+  - `zffxbasic`
+  - `zffxbasicwl`
+  - `zffxcomfort`
+  - `zffxextended`
 
-A dedicated `fatturapa` provider covers the Italian format.
+- **XRechnung**
+  - `xrechnungcii`
+  - `xrechnungublinvoice`
+  - `xrechnungublcreditnote`
 
-Around the core reader, builder, provider, and DTO model, the library also contains supporting layers for PDF-embedded invoices, schema and rule validation, visualization, and backward compatibility with older Zugferd-oriented APIs.
+- **Peppol BIS Billing 3.0**
+  - `peppol30invoice`
+  - `peppol30creditnote`
 
-These layers build on top of the same provider-based core. They do not replace it.
+- **FatturaPA**
+  - `fatturapa`
 
-# Summary
+One important architectural insight is that XRechnung is represented in two technical families: a CII-based variant and a UBL-based variant. That is why the provider model works so well here. The functional business concept is similar, but the syntax families and technical implementation paths are different.
 
-InvoiceSuite is a cross-format architecture for electronic invoices built around a provider model.
+# Supporting layers
 
-The public API stays compact, the provider defines the format, the reader and builder implement the operational behavior, and the DTO layer provides a neutral bridge for business data and format conversion.
+On top of the core provider-reader-builder architecture, the library contains several supporting layers.
 
-This architecture keeps the library extensible, reduces central special-case logic, and makes it possible to support multiple invoice standards without sacrificing a consistent programming model.
+- **PDF layer**
+  - `InvoiceSuitePdfDocumentBuilder`
+  - `InvoiceSuitePdfDocumentReader`
+  - used for hybrid PDF invoices with embedded XML
+
+- **Validation layer**
+  - schema validation through XSD-based validators
+  - rule-based validation through the KoSIT validator
+
+- **Visualization layer**
+  - `InvoiceSuiteVisualizer`
+  - renders human-readable output such as HTML or PDF views
+
+- **Legacy compatibility layer**
+  - especially under `src/compat/zugferd`
+  - helps migrate older code to the newer architecture
+
+These layers are intentionally built around the same provider concept instead of bypassing it.
+
+# Why the architecture is structured this way
+
+The architecture aims to balance three things: a stable public API, clear separation of responsibilities, and extensibility.
+
+The provider-based design makes that possible.
+
+- **Application code stays simple** because it works with `InvoiceSuiteDocumentReader` and `InvoiceSuiteDocumentBuilder`.
+- **Format logic stays local** because every provider carries its own recognition logic, root class, serializer setup, and PDF/validation details.
+- **New formats are easier to add** because the architecture does not depend on one giant central decision block.
+- **Conversion is easier to implement** because the DTO layer provides a neutral exchange model.
+- **Technical peculiarities stay near the format** instead of being spread across the whole library.
+
+In short, InvoiceSuite is not just a collection of invoice models. It is a deliberately structured processing platform for multiple electronic invoice syntaxes and profiles.

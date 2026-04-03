@@ -1,99 +1,306 @@
 # Table of Contents
 
+<!-- omit in toc -->
 - [Overview](#overview)
 - [Configuration model](#configuration-model)
+  - [The role of `InvoiceSuiteSettings`](#the-role-of-invoicesuitesettings)
+  - [Default values](#default-values)
+  - [Why provider support matters](#why-provider-support-matters)
 - [Available settings](#available-settings)
-- [Provider support](#provider-support)
-- [Typical usage](#typical-usage)
-- [Summary](#summary)
+  - [Numeric precision settings](#numeric-precision-settings)
+  - [Decimal and thousands separators](#decimal-and-thousands-separators)
+  - [Special decimal-place mappings](#special-decimal-place-mappings)
+  - [The unit-price helper](#the-unit-price-helper)
+  - [Serializer cache directory](#serializer-cache-directory)
+  - [Package path helpers](#package-path-helpers)
+- [How the settings are used internally](#how-the-settings-are-used-internally)
+- [Provider support and limitations](#provider-support-and-limitations)
+- [Practical usage patterns](#practical-usage-patterns)
+  - [Bootstrap configuration example](#bootstrap-configuration-example)
+  - [Precision example for generated XML](#precision-example-for-generated-xml)
+  - [Example for unit prices with more decimals](#example-for-unit-prices-with-more-decimals)
+  - [Example for serializer cache configuration](#example-for-serializer-cache-configuration)
+- [What `InvoiceSuiteSettings` does not do](#what-invoicesuitesettings-does-not-do)
 
 # Overview
 
-InvoiceSuite provides a central configuration class named `InvoiceSuiteSettings`.
+InvoiceSuite exposes a central configuration class named `InvoiceSuiteSettings`.
 
-This class contains global static settings that influence selected parts of the library, especially number formatting during XML serialization and the cache directory used for the internal JMS serializer.
+This class provides **global, static settings** that influence selected parts of the library, especially numeric formatting during XML serialization and the configuration of the internal JMS serializer. It is an important class, but it is also easy to misunderstand.
 
-One important detail must always be kept in mind: `InvoiceSuiteSettings` is not used in exactly the same way by every provider. Some providers actively use the formatting-related settings, some use only parts of them, and some do not use them for decimal serialization at all.
+The most important point is this: `InvoiceSuiteSettings` is **not** a universal configuration layer that automatically affects every provider in the same way. Some providers actively use its numeric formatting settings. Some only use the serializer cache part. Some formats use their own formatting logic.
 
 # Configuration model
 
-The central configuration class is:
+## The role of `InvoiceSuiteSettings`
+
+The central class is:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 ```
 
-`InvoiceSuiteSettings` is static. The settings do not belong to a reader, builder, provider, or document instance. They belong to the current PHP process.
+`InvoiceSuiteSettings` stores its values statically. That means the settings belong to the current PHP process, not to a single builder instance, reader instance, provider instance, or invoice document.
 
-That means:
+This has a few practical consequences:
 
-- a changed setting affects later document operations in the same process
-- the configuration is usually done once during application bootstrap
-- the settings should be understood as shared runtime configuration, not as per-document options
+- changing a setting affects later operations in the same process
+- settings are usually configured once during bootstrap
+- settings are shared across later readers and builders
+- there is no provider-local settings object
 
-In practice, this makes `InvoiceSuiteSettings` a small but important infrastructure class. It is best used early in the application lifecycle, for example in a bootstrap file, a framework service provider, a CLI entry point, or a test setup.
+## Default values
+
+Out of the box, the class defines these defaults:
+
+- amount decimals: `2`
+- quantity decimals: `2`
+- percent decimals: `2`
+- measure decimals: `2`
+- decimal separator: `.`
+- thousands separator: empty string
+- special decimal-place maps: empty array
+- serializer cache directory: empty string
+
+Those defaults are deliberately conservative and are suitable for many XML invoice generation scenarios.
+
+## Why provider support matters
+
+The presence of a setting method does not automatically mean that every provider uses it.
+
+For example, the numeric precision and separator settings only matter if the serializer handler of the active format actually reads from `InvoiceSuiteSettings`. This is true for some provider families and not true in the same way for others.
+
+That is why configuration should always be understood in two layers:
+
+1. what the configuration class offers
+2. where the active provider actually consumes those settings
 
 # Available settings
 
-The class provides a focused set of settings rather than a huge configuration surface.
+## Numeric precision settings
 
-For numeric formatting, InvoiceSuite supports global precision settings for common categories:
+`InvoiceSuiteSettings` provides four basic precision categories:
 
-- `setAmountDecimals(int $decimals)`
-- `setQuantityDecimals(int $decimals)`
-- `setPercentDecimals(int $decimals)`
-- `setMeasureDecimals(int $decimals)`
+- `getAmountDecimals()` / `setAmountDecimals(int $decimals)`
+- `getQuantityDecimals()` / `setQuantityDecimals(int $decimals)`
+- `getPercentDecimals()` / `setPercentDecimals(int $decimals)`
+- `getMeasureDecimals()` / `setMeasureDecimals(int $decimals)`
 
-It also supports control over decimal and thousands separators:
+These methods are used to control the decimal precision for different kinds of numeric values when supported providers generate XML.
 
-- `setDecimalSeparator(string $separator)`
-- `setThousandsSeparator(string $separator)`
-
-For special XML nodes that require a different precision, `InvoiceSuiteSettings` supports path-based overrides:
-
-- `setSpecialDecimalPlacesMaps(array $maps)`
-- `addSpecialDecimalPlacesMap(string $nodePath, int $decimals)`
-- `getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces)`
-
-Because unit prices are a frequent special case, the class also provides a convenience helper:
+A typical setup looks like this:
 
 ```php
-InvoiceSuiteSettings::setUnitAmountDecimals(int $decimals);
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::setAmountDecimals(2);
+InvoiceSuiteSettings::setQuantityDecimals(4);
+InvoiceSuiteSettings::setPercentDecimals(2);
+InvoiceSuiteSettings::setMeasureDecimals(3);
 ```
 
-That helper registers special decimal mappings for common unit price paths in supported CII and UBL structures.
+In practice, these categories usually mean:
 
-In addition, the serializer cache directory can be configured globally:
+- **amount decimals** for monetary amounts such as line totals and invoice totals
+- **quantity decimals** for invoiced quantities
+- **percent decimals** for tax rates or discount percentages
+- **measure decimals** for additional measurable values where separate control is helpful
+
+The corresponding getter methods are useful when you want to inspect or reuse the current configuration in your own bootstrap or helper code:
+
+```php
+$currentAmountPrecision = InvoiceSuiteSettings::getAmountDecimals();
+$currentQuantityPrecision = InvoiceSuiteSettings::getQuantityDecimals();
+```
+
+## Decimal and thousands separators
+
+The class also exposes:
+
+- `getDecimalSeparator()` / `setDecimalSeparator(string $separator)`
+- `getThousandsSeparator()` / `setThousandsSeparator(string $separator)`
+
+These methods control how numeric values are rendered into strings by supported serializer handlers.
+
+Typical configuration:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::setDecimalSeparator('.');
+InvoiceSuiteSettings::setThousandsSeparator('');
+```
+
+For machine-readable XML, this is usually the safest choice:
+
+- decimal separator: `.`
+- thousands separator: empty string
+
+That avoids localized formatting such as `1.234,56`, which would be inappropriate in XML invoice numeric fields.
+
+## Special decimal-place mappings
+
+Some XML nodes need a different precision than the general amount precision. This is why `InvoiceSuiteSettings` supports path-specific mappings:
+
+- `getSpecialDecimalPlacesMaps()`
+- `getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces)`
+- `setSpecialDecimalPlacesMaps(array $maps)`
+- `addSpecialDecimalPlacesMap(string $nodePath, int $decimals)`
+
+This allows you to say: for one specific XML node path, use a different precision than the default.
+
+Example:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::addSpecialDecimalPlacesMap(
+    '/Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount',
+    6
+);
+```
+
+This is especially useful for values such as unit prices where two decimals may not be enough.
+
+A full reset can also be useful in tests or in controlled bootstrap code:
+
+```php
+InvoiceSuiteSettings::setSpecialDecimalPlacesMaps([
+    '/Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount' => 6,
+]);
+```
+
+`getSpecialDecimalPlacesMap()` is a read helper that returns the matching precision for a path or falls back to the default you pass in.
+
+## The unit-price helper
+
+A very practical convenience method is:
+
+- `setUnitAmountDecimals(int $decimals)`
+
+Instead of registering the most common unit-price XML nodes manually, this helper adds special decimal mappings for the important CII and UBL unit-price paths used by the library.
+
+Example:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::setAmountDecimals(2);
+InvoiceSuiteSettings::setUnitAmountDecimals(6);
+```
+
+This means you can keep normal monetary totals at two decimals while allowing line-level unit prices to use six decimals.
+
+That is often exactly what you want for invoices with:
+
+- very small unit prices
+- large quantities
+- price calculation scenarios where rounding too early would be problematic
+
+## Serializer cache directory
+
+The serializer cache configuration is controlled through:
 
 - `setSerializerCacheDirectory(string $directory)`
 - `getSerializerCacheDirectory()`
 - `hasSerializerCacheDirectory()`
 
-Finally, the class exposes package path helpers such as `getRootDirectory()` and `getSourceDirectory()`. These are utility methods rather than behavioral configuration settings, but they are still part of the public API.
+Example:
 
-# Provider support
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 
-This is the most important part of the configuration story.
+InvoiceSuiteSettings::setSerializerCacheDirectory(__DIR__ . '/cache/jms');
+```
 
-The serializer cache directory is broadly relevant because the abstract readers and builders initialize the internal JMS serializer through the same setup path. In other words, cache-directory configuration is generally applicable across provider families.
+This setting affects the internal JMS serializer that InvoiceSuite builds in the abstract reader and builder classes.
 
-The numeric formatting settings are more specific. They only take effect where the underlying serializer handlers consult `InvoiceSuiteSettings`.
+The getter methods are useful if your application wants to log, debug, or verify the active cache directory:
 
-In the current codebase, the numeric formatting settings are used by the serializer handlers in these provider families:
+```php
+if (InvoiceSuiteSettings::hasSerializerCacheDirectory()) {
+    $cacheDir = InvoiceSuiteSettings::getSerializerCacheDirectory();
+}
+```
 
-- ZUGFeRD / Factur-X
-- Peppol BIS Billing 3.0
-- XRechnung, because the current XRechnung providers reuse the ZUGFeRD or Peppol serializer handler paths
+If no cache directory is configured explicitly, InvoiceSuite falls back to its internal default serializer-cache behavior.
 
-This means settings such as `setAmountDecimals(...)`, `setQuantityDecimals(...)`, `setPercentDecimals(...)`, `setMeasureDecimals(...)`, separator settings, and special decimal path maps are effective for those families.
+## Package path helpers
 
-FatturaPA is different. It uses its own dedicated serializer handler and does not consult the numeric formatting options from `InvoiceSuiteSettings` for decimal serialization in the same way. Because of that, the formatting-related settings should not be assumed to automatically affect FatturaPA output.
+The class also includes two helper methods:
 
-That is the key limitation to remember: `InvoiceSuiteSettings` is a shared configuration entry point for supported serializer features, not a universal formatting layer that every provider interprets identically.
+- `getRootDirectory()`
+- `getSourceDirectory()`
 
-# Typical usage
+These are not behavioral settings. They are path helpers that return:
 
-A common initialization block looks like this:
+- the package root directory
+- the package source directory
+
+Example:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+$rootDir = InvoiceSuiteSettings::getRootDirectory();
+$srcDir = InvoiceSuiteSettings::getSourceDirectory();
+```
+
+These methods are mainly useful in infrastructure code, debugging, testing, or extension scenarios.
+
+# How the settings are used internally
+
+There are two main internal usage paths.
+
+First, supported serializer handlers read the numeric formatting settings when XML values are converted to their string representation. This means the settings mainly affect **document generation**, for example when you call:
+
+```php
+$xml = $builder->getContent();
+```
+
+Second, the serializer cache directory is used when InvoiceSuite initializes its internal JMS serializer in the abstract reader and builder base classes.
+
+So in practice:
+
+- precision and separator settings influence generated XML where the active serializer handler supports them
+- serializer-cache settings influence serializer setup across readers and builders
+
+# Provider support and limitations
+
+This is the most important section for understanding `InvoiceSuiteSettings` correctly.
+
+The numeric formatting settings are effective in provider families whose serializer handlers read from `InvoiceSuiteSettings`.
+
+This applies to:
+
+- **ZUGFeRD / Factur-X**
+- **Peppol BIS Billing 3.0**
+- **XRechnung**
+  - `xrechnungcii` through the CII/ZUGFeRD path
+  - `xrechnungublinvoice` through the UBL/Peppol path
+  - `xrechnungublcreditnote` through the UBL/Peppol path
+
+For these providers, settings such as amount precision, quantity precision, decimal separator, and special decimal maps are meaningful when documents are serialized.
+
+The main limitation is **FatturaPA**. It uses its own serializer handler and should not be assumed to consume the numeric formatting settings in the same way.
+
+That means you should not automatically expect settings such as these to change FatturaPA XML output:
+
+```php
+InvoiceSuiteSettings::setAmountDecimals(4);
+InvoiceSuiteSettings::setDecimalSeparator('.');
+InvoiceSuiteSettings::setUnitAmountDecimals(6);
+```
+
+The serializer cache directory is broader in scope because readers and builders across provider families use the same serializer setup path.
+
+# Practical usage patterns
+
+## Bootstrap configuration example
+
+Because the settings are static and global, configuration is usually performed once during application bootstrap.
+
+A realistic bootstrap block looks like this:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
@@ -108,23 +315,70 @@ InvoiceSuiteSettings::setThousandsSeparator('');
 InvoiceSuiteSettings::setSerializerCacheDirectory(__DIR__ . '/cache/jms');
 ```
 
-This setup is usually done once before creating or reading documents.
+Typical places for this are:
 
-If you only want to increase precision for unit prices while leaving general amount precision unchanged, a smaller configuration is often enough:
+- a framework service provider
+- a bootstrap file
+- a CLI entry point
+- a test setup method
+
+## Precision example for generated XML
+
+Suppose you generate a ZUGFeRD or Peppol invoice and want quantities with four decimals while keeping totals at two decimals.
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+
+InvoiceSuiteSettings::setAmountDecimals(2);
+InvoiceSuiteSettings::setQuantityDecimals(4);
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
+```
+
+In a supported provider family, line totals and document totals will keep the normal two-decimal behavior, while quantities will be formatted with four decimals where the serializer uses quantity precision.
+
+## Example for unit prices with more decimals
+
+A very common use case is a higher precision for unit prices.
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 
 InvoiceSuiteSettings::setAmountDecimals(2);
 InvoiceSuiteSettings::setUnitAmountDecimals(6);
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
 ```
 
-The practical recommendation is simple: use `InvoiceSuiteSettings` deliberately and early, and be aware of the provider-specific behavior. If you rely on formatting output for a specific provider family, validate the generated XML with that family in mind.
+This is useful when a line such as `0.123456` must stay precise even though the invoice totals still need normal monetary rounding.
 
-# Summary
+## Example for serializer cache configuration
 
-`InvoiceSuiteSettings` is the central runtime configuration class of InvoiceSuite.
+In production environments, it can be useful to define the serializer cache explicitly.
 
-It is global, static, and intentionally small. It mainly controls numeric serialization details and the JMS serializer cache directory. Those settings are very useful, but they are not interpreted uniformly by every provider.
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
-For ZUGFeRD / Factur-X, Peppol, and the current XRechnung providers, the numeric formatting settings are part of normal document generation. For FatturaPA, they are not. Keeping that distinction in mind is the key to using configuration correctly.
+InvoiceSuiteSettings::setSerializerCacheDirectory(__DIR__ . '/var/cache/invoicesuite');
+
+$reader = InvoiceSuiteDocumentReader::createFromContent($xmlContent);
+```
+
+This keeps the cache location predictable and easier to manage operationally.
+
+# What `InvoiceSuiteSettings` does not do
+
+A few expectations should be avoided.
+
+`InvoiceSuiteSettings` does **not**:
+
+- create per-document settings objects
+- isolate configuration by provider instance
+- validate whether your chosen precision values are business-appropriate
+- force every provider to use the numeric formatting settings
+- replace provider-specific business rules or validation rules
+
+It is best understood as a **central settings class for selected technical behaviors**, not as a universal policy engine for the whole library.

@@ -1,29 +1,50 @@
 # Table of Contents
 
+<!-- omit in toc -->
 - [Overview](#overview)
-- [Installation via Composer](#installation-via-composer)
-- [Summary](#summary)
+- [Installation](#installation)
+- [Autoloading and first usage](#autoloading-and-first-usage)
+- [What to install next](#what-to-install-next)
 
 # Overview
 
-InvoiceSuite is installed through Composer.
+InvoiceSuite is installed via Composer.
 
-After installation, the library is available in your project through Composer's autoloader and can be used to create, read, validate, visualize, and process supported electronic invoice formats.
+After installation, the library is available through Composer autoloading and can immediately be used to read, build, validate, visualize, or further process supported electronic invoice formats.
 
-# Installation via Composer
+# Installation
 
-Run the following command in your project directory:
+Run the following Composer command in your project:
 
 ```sh
 composer require horstoeko/invoicesuite
 ```
 
-After that, load Composer's autoloader in your PHP code as usual:
+That installs the package and its required dependencies.
+
+# Autoloading and first usage
+
+After installation, make sure your script loads Composer's autoloader:
 
 ```php
-require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 ```
 
-# Summary
+A very small first-use example looks like this:
 
-Once the package is installed through Composer and the autoloader is available, you can start working with the public InvoiceSuite APIs in your application.
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
+```
+
+If that works, the package is installed and autoloading is set up correctly.
+
+# What to install next
+
+After the base package is installed, the next step depends on your use case:
+
+- if you want to **generate invoices**, continue with the page about creating an electronic invoice document
+- if you want to **create hybrid PDF invoices**, continue with the page about creating an electronic invoice PDF document
+- if you want to **tune numeric formatting or serializer behavior**, continue with the configuration page
+- if you want to understand the internal model, continue with the architecture page
