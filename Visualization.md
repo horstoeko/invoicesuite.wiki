@@ -1,5 +1,3 @@
-# Visualization
-
 <!-- omit in toc -->
 # Table of Contents
 
@@ -9,10 +7,21 @@
 - [Rendering HTML markup](#rendering-html-markup)
 - [Rendering PDF output](#rendering-pdf-output)
 - [Working with templates and renderers](#working-with-templates-and-renderers)
+  - [File template renderer](#file-template-renderer)
+  - [String template renderer](#string-template-renderer)
+  - [Laravel renderer](#laravel-renderer)
 - [Implementing your own renderer](#implementing-your-own-renderer)
 - [Customizing PDF generation](#customizing-pdf-generation)
+  - [Paper size](#paper-size)
+  - [Fonts](#fonts)
+  - [Pre-init callback](#pre-init-callback)
+  - [Post-init callback](#post-init-callback)
 - [Using the built-in default template](#using-the-built-in-default-template)
 - [Practical examples](#practical-examples)
+  - [Example 1: render a PDF from an existing XML invoice file](#example-1-render-a-pdf-from-an-existing-xml-invoice-file)
+  - [Example 2: render HTML right after creating an invoice](#example-2-render-html-right-after-creating-an-invoice)
+  - [Example 3: render with a custom PHP template file](#example-3-render-with-a-custom-php-template-file)
+  - [Example 4: render in Laravel with a Blade view](#example-4-render-in-laravel-with-a-blade-view)
 - [When to use visualization and when not to](#when-to-use-visualization-and-when-not-to)
 - [Summary](#summary)
 
