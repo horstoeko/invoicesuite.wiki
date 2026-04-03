@@ -1,5 +1,5 @@
 <!-- omit in toc -->
-# Table of contents
+## Table of contents
 
 - [Overview](#overview)
 - [Validation concepts](#validation-concepts)
@@ -323,6 +323,8 @@ $validator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent)
 
 In remote mode, the validator checks these requirements:
 
+Configuration methods for the local KoSIT runtime, such as custom download URLs, local working directories, or local cleanup handling, do not apply in this mode.
+
 - the input must be XML
 - the PHP `curl` extension must be available
 - a remote host must be configured
@@ -331,7 +333,7 @@ In remote mode, the validator checks these requirements:
 
 ## Customizing the KoSIT setup
 
-The KoSIT validator offers several configuration methods that are useful in real projects.
+The KoSIT validator offers several configuration methods that are useful in real projects. These options only make sense when KoSIT validation is executed **locally**. In **remote mode**, the PHP side does not control the remote validator installation, scenario package, working directory, or local cleanup behavior, so these settings are generally not relevant there.
 
 ### Change the base directory
 
