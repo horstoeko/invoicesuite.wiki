@@ -1,6 +1,5 @@
 # Table of Contents
 
-- [Table of Contents](#table-of-contents)
 - [Overview](#overview)
 - [Source of the mapping](#source-of-the-mapping)
 - [How to use this page](#how-to-use-this-page)
