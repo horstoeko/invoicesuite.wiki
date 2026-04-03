@@ -1,10 +1,105 @@
+<!-- omit in toc -->
+## Table of contentse
+
+- [Architektur / Architecture](#architektur--architecture)
+  - [Deutsch](#deutsch)
+  - [Überblick](#überblick)
+  - [Architektur auf einen Blick](#architektur-auf-einen-blick)
+  - [Grundprinzip](#grundprinzip)
+  - [Die zentrale Idee: das Provider-Konzept](#die-zentrale-idee-das-provider-konzept)
+    - [Was ein Provider konkret beschreibt](#was-ein-provider-konkret-beschreibt)
+    - [Beispiel: explizite Provider-Auswahl beim Erzeugen](#beispiel-explizite-provider-auswahl-beim-erzeugen)
+  - [Reader und Builder als formatneutrale Fassade](#reader-und-builder-als-formatneutrale-fassade)
+    - [Reader](#reader)
+    - [Builder](#builder)
+    - [Delegation per Forwarding](#delegation-per-forwarding)
+  - [Automatische Provider-Erkennung](#automatische-provider-erkennung)
+  - [Wie ein Dokumentformat erkannt wird](#wie-ein-dokumentformat-erkannt-wird)
+    - [Typische Erkennungsmerkmale](#typische-erkennungsmerkmale)
+  - [Aufbau eines Providers](#aufbau-eines-providers)
+    - [Warum Provider-Parameter wichtig sind](#warum-provider-parameter-wichtig-sind)
+  - [Reader und Builder pro Provider](#reader-und-builder-pro-provider)
+    - [Reader](#reader-1)
+    - [Builder](#builder-1)
+  - [Serializer und Root-Objekt](#serializer-und-root-objekt)
+  - [DTO-Schicht als neutrales Austauschmodell](#dto-schicht-als-neutrales-austauschmodell)
+    - [Lesen in DTO](#lesen-in-dto)
+    - [Schreiben aus DTO](#schreiben-aus-dto)
+    - [Warum die DTO-Schicht wichtig ist](#warum-die-dto-schicht-wichtig-ist)
+  - [Formatübergreifende Konvertierung](#formatübergreifende-konvertierung)
+  - [Aktuelle Provider-Familien](#aktuelle-provider-familien)
+    - [ZUGFeRD / Factur-X](#zugferd--factur-x)
+    - [XRechnung](#xrechnung)
+    - [Peppol BIS Billing 3.0](#peppol-bis-billing-30)
+    - [FatturaPA](#fatturapa)
+  - [PDF-Schicht](#pdf-schicht)
+    - [PDF Reader](#pdf-reader)
+    - [PDF Builder](#pdf-builder)
+  - [Validierung](#validierung)
+    - [XSD-Validierung](#xsd-validierung)
+    - [KoSIT-Validierung](#kosit-validierung)
+  - [Visualisierung](#visualisierung)
+  - [Legacy-Kompatibilität](#legacy-kompatibilität)
+  - [Warum diese Architektur gewählt wurde](#warum-diese-architektur-gewählt-wurde)
+    - [1. Klare Trennung der Verantwortlichkeiten](#1-klare-trennung-der-verantwortlichkeiten)
+    - [2. Gute Erweiterbarkeit](#2-gute-erweiterbarkeit)
+    - [3. Einheitliche Nutzung trotz unterschiedlicher Standards](#3-einheitliche-nutzung-trotz-unterschiedlicher-standards)
+    - [4. Saubere Konvertierungsstrategie](#4-saubere-konvertierungsstrategie)
+    - [5. Technische Besonderheiten bleiben beim Format](#5-technische-besonderheiten-bleiben-beim-format)
+  - [Zusammenfassung](#zusammenfassung)
+  - [English](#english)
+  - [Overview](#overview)
+  - [Architecture at a glance](#architecture-at-a-glance)
+  - [Core principle](#core-principle)
+  - [The central idea: the provider concept](#the-central-idea-the-provider-concept)
+    - [What a provider actually describes](#what-a-provider-actually-describes)
+    - [Example: explicit provider selection for building](#example-explicit-provider-selection-for-building)
+  - [Reader and builder as format-neutral facades](#reader-and-builder-as-format-neutral-facades)
+    - [Reader](#reader-2)
+    - [Builder](#builder-2)
+    - [Delegation through forwarding](#delegation-through-forwarding)
+  - [Automatic provider discovery](#automatic-provider-discovery)
+  - [How a document format is recognized](#how-a-document-format-is-recognized)
+    - [Typical recognition markers](#typical-recognition-markers)
+  - [Anatomy of a provider](#anatomy-of-a-provider)
+    - [Why provider parameters matter](#why-provider-parameters-matter)
+  - [Reader and builder per provider](#reader-and-builder-per-provider)
+    - [Reader](#reader-3)
+    - [Builder](#builder-3)
+  - [Serializer and root object](#serializer-and-root-object)
+  - [DTO layer as a neutral exchange model](#dto-layer-as-a-neutral-exchange-model)
+    - [Reading into a DTO](#reading-into-a-dto)
+    - [Writing from a DTO](#writing-from-a-dto)
+    - [Why the DTO layer matters](#why-the-dto-layer-matters)
+  - [Cross-format conversion](#cross-format-conversion)
+  - [Current provider families](#current-provider-families)
+    - [ZUGFeRD / Factur-X](#zugferd--factur-x-1)
+    - [XRechnung](#xrechnung-1)
+    - [Peppol BIS Billing 3.0](#peppol-bis-billing-30-1)
+    - [FatturaPA](#fatturapa-1)
+  - [PDF layer](#pdf-layer)
+    - [PDF reader](#pdf-reader-1)
+    - [PDF builder](#pdf-builder-1)
+  - [Validation](#validation)
+    - [XSD validation](#xsd-validation)
+    - [KoSIT validation](#kosit-validation)
+  - [Visualization](#visualization)
+  - [Legacy compatibility](#legacy-compatibility)
+  - [Why this architecture was chosen](#why-this-architecture-was-chosen)
+    - [1. Clear separation of responsibilities](#1-clear-separation-of-responsibilities)
+    - [2. Strong extensibility](#2-strong-extensibility)
+    - [3. Unified usage across different standards](#3-unified-usage-across-different-standards)
+    - [4. Clean conversion strategy](#4-clean-conversion-strategy)
+    - [5. Technical specifics stay with the format](#5-technical-specifics-stay-with-the-format)
+  - [Summary](#summary)
+
 # Architektur / Architecture
 
 ## Deutsch
 
 ## Überblick
 
-InvoiceSuite ist als **providerbasierte Architektur** aufgebaut.  
+InvoiceSuite ist als **providerbasierte Architektur** aufgebaut.
 Das zentrale Ziel ist, unterschiedliche E-Invoice-Standards unter einer einheitlichen API zusammenzuführen, ohne die formatspezifischen Regeln zu vermischen.
 
 Im Kern besteht die Architektur aus fünf Ebenen:
@@ -99,7 +194,7 @@ Die öffentliche API bleibt also stabil, während die Formatlogik in den Provide
 
 Das **Provider-Konzept** ist der Kern von InvoiceSuite.
 
-Ein Provider beschreibt ein konkretes Dokumentformat oder Profil vollständig.  
+Ein Provider beschreibt ein konkretes Dokumentformat oder Profil vollständig.
 Er ist damit nicht nur eine Kennung, sondern die **zentrale Formatdefinition**.
 
 Jeder Provider leitet sich ab von:
@@ -143,7 +238,7 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
 ```
 
-Hier wird also nicht geraten oder automatisch erkannt.  
+Hier wird also nicht geraten oder automatisch erkannt.
 Beim Schreiben muss die Anwendung bewusst sagen, **für welches Zielformat** gebaut werden soll.
 
 ---
@@ -189,7 +284,7 @@ $builder
 
 ### Delegation per Forwarding
 
-Sowohl Reader als auch Builder sind bewusst schlanke Fassaden.  
+Sowohl Reader als auch Builder sind bewusst schlanke Fassaden.
 Fehlende Methoden werden per `__call` an den konkreten Reader bzw. Builder des aktiven Providers weitergereicht.
 
 Das hat zwei Vorteile:
@@ -201,7 +296,7 @@ Das hat zwei Vorteile:
 
 ## Automatische Provider-Erkennung
 
-InvoiceSuite registriert die Provider nicht hart verdrahtet in einer festen Liste.  
+InvoiceSuite registriert die Provider nicht hart verdrahtet in einer festen Liste.
 Stattdessen werden sie automatisch ermittelt.
 
 Dafür verwendet die Bibliothek `InvoiceSuiteClassFinder`.
@@ -214,15 +309,15 @@ Das Prinzip:
 4. die Treffer werden als verfügbare Provider registriert
 5. das Ergebnis wird gecacht
 
-Das ist wichtig für die Erweiterbarkeit:  
+Das ist wichtig für die Erweiterbarkeit:
 Neue Formate werden nicht über zentrale Switch-Blöcke eingebunden, sondern durch das Hinzufügen eines neuen Providers.
 
 ---
 
 ## Wie ein Dokumentformat erkannt wird
 
-Die Erkennung eines Formats geschieht **im Provider selbst**.  
-Die zentrale Reader-Klasse fragt nur:  
+Die Erkennung eines Formats geschieht **im Provider selbst**.
+Die zentrale Reader-Klasse fragt nur:
 **„Welcher Provider kann diesen Inhalt verarbeiten?“**
 
 Jeder Provider implementiert dazu:
@@ -244,14 +339,14 @@ Je nach Format verwendet ein Provider unterschiedliche Kriterien:
 - **FatturaPA**
   - Prüfung auf Root-Struktur und Header-Elemente
 
-Damit liegt die Erkennungslogik genau dort, wo sie hingehört:  
+Damit liegt die Erkennungslogik genau dort, wo sie hingehört:
 **im Format selbst**.
 
 ---
 
 ## Aufbau eines Providers
 
-Ein Provider ist die formatbezogene Beschreibungseinheit.  
+Ein Provider ist die formatbezogene Beschreibungseinheit.
 Typischerweise sieht ein eigener Provider konzeptionell so aus:
 
 ```php
@@ -353,7 +448,7 @@ class MyFormatProvider extends InvoiceSuiteAbstractDocumentFormatProvider
 
 ### Warum Provider-Parameter wichtig sind
 
-`getParameters()` ist bewusst offen gehalten.  
+`getParameters()` ist bewusst offen gehalten.
 Hier hinterlegt ein Provider alle format- oder profilrelevanten Konstanten, z. B.:
 
 - Context Parameter
@@ -404,7 +499,7 @@ Der Provider bestimmt die Root-Klasse:
 public function getRootClassName(): string
 ```
 
-Der Builder initialisiert aus dieser Klasse das leere Dokumentmodell.  
+Der Builder initialisiert aus dieser Klasse das leere Dokumentmodell.
 Der Reader deserialisiert eingehende Inhalte direkt in genau diese Root-Klasse.
 
 Die Serializer-Konfiguration wird ebenfalls vom Provider bestimmt:
@@ -553,7 +648,7 @@ Diese Schicht ist ebenfalls providerabhängig.
 
 ### PDF Reader
 
-Der PDF-Reader extrahiert Anhänge aus einem PDF und sucht darin nach dem eingebetteten Rechnungsdokument.  
+Der PDF-Reader extrahiert Anhänge aus einem PDF und sucht darin nach dem eingebetteten Rechnungsdokument.
 Ein Provider kommt nur dann in Frage, wenn:
 
 - der eingebettete Inhalt zum Provider passt
@@ -588,14 +683,14 @@ Aktuell sind insbesondere relevant:
 
 ### XSD-Validierung
 
-Die XSD-Validierung nutzt das vom Provider gelieferte Schema.  
+Die XSD-Validierung nutzt das vom Provider gelieferte Schema.
 Ein Provider ist dafür geeignet, wenn er eine gültige XSD-Datei bereitstellt.
 
 ### KoSIT-Validierung
 
 Die KoSIT-Validierung ist eine separate, regelbasierte Validierungsschicht und insbesondere für XRechnung relevant.
 
-Wichtig ist:  
+Wichtig ist:
 Auch hier bleibt der Provider die maßgebliche Quelle dafür, welches Dokumentformat vorliegt und welche technischen Voraussetzungen erfüllt sind.
 
 ---
@@ -677,7 +772,7 @@ Das zentrale Zusammenspiel ist:
 - **DTOs** als neutrales Austauschmodell
 - **PDF-, Validierungs- und Visualisierungs-Schichten** als ergänzende Bausteine
 
-Das Provider-Konzept ist dabei der wichtigste Architekturbaustein:  
+Das Provider-Konzept ist dabei der wichtigste Architekturbaustein:
 Es sorgt dafür, dass neue Formate integriert werden können, ohne die öffentliche API oder bestehende Formate unnötig zu verkomplizieren.
 
 ---
@@ -686,7 +781,7 @@ Es sorgt dafür, dass neue Formate integriert werden können, ohne die öffentli
 
 ## Overview
 
-InvoiceSuite is built as a **provider-based architecture**.  
+InvoiceSuite is built as a **provider-based architecture**.
 Its main goal is to unify different e-invoicing standards behind one consistent API without mixing format-specific rules.
 
 At its core, the architecture consists of five layers:
@@ -779,7 +874,7 @@ The public API stays stable, while all format-specific behavior is encapsulated 
 
 The **provider concept** is the core architectural principle of InvoiceSuite.
 
-A provider fully describes one concrete document format or profile.  
+A provider fully describes one concrete document format or profile.
 It is therefore much more than an identifier. It is the **central format definition**.
 
 Every provider derives from:
@@ -823,7 +918,7 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
 ```
 
-So the library does not guess or auto-detect the target format during document creation.  
+So the library does not guess or auto-detect the target format during document creation.
 When writing, the application explicitly decides **which target format** should be produced.
 
 ---
@@ -869,7 +964,7 @@ $builder
 
 ### Delegation through forwarding
 
-Both reader and builder are intentionally thin facades.  
+Both reader and builder are intentionally thin facades.
 Missing methods are forwarded via `__call` to the concrete reader or builder of the active provider.
 
 This has two major benefits:
@@ -881,7 +976,7 @@ This has two major benefits:
 
 ## Automatic provider discovery
 
-InvoiceSuite does not hard-code all providers in one central list.  
+InvoiceSuite does not hard-code all providers in one central list.
 Instead, providers are discovered automatically.
 
 This is handled by `InvoiceSuiteClassFinder`.
@@ -894,15 +989,15 @@ The process is:
 4. register them as available providers
 5. cache the result
 
-This is an important part of the extensibility story:  
+This is an important part of the extensibility story:
 New formats are integrated by adding a new provider, not by extending a central switch statement.
 
 ---
 
 ## How a document format is recognized
 
-Format recognition happens **inside the provider itself**.  
-The central reader only asks:  
+Format recognition happens **inside the provider itself**.
+The central reader only asks:
 **“Which provider can process this content?”**
 
 For this, every provider implements:
@@ -924,14 +1019,14 @@ Depending on the format, a provider may use different criteria:
 - **FatturaPA**
   - checks the root structure and header elements
 
-This means the recognition logic lives exactly where it belongs:  
+This means the recognition logic lives exactly where it belongs:
 **inside the format definition itself**.
 
 ---
 
 ## Anatomy of a provider
 
-A provider is the format-specific description unit.  
+A provider is the format-specific description unit.
 Conceptually, a custom provider typically looks like this:
 
 ```php
@@ -1033,7 +1128,7 @@ class MyFormatProvider extends InvoiceSuiteAbstractDocumentFormatProvider
 
 ### Why provider parameters matter
 
-`getParameters()` is intentionally open-ended.  
+`getParameters()` is intentionally open-ended.
 It allows a provider to store all format- or profile-relevant constants, such as:
 
 - context parameters
@@ -1084,7 +1179,7 @@ The provider determines the root class:
 public function getRootClassName(): string
 ```
 
-The builder initializes an empty document model from this class.  
+The builder initializes an empty document model from this class.
 The reader deserializes incoming content directly into that root class.
 
 The serializer configuration is also defined by the provider:
@@ -1233,7 +1328,7 @@ This layer is provider-dependent as well.
 
 ### PDF reader
 
-The PDF reader extracts attachments from a PDF and looks for the embedded invoice document.  
+The PDF reader extracts attachments from a PDF and looks for the embedded invoice document.
 A provider is considered only if:
 
 - the embedded content matches the provider
@@ -1268,14 +1363,14 @@ Currently, the most relevant validators are:
 
 ### XSD validation
 
-XSD validation uses the schema file provided by the provider.  
+XSD validation uses the schema file provided by the provider.
 A provider is suitable for XSD validation if it exposes a valid XSD file.
 
 ### KoSIT validation
 
 KoSIT validation is a separate rule-based validation layer and is especially relevant for XRechnung.
 
-The important point is:  
+The important point is:
 The provider remains the authoritative source for identifying the document format and its technical capabilities.
 
 ---
@@ -1357,5 +1452,5 @@ The central collaboration model is:
 - **DTOs** as the neutral exchange model
 - **PDF, validation, and visualization layers** as complementary building blocks
 
-The provider concept is the most important architectural element:  
+The provider concept is the most important architectural element:
 It makes it possible to integrate new formats without unnecessarily complicating the public API or existing formats.
