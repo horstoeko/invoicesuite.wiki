@@ -4198,7 +4198,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 ## Standard BT rules matrix
 
 | BT rule | MINIMUM | BASIC WL | BASIC | EN 16931 | EXTENDED |
-| --- | --- | --- | --- | --- | --- |
+| :--- | :---: | :---: | :---: | :---: | :---: |
 | `BT-1` | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-2-00` | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-3` | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
@@ -4397,7 +4397,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 ## Extended BT rules matrix
 
 | BT rule | MINIMUM | BASIC WL | BASIC | EN 16931 | EXTENDED |
-| --- | --- | --- | --- | --- | --- |
+| :--- | :---: | :---: | :---: | :---: | :---: |
 | `BT-X-1-00` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-2` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-3-00` | :x: | :x: | :x: | :x: | :white_check_mark: |
