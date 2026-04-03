@@ -75,9 +75,9 @@ The following table lists all annotated standard BT rules currently found in the
 
 <table>
   <colgroup>
-    <col style="width: 15%;">
-    <col style="width: 15%;">
-    <col style="width: 70%;">
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+    <col style="width: 60%;">
   </colgroup>
   <thead>
     <tr>
@@ -1648,9 +1648,9 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
 
 <table>
   <colgroup>
-    <col style="width: 15%;">
-    <col style="width: 15%;">
-    <col style="width: 70%;">
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+    <col style="width: 60%;">
   </colgroup>
   <thead>
     <tr>
