@@ -4079,7 +4079,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-403</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Quotation number<br>quotation number</td>
+      <td valign="top">Quotation number</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
