@@ -1,3 +1,5 @@
+# Visualization
+
 <!-- omit in toc -->
 # Table of Contents
 
@@ -7,20 +9,10 @@
 - [Rendering HTML markup](#rendering-html-markup)
 - [Rendering PDF output](#rendering-pdf-output)
 - [Working with templates and renderers](#working-with-templates-and-renderers)
-  - [File template renderer](#file-template-renderer)
-  - [String template renderer](#string-template-renderer)
-  - [Laravel renderer](#laravel-renderer)
+- [Implementing your own renderer](#implementing-your-own-renderer)
 - [Customizing PDF generation](#customizing-pdf-generation)
-  - [Paper size](#paper-size)
-  - [Fonts](#fonts)
-  - [Pre-init callback](#pre-init-callback)
-  - [Post-init callback](#post-init-callback)
 - [Using the built-in default template](#using-the-built-in-default-template)
 - [Practical examples](#practical-examples)
-  - [Example 1: render a PDF from an existing XML invoice file](#example-1-render-a-pdf-from-an-existing-xml-invoice-file)
-  - [Example 2: render HTML right after creating an invoice](#example-2-render-html-right-after-creating-an-invoice)
-  - [Example 3: render with a custom PHP template file](#example-3-render-with-a-custom-php-template-file)
-  - [Example 4: render in Laravel with a Blade view](#example-4-render-in-laravel-with-a-blade-view)
 - [When to use visualization and when not to](#when-to-use-visualization-and-when-not-to)
 - [Summary](#summary)
 
@@ -304,6 +296,59 @@ That means you can do things like this:
 ```
 
 This renderer only makes sense in a Laravel environment where the `view()` helper exists.
+
+# Implementing your own renderer
+
+You are not limited to the built-in renderer implementations. If your project needs a different rendering strategy, you can implement your own renderer class and attach it with `setRenderer(...)`.
+
+The base class for custom renderers is:
+
+```php
+use horstoeko\invoicesuite\visualizers\renderers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
+```
+
+A custom renderer is useful when, for example, you want to:
+
+- integrate another template engine
+- load templates from a database or remote storage
+- preprocess the reader data before rendering
+- enforce application-specific rendering conventions
+
+A minimal custom renderer can extend the abstract base class and implement the required rendering method. Conceptually, it can look like this:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\visualizers\renderers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
+
+class MyCustomRenderer extends InvoiceSuiteVisualizerAbstractRenderer
+{
+    public function render(InvoiceSuiteDocumentReader $documentReader, mixed $template): string
+    {
+        $documentReader->getDocumentNo($documentNo);
+
+        return sprintf(
+            "<h1>Invoice %s</h1><p>Rendered by a custom renderer.</p>",
+            htmlspecialchars((string)$documentNo, ENT_QUOTES, "UTF-8")
+        );
+    }
+}
+```
+
+You can then use your renderer like this:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\visualizers\InvoiceSuiteVisualizer;
+
+$reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
+
+$html = InvoiceSuiteVisualizer::createFromDocumentReader($reader)
+    ->setRenderer(new MyCustomRenderer())
+    ->setTemplate(null)
+    ->renderMarkup();
+```
+
+In other words, the visualization layer is open for extension: if the built-in file, string, or Laravel renderers do not match your application architecture, `InvoiceSuiteVisualizerAbstractRenderer` is the correct extension point.
 
 # Customizing PDF generation
 
