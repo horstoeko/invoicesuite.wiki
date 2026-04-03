@@ -11,4 +11,5 @@
 - [Legacy Support for horstoeko/zugferd](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support)
 - [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation)
 - [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization)
+- [BT-Rules for ZUGFeRD/Factur-X/XRechnung](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview)
 - [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview)
