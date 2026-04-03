@@ -1,5 +1,3 @@
-# Creating an electronic invoice PDF document
-
 <!-- omit in toc -->
 ## Table of contents
 
@@ -7,14 +5,19 @@
 - [What this page is about](#what-this-page-is-about)
 - [Important: not every provider supports PDF embedding](#important-not-every-provider-supports-pdf-embedding)
 - [Providers with PDF support](#providers-with-pdf-support)
+  - [Notes](#notes)
 - [Providers without PDF support](#providers-without-pdf-support)
 - [How PDF embedding works in InvoiceSuite](#how-pdf-embedding-works-in-invoicesuite)
+  - [Stage 1: Create the XML invoice](#stage-1-create-the-xml-invoice)
+  - [Stage 2: Embed the XML into a PDF](#stage-2-embed-the-xml-into-a-pdf)
 - [Step 1: Create the electronic invoice as usual](#step-1-create-the-electronic-invoice-as-usual)
 - [Step 2: Use an existing PDF as the visual document](#step-2-use-an-existing-pdf-as-the-visual-document)
 - [Step 3: Combine the invoice XML and the PDF](#step-3-combine-the-invoice-xml-and-the-pdf)
 - [Complete example](#complete-example)
 - [Creating the PDF document directly from XML content](#creating-the-pdf-document-directly-from-xml-content)
 - [Adding additional attachments](#adding-additional-attachments)
+  - [Attach an additional file](#attach-an-additional-file)
+  - [Attach additional content directly](#attach-additional-content-directly)
 - [Relationship types of the embedded XML](#relationship-types-of-the-embedded-xml)
 - [Metadata and creator information](#metadata-and-creator-information)
 - [Deterministic output](#deterministic-output)
