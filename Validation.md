@@ -1,5 +1,5 @@
 <!-- omit in toc -->
-# Table of contents
+# Table of Contents
 
 - [Overview](#overview)
 - [Validation concepts](#validation-concepts)
