@@ -3,3 +3,4 @@
 - [Welcome](https://github.com/horstoeko/invoicesuite/wiki#welcome)
 - [Installation](https://github.com/horstoeko/invoicesuite/wiki/Installation)
 - [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture)
+- [Configuration](https://github.com/horstoeko/invoicesuite/wiki/Configuration)
