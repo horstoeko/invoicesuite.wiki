@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 # Table of Contents
 
-<!-- omit in toc -->
 - [Overview](#overview)
 - [Installation](#installation)
 - [Autoloading and first usage](#autoloading-and-first-usage)

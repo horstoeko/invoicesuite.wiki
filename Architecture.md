@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 # Table of Contents
 
-<!-- omit in toc -->
 - [Overview](#overview)
 - [Architecture](#architecture)
   - [The central idea](#the-central-idea)

@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 # Table of Contents
 
-<!-- omit in toc -->
 - [Overview](#overview)
 - [Before you start](#before-you-start)
 - [Creating an invoice step by step](#creating-an-invoice-step-by-step)

@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 # Table of Contents
 
-<!-- omit in toc -->
 - [Overview](#overview)
 - [Configuration model](#configuration-model)
   - [The role of `InvoiceSuiteSettings`](#the-role-of-invoicesuitesettings)

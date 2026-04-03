@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 # Table of Contents
 
-<!-- omit in toc -->
 - [Overview](#overview)
 - [PDF support by provider](#pdf-support-by-provider)
   - [Providers with PDF support](#providers-with-pdf-support)
