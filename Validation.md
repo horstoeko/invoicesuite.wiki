@@ -149,7 +149,7 @@ It loads the XML into a `DOMDocument` and validates it against an XSD file using
 
 ## What XSD validation is good for
 
-XSD validation is a very good choice when you want to answer questions like these:
+XSD validation is a good choice when you want to answer questions like these:
 
 - Is this invoice XML well-formed?
 - Does it match the structural schema expected by the selected provider?
@@ -600,7 +600,7 @@ In everyday use, these are good practical rules.
 
 ## Use XSD validation as the first validation step
 
-XSD validation is fast, direct, and provider-aware. It is a very good first check after generating or importing an invoice document.
+XSD validation is fast, direct, and provider-aware. It is usually the first check to run after generating or importing an invoice document.
 
 ## Use KoSIT validation for XRechnung scenarios
 

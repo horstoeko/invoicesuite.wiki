@@ -19,19 +19,19 @@ The mapping is especially useful when you want to answer questions such as:
 - Which BT rules are available only from a certain profile level?
 - Which method should I call when I know the BT rule, but not the API name?
 
-At the time of writing, the BT annotations are concentrated in the Factur-X / ZUGFeRD builder implementation. This page therefore acts as a practical lookup table between the BT notation used in the documentation and the corresponding builder methods in InvoiceSuite.
+The BT annotations are currently concentrated in the Factur-X / ZUGFeRD builder implementation. This page therefore acts as a practical lookup table between the BT notation used in the documentation and the corresponding builder methods in InvoiceSuite.
 
 # Coverage and scope
 
 This page currently focuses on the BT annotations used in the Factur-X / ZUGFeRD builder implementation, especially in:
 
-```php
+```text
 src/documents/providers/zffx/InvoiceSuiteZfFxProviderBuilder.php
 ```
 
 Class reference:
 
-```php
+```text
 horstoeko\invoicesuite\documents\providers\zffx\InvoiceSuiteZfFxProviderBuilder
 ```
 

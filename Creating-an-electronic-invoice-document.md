@@ -98,7 +98,7 @@ $documentBuilder->setDocumentCurrency(InvoiceSuiteCodelistCurrencyCodes::EURO->v
 $documentBuilder->setDocumentTaxCurrency(InvoiceSuiteCodelistCurrencyCodes::POUND_STERLING->value);
 ```
 
-This is a very good learning sequence because it shows the typical header order:
+The example follows the usual header order:
 
 - document number
 - document type
@@ -154,7 +154,7 @@ $documentBuilder->setDocumentBuyerAddress(
 $documentBuilder->addDocumentBuyerCommunication('EM', 'info@buyer.de');
 ```
 
-These snippets are pedagogically useful because they show how InvoiceSuite groups party information into logical building blocks:
+These snippets show how InvoiceSuite groups party information into logical building blocks:
 
 - identifiers
 - name
@@ -212,7 +212,7 @@ $documentBuilder->addDocumentTax(
 );
 ```
 
-This is a good example because it shows that invoice-level taxes are usually stored as a breakdown of tax combinations. Typical BT references here are:
+The example also shows that invoice-level taxes are usually stored as a breakdown of tax combinations. Typical BT references here are:
 
 - **BT-116** tax base amount
 - **BT-117** tax amount
@@ -426,7 +426,7 @@ $dtoDocumentPositionOne = (new InvoiceSuiteDocumentPositionDTO())
         ->setNetAmount(100.00));
 ```
 
-This is a good example because it shows how the DTO model mirrors the conceptual structure of a line item:
+The first DTO line also shows how the DTO model mirrors the conceptual structure of a line item:
 
 - line identity
 - product definition
@@ -488,7 +488,7 @@ A builder method can:
 
 So the BT reference is best understood as a **semantic orientation aid**, not as a one-line replacement for reading the method signature and the profile rules.
 
-For learning and implementation work, a very good workflow is this:
+For learning and implementation work, a solid workflow is this:
 
 1. identify the business term you need
 2. find the related builder method and read its docblock

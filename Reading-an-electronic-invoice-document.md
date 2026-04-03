@@ -89,7 +89,7 @@ First, your application can accept different invoice formats through one entry p
 
 Second, you can write format-neutral reading code for the common data that InvoiceSuite exposes consistently, such as invoice number, dates, parties, taxes, and invoice lines.
 
-If no provider matches the XML, reader creation fails with an exception. In other words, successful construction already means that InvoiceSuite understood the document structure well enough to choose a provider.
+If no provider matches the XML, reader creation fails with an exception. Successful construction already means that InvoiceSuite could identify a matching provider for the document.
 
 # Reading header data
 
@@ -473,7 +473,7 @@ A typical diagnostic block looks like this:
 ```php
 if ($reader->hasWarningMessagesInMessageBag()) {
     foreach ($reader->getWarningMessagesInMessageBag() as $message) {
-        echo $message->getMessage() . PHP_EOL;
+        echo $message->getMessageContent() . PHP_EOL;
     }
 }
 ```

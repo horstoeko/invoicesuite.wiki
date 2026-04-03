@@ -219,7 +219,7 @@ This is useful when you want to:
 - re-process the exact original XML outside the PDF
 - hand the extracted XML to another system
 
-In other words, the PDF reader gives you both levels of access:
+The PDF reader therefore gives you both levels of access:
 
 - the **parsed invoice reader** for structured access
 - the **raw attachment object** for low-level file access
@@ -317,7 +317,7 @@ You can also combine both levels of processing in one workflow:
 4. convert it to DTO or copy it into a builder
 5. process any additional attachments separately
 
-That makes `InvoiceSuitePdfDocumentReader` a very good fit for real-world inbox, archive, and workflow automation systems.
+That makes `InvoiceSuitePdfDocumentReader` a practical fit for real-world inbox, archive, and workflow automation systems.
 
 # Practical advice
 

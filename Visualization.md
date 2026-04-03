@@ -59,7 +59,7 @@ That means you can start from different input forms:
 
 Internally, the visualizer converts those inputs into a reader and then passes that reader into a renderer.
 
-This is an important design detail because it means your template code works against the same reader API that is used elsewhere in the library. In other words, the template is not tied to one provider-specific XML model. It asks the reader for document data through methods like:
+This is an important design detail because your template code works against the same reader API that is used elsewhere in the library. The template is therefore not tied to one provider-specific XML model. It asks the reader for document data through methods like:
 
 - `getDocumentNo(...)`
 - `getDocumentDate(...)`
@@ -223,7 +223,7 @@ Inside such a template file, the variable `$document` is available and contains 
 
 A tiny example template could look like this:
 
-```php
+```html
 <?php
 /** @var \horstoeko\invoicesuite\InvoiceSuiteDocumentReader $document */
 $document->getDocumentNo($documentNo);
@@ -236,7 +236,7 @@ $document->getDocumentBuyerName($buyerName);
 <p>Buyer: <?php echo $buyerName; ?></p>
 ```
 
-This is the most flexible renderer because you can build arbitrary PHP-based templates around the reader API.
+The file renderer is the most flexible option if you want to build your own PHP-based templates around the reader API.
 
 ## String template renderer
 
@@ -357,7 +357,7 @@ $html = InvoiceSuiteVisualizer::createFromDocumentReader($reader)
     ->renderMarkup();
 ```
 
-In other words, the visualization layer is open for extension: if the built-in file, string, or Laravel renderers do not match your application architecture, `InvoiceSuiteVisualizerAbstractRenderer` is the correct extension point.
+If the built-in file, string, or Laravel renderers do not fit your application architecture, `InvoiceSuiteVisualizerAbstractRenderer` is the intended extension point.
 
 # Customizing PDF generation
 

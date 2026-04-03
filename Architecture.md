@@ -110,7 +110,7 @@ The provider concept is the architectural core of InvoiceSuite.
 
 A provider is not just an identifier. It is the formal description of a concrete document format or profile. Each provider inherits from:
 
-```php
+```text
 horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider
 ```
 

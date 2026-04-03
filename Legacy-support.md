@@ -80,7 +80,7 @@ src/compat/zugferd
 
 But the exposed namespace intentionally remains:
 
-```php
+```text
 horstoeko\zugferd
 ```
 
@@ -473,7 +473,7 @@ This is the most conservative path.
 - keep using legacy builders, readers, settings, validators, and quick descriptors
 - verify the existing business workflows on top of the new core
 
-Because `horstoeko/invoicesuite` declares `horstoeko/zugferd` as a Composer conflict, this replacement is intentionally exclusive. In other words: the migration strategy is **replace first, then stabilize**, not **install both and switch later**.
+Because `horstoeko/invoicesuite` declares `horstoeko/zugferd` as a Composer conflict, this replacement is intentionally exclusive. The migration strategy is therefore **replace first, then stabilize**, not **install both and switch later**.
 
 This is usually the best first step for productive systems.
 
