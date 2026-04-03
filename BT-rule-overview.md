@@ -2,7 +2,7 @@
 
 - [Table of Contents](#table-of-contents)
 - [Overview](#overview)
-- [Source of the mapping](#source-of-the-mapping)
+- [Coverage and scope](#coverage-and-scope)
 - [How to use this page](#how-to-use-this-page)
 - [Standard BT rules](#standard-bt-rules)
 - [Extended BT rules](#extended-bt-rules)
@@ -10,7 +10,7 @@
 
 # Overview
 
-This page provides an overview of all BT rules that are currently annotated in the InvoiceSuite codebase and shows where they are implemented in the builder API.
+This page provides an overview of all BT rules that are currently documented in InvoiceSuite and shows where they are implemented in the builder API.
 
 The mapping is especially useful when you want to answer questions such as:
 
@@ -21,9 +21,9 @@ The mapping is especially useful when you want to answer questions such as:
 
 At the time of writing, the BT annotations are concentrated in the Factur-X / ZUGFeRD builder implementation. This page therefore acts as a practical lookup table between the BT notation used in the documentation and the corresponding builder methods in InvoiceSuite.
 
-# Source of the mapping
+# Coverage and scope
 
-The mapping on this page is based on the docblock annotations in:
+This page currently focuses on the BT annotations used in the Factur-X / ZUGFeRD builder implementation, especially in:
 
 ```php
 src/documents/providers/zffx/InvoiceSuiteZfFxProviderBuilder.php
@@ -37,11 +37,11 @@ horstoeko\invoicesuite\documents\providers\zffx\InvoiceSuiteZfFxProviderBuilder
 
 Important scope note:
 
-- This page lists the BT rules that are **currently annotated in the source code**.
-- It is therefore a code-oriented index, not a standalone reproduction of the EN 16931 specification.
+- This page lists the BT rules that are **currently covered by the documented builder annotations in InvoiceSuite**.
+- It is therefore an implementation-oriented index, not a standalone reproduction of the EN 16931 specification.
 - If additional builders, readers, or providers receive BT annotations later, this page should be extended accordingly.
 
-Current totals extracted from the source:
+Current totals covered by this page:
 
 - Standard BT rules: **194**
 - Extended `BT-X-*` rules: **315**
