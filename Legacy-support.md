@@ -1,5 +1,3 @@
-# Legacy support
-
 <!-- omit in toc -->
 # Table of Contents
 
@@ -8,11 +6,21 @@
 - [How the legacy layer works](#how-the-legacy-layer-works)
 - [Available legacy classes](#available-legacy-classes)
 - [Using the legacy API with InvoiceSuite](#using-the-legacy-api-with-invoicesuite)
+  - [Creating a document with the legacy builder](#creating-a-document-with-the-legacy-builder)
+  - [Reading a document with the legacy reader](#reading-a-document-with-the-legacy-reader)
+  - [Creating a PDF with embedded XML](#creating-a-pdf-with-embedded-xml)
+  - [Reading an embedded XML from a PDF](#reading-an-embedded-xml-from-a-pdf)
 - [Profiles and provider mapping](#profiles-and-provider-mapping)
 - [Configuration and settings](#configuration-and-settings)
 - [Validation and conversion](#validation-and-conversion)
+  - [XSD validation](#xsd-validation)
+  - [KoSIT validation](#kosit-validation)
+  - [Profile conversion](#profile-conversion)
 - [Quick descriptors](#quick-descriptors)
 - [Migration strategies](#migration-strategies)
+  - [Strategy 1: package replacement with minimal code changes](#strategy-1-package-replacement-with-minimal-code-changes)
+  - [Strategy 2: hybrid migration](#strategy-2-hybrid-migration)
+  - [Strategy 3: full migration to native InvoiceSuite APIs](#strategy-3-full-migration-to-native-invoicesuite-apis)
 - [Important limitations](#important-limitations)
 - [Summary](#summary)
 
