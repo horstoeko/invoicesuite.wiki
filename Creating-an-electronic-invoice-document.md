@@ -2,56 +2,73 @@
 
 This page explains how to generate an electronic invoice with InvoiceSuite.
 
-The examples on this page are based on the provided Factur-X / ZUGFeRD **COMFORT** examples and use `InvoiceSuiteDocumentBuilder` directly or through the DTO layer.
+The examples on this page are based on the provided sample files:
 
-Although the code snippets below use `zffxcomfort`, the general workflow is the same for other providers as well. In most cases, only the provider unique ID changes.
+- `01_BuildInvoice.php`
+- `01_BuildInvoiceFromDTO.php`
+
+Both examples use the provider `zffxcomfort`, which generates a **Factur-X / ZUGFeRD COMFORT** invoice document. The same overall workflow also applies to other providers, although available methods, supported features, and profile restrictions may differ.
 
 <!-- omit in toc -->
 ## Table of contents
 
 - [Overview](#overview)
-- [Choosing the target format](#choosing-the-target-format)
-- [Approach 1: build the document step by step](#approach-1-build-the-document-step-by-step)
+- [Before you start](#before-you-start)
+- [Choose the target format](#choose-the-target-format)
+- [Workflow A: build the invoice step by step](#workflow-a-build-the-invoice-step-by-step)
   - [1. Create the builder](#1-create-the-builder)
-  - [2. Set the document header](#2-set-the-document-header)
-  - [3. Set seller and buyer data](#3-set-seller-and-buyer-data)
-  - [4. Add delivery, references, taxes, payment terms, and totals](#4-add-delivery-references-taxes-payment-terms-and-totals)
+  - [2. Fill the document header](#2-fill-the-document-header)
+  - [3. Add seller and buyer data](#3-add-seller-and-buyer-data)
+  - [4. Add delivery, references, taxes, payment information, and totals](#4-add-delivery-references-taxes-payment-information-and-totals)
   - [5. Add invoice lines](#5-add-invoice-lines)
-  - [6. Save the generated XML](#6-save-the-generated-xml)
-- [Approach 2: build the document from DTOs](#approach-2-build-the-document-from-dtos)
+  - [6. Save the XML document](#6-save-the-xml-document)
+- [Workflow B: build the invoice from DTOs](#workflow-b-build-the-invoice-from-dtos)
   - [1. Create the document header DTO](#1-create-the-document-header-dto)
-  - [2. Create the line item DTOs](#2-create-the-line-item-dtos)
-  - [3. Generate the document from the DTO](#3-generate-the-document-from-the-dto)
+  - [2. Add invoice line DTOs](#2-add-invoice-line-dtos)
+  - [3. Generate the document from the DTO structure](#3-generate-the-document-from-the-dto-structure)
 - [How to read the BT annotations in the Factur-X / ZUGFeRD builder](#how-to-read-the-bt-annotations-in-the-factur-x--zugferd-builder)
-- [Which approach should you use?](#which-approach-should-you-use)
-- [Practical tips](#practical-tips)
-- [Complete example files](#complete-example-files)
+- [Which workflow should you use?](#which-workflow-should-you-use)
+- [Practical advice](#practical-advice)
 
 ## Overview
 
-InvoiceSuite creates electronic invoices through the central class `InvoiceSuiteDocumentBuilder`.
+InvoiceSuite generates electronic invoices through `InvoiceSuiteDocumentBuilder`.
 
-There are two common ways to build a document:
+There are two common ways to create a document:
 
-1. **Step by step with builder methods**
-   - You create a builder for a target provider.
-   - You call methods such as `setDocumentNo()`, `setDocumentSellerName()`, `addDocumentTax()`, and `addDocumentPosition()`.
-   - This is a good approach when you want full control over the document while building it.
+1. **Use the builder directly**
+   - You create a builder for a specific provider.
+   - You call builder methods such as `setDocumentNo()`, `setDocumentSellerName()`, `addDocumentTax()`, and `addDocumentPosition()`.
+   - This is the best way to learn the API and gives you full procedural control.
 
-2. **From a neutral DTO model**
-   - You fill an `InvoiceSuiteDocumentHeaderDTO` and the related DTO objects.
+2. **Build a DTO structure first**
+   - You fill an `InvoiceSuiteDocumentHeaderDTO` and related DTO objects.
    - You pass the DTO structure to `createFromDTO()`.
-   - This is a good approach when your application already works with its own domain or transfer objects.
+   - This is often the better choice if your application already works with its own business objects or data transfer objects.
 
-In both cases, the result is an electronic invoice document in the format defined by the selected provider.
+The examples below use both approaches.
 
-## Choosing the target format
+## Before you start
 
-The first decision is always: **Which document format should be generated?**
+Make sure your project loads Composer's autoloader:
 
-You select the target format by using the provider unique ID.
+```php
+require __DIR__ . '/../vendor/autoload.php';
+```
 
-Example:
+In the provided examples, a helper file is also loaded:
+
+```php
+require __DIR__ . '/00_ExampleHelpers.php';
+```
+
+This helper is not required by InvoiceSuite itself. It is only part of the example setup.
+
+## Choose the target format
+
+The first step is always to decide which output format you want to generate.
+
+You do that by selecting the provider unique ID:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
@@ -59,9 +76,12 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 $documentBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
 ```
 
-In this example, the target format is **Factur-X / ZUGFeRD COMFORT**.
+In the sample files, `zffxcomfort` is used, which means:
 
-Other providers can be selected in the same way, for example:
+- syntax family: **Factur-X / ZUGFeRD**
+- profile: **COMFORT**
+
+Other providers are selected in the same way, for example:
 
 ```php
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
@@ -71,23 +91,23 @@ InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('fatturapa');
 ```
 
-This provider selection is important because it defines:
+The selected provider determines:
 
 - the target XML syntax
 - the supported business terms
 - the serializer configuration
-- optional profile restrictions
-- optional PDF and validation behavior
+- profile-dependent restrictions
+- optional PDF and validation capabilities
 
-## Approach 1: build the document step by step
+## Workflow A: build the invoice step by step
 
-This approach is based on the example file `01_BuildInvoice.php`.
+This workflow is based on `01_BuildInvoice.php`.
 
-It is the most direct and often the easiest way to understand how the builder works.
+It is the most direct way to understand how invoice creation works in InvoiceSuite: you create the document first, then fill it section by section.
 
 ### 1. Create the builder
 
-Start by creating a builder for the target format:
+Start by creating a builder for the required format:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
@@ -95,11 +115,11 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 $documentBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
 ```
 
-At this point, InvoiceSuite creates the internal document structure for the selected provider.
+At this point, InvoiceSuite creates the internal root document structure for the selected provider.
 
-### 2. Set the document header
+### 2. Fill the document header
 
-Next, set the basic document information:
+The sample starts with the basic invoice metadata:
 
 ```php
 use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistCurrencyCodes;
@@ -108,37 +128,48 @@ $documentBuilder->setDocumentNo('471102');
 $documentBuilder->setDocumentType('380');
 $documentBuilder->setDocumentDate(DateTime::createFromFormat('Ymd', '20241115'));
 $documentBuilder->addDocumentNote('Rechnung gemäß Bestellung vom 01.11.2024.');
-$documentBuilder->setDocumentCurrency(InvoiceSuiteCodelistCurrencyCodes::EURO->value);
-$documentBuilder->setDocumentTaxCurrency(InvoiceSuiteCodelistCurrencyCodes::POUND_STERLING->value);
-```
-
-These values form the document header and are among the first things that should be set.
-
-For Factur-X / ZUGFeRD, the builder docblocks document the corresponding BT references, for example:
-
-- `setDocumentNo()` → **BT-1**
-- `setDocumentType()` → **BT-3**
-- `setDocumentDate()` → **BT-2-00**
-- `setDocumentCurrency()` → **BT-5**
-- `setDocumentTaxCurrency()` → **BT-6**
-- `addDocumentNote()` → **BT-22**, and optionally **BT-21** / **BT-X-5**
-
-A useful detail in the example is the second note with subject code `REG`:
-
-```php
 $documentBuilder->addDocumentNote(
     "Lieferant GmbH\nLieferantenstraße 20\n80333 München\nDeutschland\nGeschäftsführer: Hans Muster\nHandelsregisternummer: H A 123\n",
     newSubjectCode: 'REG'
 );
+$documentBuilder->setDocumentCurrency(InvoiceSuiteCodelistCurrencyCodes::EURO->value);
+$documentBuilder->setDocumentTaxCurrency(InvoiceSuiteCodelistCurrencyCodes::POUND_STERLING->value);
 ```
 
-This shows that document notes are not only for free text, but can also be qualified by a subject code.
+This is a good sequence to follow in your own code:
 
-### 3. Set seller and buyer data
+- document number
+- document type
+- document date
+- invoice notes
+- invoice currency
+- optional tax currency
 
-After the general document header, you usually define the involved parties.
+For **Factur-X / ZUGFeRD**, the builder docblocks already expose the relevant BT references for these methods:
 
-#### Seller
+- `setDocumentNo()` → **BT-1**
+- `setDocumentType()` → **BT-3**
+- `setDocumentDate()` → **BT-2-00**
+- `addDocumentNote()` → **BT-22**, optionally **BT-21** and **BT-X-5**
+- `setDocumentCurrency()` → **BT-5**
+- `setDocumentTaxCurrency()` → **BT-6**
+
+The second note in the example is especially useful because it shows that a note can be qualified with a subject code:
+
+```php
+$documentBuilder->addDocumentNote(
+    "...",
+    newSubjectCode: 'REG'
+);
+```
+
+That is more expressive than adding unqualified free text only.
+
+### 3. Add seller and buyer data
+
+Once the document header is in place, the sample adds the trading parties.
+
+#### Seller data
 
 ```php
 $documentBuilder->setDocumentSellerId('549910');
@@ -156,12 +187,22 @@ $documentBuilder->addDocumentSellerContact('Hans Meier', '', '+49-800-1234567-0'
 $documentBuilder->addDocumentSellerCommunication('EM', 'info@seller.de');
 ```
 
-In Factur-X / ZUGFeRD, the docblocks also map many of these fields to business terms, for example:
+This excerpt is a good illustration of how InvoiceSuite separates party information into logical groups:
+
+- identifiers
+- party name
+- postal address
+- tax registrations
+- contact person
+- electronic communication
+
+Relevant Factur-X / ZUGFeRD BT references include:
 
 - `setDocumentSellerName()` → **BT-27**
-- `setDocumentSellerAddress()` contains fields such as **BT-35**, **BT-37**, **BT-38**, **BT-40**
+- `setDocumentSellerAddress()` → **BT-35**, **BT-36**, **BT-37**, **BT-38**, **BT-39**, **BT-40**
+- `addDocumentSellerTaxRegistration()` → **BT-31** and related identification elements, depending on usage
 
-#### Buyer
+#### Buyer data
 
 ```php
 $documentBuilder->setDocumentBuyerId('GE2020211');
@@ -175,14 +216,16 @@ $documentBuilder->setDocumentBuyerAddress(
 $documentBuilder->addDocumentBuyerCommunication('EM', 'info@buyer.de');
 ```
 
-For Factur-X / ZUGFeRD, typical BT mappings here are:
+This mirrors the seller structure and keeps the document model predictable.
+
+Important BT references here are:
 
 - `setDocumentBuyerName()` → **BT-44**
-- `setDocumentBuyerAddress()` contains fields such as **BT-50**, **BT-52**, **BT-53**, **BT-55**
+- `setDocumentBuyerAddress()` → **BT-50**, **BT-51**, **BT-52**, **BT-53**, **BT-54**, **BT-55**
 
-### 4. Add delivery, references, taxes, payment terms, and totals
+### 4. Add delivery, references, taxes, payment information, and totals
 
-Once the parties are defined, you can add the operational and commercial information that completes the invoice header.
+The next part of the sample fills the commercial data that turns the header into a complete invoice.
 
 #### Delivery date
 
@@ -192,7 +235,7 @@ $documentBuilder->setDocumentSupplyChainEvent(
 );
 ```
 
-For Factur-X / ZUGFeRD this corresponds to **BT-72**.
+In the Factur-X / ZUGFeRD builder, this maps to **BT-72**.
 
 #### Buyer reference
 
@@ -200,11 +243,13 @@ For Factur-X / ZUGFeRD this corresponds to **BT-72**.
 $documentBuilder->setDocumentBuyerReference('0814-4711');
 ```
 
-For Factur-X / ZUGFeRD this corresponds to **BT-10**.
+This corresponds to **BT-10**.
 
-In XRechnung scenarios, this value is often used for the buyer reference required for routing, for example a Leitweg-ID.
+This field is particularly important in public-sector and XRechnung-related scenarios, where the buyer reference may be required for routing.
 
 #### Tax breakdown
+
+The sample adds two tax summary entries:
 
 ```php
 $documentBuilder->addDocumentTax(
@@ -224,16 +269,19 @@ $documentBuilder->addDocumentTax(
 );
 ```
 
-In the ZUGFeRD / Factur-X builder, this method is documented as the **document tax breakdown** and maps to BTs such as:
+This is a good example because it shows that the invoice-level tax section normally contains one entry per tax combination.
+
+For Factur-X / ZUGFeRD, the corresponding business terms are typically:
 
 - **BT-116** tax base amount
 - **BT-117** tax amount
-- **BT-118** tax category
-- **BT-118-0** tax type
-- **BT-119** tax percentage
-- optionally **BT-120** and **BT-121** for exemption reasons
+- **BT-118** tax category code
+- **BT-118-0** tax type code
+- **BT-119** tax rate
 
 #### Payment terms and payment means
+
+The sample then adds payment instructions:
 
 ```php
 $documentBuilder->addDocumentPaymentTerm(
@@ -249,12 +297,21 @@ $documentBuilder->setDocumentPaymentMean(
 $documentBuilder->setDocumentPaymentCreditorReferenceID('94467863782647362');
 ```
 
-Important BT references from the Factur-X / ZUGFeRD builder docblocks include:
+That example is pedagogically useful because it clearly separates three concepts:
+
+- the **payment terms text**
+- the **payment means**
+- the **creditor reference**
+
+Relevant BT references from the Factur-X / ZUGFeRD builder are:
 
 - `addDocumentPaymentTerm()` → **BT-20**, optionally **BT-9** and **BT-89**
-- `setDocumentPaymentMean()` → **BT-81**, **BT-83**, **BT-84**, **BT-86**, **BT-89**, **BT-91**, depending on the data you provide
+- `setDocumentPaymentMean()` → **BT-81**, **BT-83**, **BT-84**, **BT-86**, **BT-89**, **BT-91** depending on which fields are filled
+- `setDocumentPaymentCreditorReferenceID()` → **BT-90**
 
 #### Document totals
+
+Finally, the invoice-level monetary totals are set:
 
 ```php
 $documentBuilder->setDocumentSummation(
@@ -270,28 +327,34 @@ $documentBuilder->setDocumentSummation(
 );
 ```
 
-For Factur-X / ZUGFeRD, this method covers the important invoice totals, including:
+This part is essential because many validators and receiving systems expect the document totals to be present and internally consistent.
 
-- **BT-106** line net total
-- **BT-107** allowance total
-- **BT-108** charge total
+Important BT references include:
+
+- **BT-106** sum of invoice line net amounts
+- **BT-107** total discounts
+- **BT-108** total charges
 - **BT-109** tax basis total
 - **BT-110** tax total
 - **BT-111** tax total in accounting currency
-- **BT-112** grand total
+- **BT-112** invoice total with VAT
 - **BT-113** prepaid amount
-- **BT-114** rounding amount
 - **BT-115** amount due
 
 ### 5. Add invoice lines
 
-After the document-level information, add the line items.
+After the invoice header is complete, the sample adds the invoice lines.
 
-This is a very important builder concept:
+The workflow always follows the same pattern:
 
-> After calling `addDocumentPosition()`, the following line-related methods work on the **current position** until you add the next position.
+1. create the line with `addDocumentPosition()`
+2. fill the product data
+3. set prices
+4. set quantity
+5. set line tax
+6. set line totals
 
-#### Add the first position
+#### First line item
 
 ```php
 $documentBuilder->addDocumentPosition('1');
@@ -314,17 +377,21 @@ $documentBuilder->setDocumentPositionTax(
 $documentBuilder->setDocumentPositionSummation(198.00);
 ```
 
-The most important BT references from the ZUGFeRD / Factur-X builder docblocks are:
+This line already shows the standard structure of an invoice item in InvoiceSuite.
+
+Relevant Factur-X / ZUGFeRD BT references include:
 
 - `addDocumentPosition()` → **BT-126**
-- `setDocumentPositionProductDetails()` includes **BT-153**, **BT-154**, **BT-155**, **BT-157**, **BT-157-1**, depending on the values used
+- `setDocumentPositionProductDetails()` → **BT-153**, **BT-155**, **BT-157**, **BT-157-1**
 - `setDocumentPositionGrossPrice()` → **BT-148**
 - `setDocumentPositionNetPrice()` → **BT-146**
-- `setDocumentPositionQuantities()` → **BT-129** and **BT-130**
+- `setDocumentPositionQuantities()` → **BT-129**, **BT-130**
 - `setDocumentPositionTax()` → **BT-151**, **BT-151-0**, **BT-152**
 - `setDocumentPositionSummation()` → **BT-131**
 
-#### Add the next position
+#### Second line item
+
+The second sample line follows the same pattern but uses a different tax rate:
 
 ```php
 $documentBuilder->addDocumentPosition('2');
@@ -347,85 +414,76 @@ $documentBuilder->setDocumentPositionTax(
 $documentBuilder->setDocumentPositionSummation(275.00);
 ```
 
-The pattern stays the same for every additional line.
+This is a good reminder that line taxes and invoice tax summaries must match each other logically.
 
-### 6. Save the generated XML
+### 6. Save the XML document
 
-When all data has been added, serialize and save the generated invoice document:
+At the end of the sample, the generated invoice is saved to disk:
 
 ```php
 $documentBuilder->saveContentToFile(__DIR__ . '/01_SimpleInvoice.xml');
 ```
 
-If you need the XML string directly instead of writing a file, use:
+That is usually the last step of the generation workflow.
 
-```php
-$xml = $documentBuilder->getContent();
-```
+## Workflow B: build the invoice from DTOs
 
-## Approach 2: build the document from DTOs
+This workflow is based on `01_BuildInvoiceFromDTO.php`.
 
-This approach is based on the example file `01_BuildInvoiceFromDTO.php`.
+Instead of calling builder methods one by one, it first creates a complete DTO graph and then asks the builder to transform that DTO structure into the provider-specific document format.
 
-It is especially useful if your application already has a structured invoice model and you want to keep your business data separate from the provider-specific builder calls.
+This is often the cleaner approach in larger business applications.
 
 ### 1. Create the document header DTO
 
-The DTO-based approach starts with an `InvoiceSuiteDocumentHeaderDTO`.
-
-Example:
+The example begins with a large `InvoiceSuiteDocumentHeaderDTO` chain:
 
 ```php
-use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistCurrencyCodes;
-use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistDocumentTypes;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteIdDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteNoteDTO;
-
 $dtoDocumentHeader = (new InvoiceSuiteDocumentHeaderDTO())
     ->setNumber('R87654321012345')
     ->setDescription('WARENRECHNUNG')
     ->setType(InvoiceSuiteCodelistDocumentTypes::COMMERCIAL_INVOICE->value)
     ->setDate(DateTime::createFromFormat('Ymd', '20241115'))
     ->addNote(new InvoiceSuiteNoteDTO('Es bestehen Rabatt- oder Bonusvereinbarungen.', 'ST3', 'AAK'))
+    ->addNote(new InvoiceSuiteNoteDTO('Der Verkäufer bleibt Eigentümer der Waren bis zu vollständigen Erfüllung der Kaufpreisforderung.', 'EEV', 'AAJ'))
     ->setCurrency(InvoiceSuiteCodelistCurrencyCodes::EURO->value)
-    ->addBuyerReference((new InvoiceSuiteIdDTO())->setId('SomeRef'));
+    ->addBuyerReference((new InvoiceSuiteIdDTO())
+        ->setId('SomeRef'))
+    ->setSellerParty((new InvoiceSuitePartyDTO())
+        ->addId((new InvoiceSuiteIdDTO())
+            ->setId('549910'))
+        ->addGlobalId((new InvoiceSuiteIdDTO())
+            ->setId('4333741000005')
+            ->setIdType('0088'))
+        ->addName('MUSTERLIEFERANT GMBH'))
+    ->setBuyerParty((new InvoiceSuitePartyDTO())
+        ->addId((new InvoiceSuiteIdDTO())
+            ->setId('009420'))
+        ->addName('MUSTER-KUNDE GMBH'));
 ```
 
-The DTO becomes the neutral representation of the invoice header.
+This shows the core idea of the DTO workflow very well:
 
-In the full example, the DTO also contains:
+- the invoice header is represented as a business object
+- nested structures are added as nested DTOs
+- the code is independent from the target XML syntax
 
-- seller party
-- buyer party
-- ship-to party
-- invoicee party
-- order references
-- additional references
-- delivery event
-- taxes
-- allowances and charges
-- payment terms
-- summation
+The full example goes much further and also includes:
 
-This makes DTO-based generation especially suitable for applications that already manage invoice data in an internal object model.
+- multiple notes
+- seller, buyer, ship-to, and invoicee parties
+- tax rows
+- document-level allowances and service charges
+- payment terms with discount periods
+- document summation
 
-### 2. Create the line item DTOs
+### 2. Add invoice line DTOs
 
-Line items are modeled through `InvoiceSuiteDocumentPositionDTO` and related DTO classes.
+The example then creates invoice line DTOs separately and adds them to the header.
 
-A simplified example:
+A shortened excerpt from the first line looks like this:
 
 ```php
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentPositionDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteIdDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuitePriceGrossDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuitePriceNetDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuiteTaxDTO;
-use horstoeko\invoicesuite\documents\dto\InvoiceSuitesummationLineDTO;
-
 $dtoDocumentPositionOne = (new InvoiceSuiteDocumentPositionDTO())
     ->setLineId('1')
     ->setProduct((new InvoiceSuiteProductDTO())
@@ -449,150 +507,123 @@ $dtoDocumentPositionOne = (new InvoiceSuiteDocumentPositionDTO())
         ->setNetAmount(100.00));
 ```
 
-After creating the position DTOs, add them to the header DTO:
+That structure is especially useful when your application already has a clear separation between:
 
-```php
-$dtoDocumentHeader->addPosition($dtoDocumentPositionOne);
-$dtoDocumentHeader->addPosition($dtoDocumentPositionTwo);
-$dtoDocumentHeader->addPosition($dtoDocumentPositionThree);
-```
+- invoice header data
+- line item data
+- party data
+- monetary totals
+- tax and payment information
 
-The full example shows that the DTO model supports much more than a minimal line item, for example:
+The DTO example is also valuable because it demonstrates more advanced data scenarios than the direct builder example, such as:
 
-- product characteristics
-- line discounts
+- line-level allowance charges
 - package quantities
-- reference products
-- free-of-charge items
-- mixed product structures
+- referenced products
+- free-of-charge line items
+- mixed VAT rates within one document
 
-### 3. Generate the document from the DTO
+### 3. Generate the document from the DTO structure
 
-Once the DTO graph is complete, generate the target document with the provider-specific builder:
+After all DTOs have been created, the actual document generation becomes very compact:
 
 ```php
-use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
-
 $documentBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
 $documentBuilder->createFromDTO($dtoDocumentHeader);
 $documentBuilder->saveContentToFile(__DIR__ . '/01_SimpleInvoice_2.xml');
 ```
 
-This is the key idea of the DTO approach:
+This is one of the main strengths of the DTO approach: the provider-specific XML creation is reduced to a single transformation step.
 
-- your application fills the neutral DTO model
-- the selected provider builder translates it into the target invoice syntax
+The example also validates the result afterwards:
+
+```php
+validateInvoiceSuiteDocumentBuilder($documentBuilder);
+```
+
+That helper is part of the sample code, not of the required core workflow, but validating generated invoices is generally a very good idea.
 
 ## How to read the BT annotations in the Factur-X / ZUGFeRD builder
 
-The Factur-X / ZUGFeRD builder contains very helpful DocBlocks that document business terms directly on the builder methods.
+The Factur-X / ZUGFeRD builders are documented with BT references directly in their PHPDoc blocks.
 
-A typical example looks like this:
+Example:
 
 ```php
 /**
  * Sets the new document number (e.g. invoice number)
  *
  * @param null|string $newDocumentNo __BT-1, From MINIMUM__ The document no issued by the seller
- * @return static
  */
 public function setDocumentNo(?string $newDocumentNo = null): static
 ```
 
-These annotations are extremely useful when you implement Factur-X / ZUGFeRD generation.
+These annotations are extremely useful when implementing or reviewing invoice generation.
 
-They tell you two things at once:
+They can be read as follows:
 
-1. **Which business term is represented**
-   - for example `BT-1`, `BT-5`, `BT-10`, `BT-131`
+- **BT-1**
+  - The method writes business term BT-1.
+- **From MINIMUM**
+  - The field is already available from the MINIMUM profile onward.
+- **Description text**
+  - The docblock explains the business meaning of the field.
 
-2. **From which profile or level the value is available**
-   - for example `From MINIMUM`
-   - `From BASIC WL`
-   - `From BASIC`
-   - `From EN 16931`
-   - `From EXTENDED`
-
-### How to use these annotations in practice
-
-When you are unsure whether a field is available in a specific Factur-X / ZUGFeRD profile, check the builder docblock first.
-
-For example:
-
-- `setDocumentNo()` is documented as **BT-1, From MINIMUM**
-- `setDocumentCurrency()` is documented as **BT-5, From MINIMUM**
-- `addDocumentNote()` is documented as **BT-22, From BASIC WL**
-- `setDocumentBuyerReference()` is documented as **BT-10, From MINIMUM**
-- `addDocumentTax()` is documented as document tax breakdown fields **BT-116** to **BT-121**
-- `setDocumentSummation()` covers totals such as **BT-106** to **BT-115**
-- `setDocumentPositionProductDetails()` documents product-related terms such as **BT-153**, **BT-154**, **BT-155**, **BT-157**
-
-This means the builder itself doubles as a practical implementation guide for Factur-X / ZUGFeRD.
-
-## Which approach should you use?
-
-### Use the step-by-step builder approach when:
-
-- you want to understand the structure of the target format
-- you build invoices directly in application code
-- you want to control the document creation sequence explicitly
-- you only need a small or medium-sized invoice model
-
-### Use the DTO approach when:
-
-- your application already has a structured invoice model
-- you want a clear separation between business data and output format
-- you want to reuse the same business data for different providers
-- you plan to convert, enrich, validate, or transform documents later
-
-In practice, many applications start with direct builder calls and later move to DTO-based generation when the model becomes more complex.
-
-## Practical tips
-
-### Set header data first
-
-A good order is:
-
-1. create the builder
-2. set the document header
-3. set seller and buyer data
-4. set taxes, terms, and totals
-5. add positions
-6. save the document
-
-### Keep the line-item workflow in mind
-
-Line item methods usually work on the **current position**. Always call `addDocumentPosition()` first.
-
-### Use code lists where possible
-
-Where InvoiceSuite provides codelists, prefer them over raw strings.
-
-Example:
+Another example:
 
 ```php
-use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistCurrencyCodes;
-
-$documentBuilder->setDocumentCurrency(
-    InvoiceSuiteCodelistCurrencyCodes::EURO->value
-);
+/**
+ * Add a note to the document
+ *
+ * @param null|string $newContent     __BT-22, From BASIC WL__ Free text containing unstructured information that is relevant to the invoice as a whole
+ * @param null|string $newContentCode __BT-X-5, From EXTENDED__ Code to classify the content of the free text of the invoice
+ * @param null|string $newSubjectCode __BT-21, From BASIC WL__ Qualification of the free text for the invoice
+ */
 ```
 
-### Use DTOs for complex scenarios
+This tells you that:
 
-If your document contains many optional structures, nested references, product characteristics, discounts, or shipping data, the DTO-based approach is often easier to maintain.
+- the note text itself belongs to **BT-22**
+- the note subject belongs to **BT-21**
+- the content classification code is an **extended** term
 
-### Validate after generation
+### Why these annotations are helpful
 
-After generating the document, it is a good idea to validate it before sending or embedding it into a PDF workflow.
+They make it much easier to:
 
-InvoiceSuite provides dedicated validation components for that purpose.
+- map legal or standard documentation to API methods
+- understand profile-specific restrictions
+- see whether a field is available in MINIMUM, BASIC, BASIC WL, EN 16931, or EXTENDED
+- document your own invoice generation code consistently
 
-## Complete example files
+### Important limitation
 
-The examples used for this page are based on these files:
+These BT annotations are especially valuable for the **Factur-X / ZUGFeRD** builders.
 
-- `01_BuildInvoice.php`
-- `01_BuildInvoiceFromDTO.php`
+You should not assume that every provider uses the same BT notation in the same way. Other providers may expose different terminology, different structures, or different levels of inline documentation.
 
-These files are a good starting point if you want to create your first provider-based invoice generation workflow with InvoiceSuite.
+## Which workflow should you use?
+
+Use the **direct builder workflow** if:
+
+- you want to understand the provider API step by step
+- you build documents procedurally
+- you want very explicit control over each section
+
+Use the **DTO workflow** if:
+
+- your application already has a business object model
+- you want to separate data collection from XML generation
+- you want a format-independent preparation layer
+- you expect to support multiple output formats later
+
+Both workflows are valid and supported.
+
+## Practical advice
+
+- Start with one provider and one realistic sample invoice.
+- Fill the header first, then parties, then payment/tax information, then line items.
+- Keep invoice-level taxes and line-level taxes logically consistent.
+- Save and validate test documents early.
+- For Factur-X / ZUGFeRD, use the BT annotations in the builder docblocks as a guide when deciding which builder method maps to which business term.
+- If your application already works with structured data objects, prefer `createFromDTO()`.
