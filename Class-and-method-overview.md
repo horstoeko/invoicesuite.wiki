@@ -1,13 +1,3 @@
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Overview](#overview)
-
-# Overview
-
-This page provides the class and method reference for `and-method-overview`.
-It is intended as a compact API reference for the currently documented class information.
-
 <!-- omit in toc -->
 # Table of Contents
 
