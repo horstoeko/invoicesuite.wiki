@@ -81,7 +81,7 @@ public function getDocumentReader(): \InvoiceSuiteAbstractDocumentFormatReader
 
 #### Returns
 
-Returns a value of type __\InvoiceSuiteAbstractDocumentFormatReader__
+Returns a value of type __\InvoiceSuiteAbstractDocumentBaseReader__
 
 ### getInvoiceDocumentAttachment
 
