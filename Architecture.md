@@ -42,7 +42,7 @@ That separation allows application code to work with the same central classes re
 - XRechnung CII
 - XRechnung UBL
 - Peppol BIS Billing 3.0
-- FatturaPA
+- ...
 
 The public API stays stable, while the format-specific behavior is encapsulated in the provider layer.
 
@@ -62,7 +62,7 @@ At a high level, the architecture consists of five layers.
    - builders derived from `InvoiceSuiteAbstractDocumentFormatBuilder`
 
 4. **Format-bound model classes**
-   - for example CII, UBL, or FatturaPA root objects
+   - for example CII, or UBL root objects
 
 5. **Neutral DTO layer**
    - DTO classes in `src/documents/dto`
@@ -226,7 +226,7 @@ Internally, the library performs these steps:
 4. create the concrete reader class for that provider
 5. deserialize the content into the provider-specific root object
 
-The caller does not need to know in advance whether the content is CII, UBL, ZUGFeRD, Peppol, or FatturaPA.
+The caller does not need to know in advance whether the content is CII, UBL, ZUGFeRD, or Peppol.
 
 ## Building a document
 
@@ -279,8 +279,6 @@ Typical recognition markers are:
   - `GuidelineSpecifiedDocumentContextParameter`
 - **UBL / Peppol / XRechnung UBL**
   - `CustomizationID` and `ProfileID`
-- **FatturaPA**
-  - format-specific root and header structure
 
 This puts the recognition logic exactly where it belongs: inside the format definition itself.
 
@@ -364,9 +362,6 @@ In the current codebase, the provider architecture is grouped around a few impor
 - **Peppol BIS Billing 3.0**
   - `peppol30invoice`
   - `peppol30creditnote`
-
-- **FatturaPA**
-  - `fatturapa`
 
 One important architectural insight is that XRechnung is represented in two technical families: a CII-based variant and a UBL-based variant. That is why the provider model works so well here. The functional business concept is similar, but the syntax families and technical implementation paths are different.
 

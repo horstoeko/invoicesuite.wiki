@@ -8,13 +8,11 @@
   - [ZUGFeRD / Factur-X providers](#zugferd--factur-x-providers)
   - [XRechnung providers](#xrechnung-providers)
   - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
-  - [FatturaPA provider](#fatturapa-provider)
 - [Builder and reader classes](#builder-and-reader-classes)
   - [Shared builder and reader classes](#shared-builder-and-reader-classes)
   - [ZUGFeRD / Factur-X builders and readers](#zugferd--factur-x-builders-and-readers)
   - [XRechnung builders and readers](#xrechnung-builders-and-readers)
   - [Peppol BIS Billing 3.0 builders and readers](#peppol-bis-billing-30-builders-and-readers)
-  - [FatturaPA builder and reader](#fatturapa-builder-and-reader)
   - [Additional generated class pages](#additional-generated-class-pages)
 
 # Overview
@@ -61,10 +59,6 @@ Provider classes describe the supported invoice formats and profiles. They are t
 - [InvoiceSuitePeppol30InvoiceProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30InvoiceProvider)
 - [InvoiceSuitePeppol30CreditNoteProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProvider)
 
-## FatturaPA provider
-
-- [InvoiceSuiteFatturaPaProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProvider)
-
 # Builder and reader classes
 
 The following class pages document the format-specific builders and readers that sit behind the generic document builder and document reader APIs.
@@ -104,11 +98,6 @@ These classes are shared across more than one profile or act as a common impleme
 - [InvoiceSuitePeppol30InvoiceProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30InvoiceProviderReader)
 - [InvoiceSuitePeppol30CreditNoteProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProviderBuilder)
 - [InvoiceSuitePeppol30CreditNoteProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProviderReader)
-
-## FatturaPA builder and reader
-
-- [InvoiceSuiteFatturaPaProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProviderBuilder)
-- [InvoiceSuiteFatturaPaProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProviderReader)
 
 ## Additional generated class pages
 

@@ -74,7 +74,6 @@ InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungublinvoice');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
-InvoiceSuiteDocumentBuilder::createByProviderUniqueId('fatturapa');
 ```
 
 The selected provider determines the target XML syntax, the available business terms, the serializer behavior, the profile restrictions, and optional PDF or validation support.

@@ -282,10 +282,6 @@ This applies to:
 
 For these providers, settings such as amount precision, quantity precision, decimal separator, and special decimal maps are meaningful when documents are serialized.
 
-The main limitation is **FatturaPA**. It uses its own serializer handler and should not be assumed to consume the numeric formatting settings in the same way.
-
-That means you should not automatically expect settings such as these to change FatturaPA XML output:
-
 ```php
 InvoiceSuiteSettings::setAmountDecimals(4);
 InvoiceSuiteSettings::setDecimalSeparator('.');

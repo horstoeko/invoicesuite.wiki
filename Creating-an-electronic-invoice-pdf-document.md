@@ -80,7 +80,6 @@ and the default filename is also:
 
 The following providers do not currently provide PDF embedding support:
 
-- `fatturapa`
 - `peppol30invoice`
 - `peppol30creditnote`
 - `xrechnungublinvoice`

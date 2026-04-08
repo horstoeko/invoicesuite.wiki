@@ -103,7 +103,6 @@ In practical terms, this means that PDF invoice reading is currently available f
 
 The providers that do **not** currently support PDF-integrated reading are:
 
-- `fatturapa`
 - `peppol30invoice`
 - `peppol30creditnote`
 - `xrechnungublinvoice`

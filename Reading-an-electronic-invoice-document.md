@@ -23,7 +23,7 @@ It gives you a uniform API for documents that may internally belong to different
 - XRechnung CII
 - XRechnung UBL
 - Peppol BIS Billing 3.0
-- FatturaPA
+- ...
 
 This means that your application usually does **not** need to know the XML syntax in advance. You pass XML content or a filename into `InvoiceSuiteDocumentReader`, and InvoiceSuite resolves the matching provider automatically.
 
