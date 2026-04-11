@@ -2,11 +2,10 @@
 # Table of contents
 
 - [Overview](#overview)
-- [The mental model](#the-mental-model)
+- [How a custom provider is found](#how-a-custom-provider-is-found)
 - [What a custom provider consists of](#what-a-custom-provider-consists-of)
 - [Recommended project structure](#recommended-project-structure)
-- [Implementing a custom provider step by step](#implementing-a-custom-provider-step-by-step)
-- [How auto-detection works](#how-auto-detection-works)
+- [Implementing the provider step by step](#implementing-the-provider-step-by-step)
 - [Optional XSD validation](#optional-xsd-validation)
 - [Optional PDF embedding](#optional-pdf-embedding)
 - [Testing your provider](#testing-your-provider)
@@ -16,50 +15,236 @@
 
 # Overview
 
-This page explains how to implement a custom provider for InvoiceSuite in a way that is easy to understand, easy to test, and easy to maintain.
+This page explains how to implement a custom provider for InvoiceSuite.
 
-A provider is the central integration point for a document format. It tells InvoiceSuite:
+A provider is the central integration point for a document format. It tells InvoiceSuite how a format is recognized, which reader and builder classes belong to it, which serializer configuration is needed, whether XSD validation is available, and whether the format supports embedding invoice XML into a PDF.
 
-- how a format is recognized
-- which reader and builder classes belong to it
-- which model and serializer configuration are required
-- whether XSD validation is available
-- whether hybrid PDF embedding is available
+A good custom provider is not just a class that “makes InvoiceSuite accept another XML”. It is a small format package with clear responsibilities:
 
-A good custom provider is not just a working class. It is a small, clean format module with clear responsibilities.
+- the provider describes the format
+- the reader reads it
+- the builder writes it
+- the model and serializer layer map it to XML
+- XSD validation and PDF embedding are optional extensions
 
-# The mental model
+The most important practical question usually comes first: **how does InvoiceSuite actually find my provider?**
 
-Before you start writing code, it helps to think of a provider as a small package inside the larger InvoiceSuite architecture.
+# How a custom provider is found
 
-The separation is simple:
+InvoiceSuite does not use a central manual registry where you have to add your provider class by hand. Instead, it uses automatic class discovery.
 
-- the **provider** describes the format and wires everything together
-- the **reader** reads existing documents of that format
-- the **builder** creates new documents of that format
-- the **model and serializer layer** map PHP objects to the serialized XML structure
-- **optional validation** adds XSD support
-- **optional PDF support** adds hybrid PDF embedding
+That is very convenient, but it also means that there are two different problems you have to think about from the beginning:
 
-If you keep these responsibilities separate, the result stays understandable. If you mix them together, the provider becomes hard to evolve and even harder to debug.
+- **discovery**: can InvoiceSuite see your provider class at all?
+- **matching**: if it can see the provider, does the provider correctly identify documents of your format?
+
+If discovery fails, your provider does not exist from InvoiceSuite’s point of view. If discovery works but matching fails, the provider exists but will not be selected automatically for incoming documents.
+
+## The role of `InvoiceSuiteClassFinder`
+
+The automatic discovery is based on `InvoiceSuiteClassFinder`.
+
+In practice, `InvoiceSuiteClassFinder` is the component that scans the classes available through Composer autoloading and collects provider candidates. It then keeps only those classes that actually extend `InvoiceSuiteAbstractDocumentFormatProvider`.
+
+A simplified mental model looks like this:
+
+1. Composer autoloading knows which classes exist.
+2. `InvoiceSuiteClassFinder` looks at the available classes.
+3. It filters them to provider classes.
+4. InvoiceSuite uses that discovered provider list in the document facade classes.
+
+So the first practical rule is simple:
+
+**If Composer cannot see your provider class, InvoiceSuite cannot see it either.**
+
+## Why `composer dump-autoload` matters
+
+This is the point many developers overlook when they add a new provider for the first time.
+
+If you add a new PHP class or change namespaces and paths, Composer may still work with outdated autoload information until you regenerate it.
+
+That is why the first troubleshooting step should usually be:
+
+```bash
+composer dump-autoload
+```
+
+If you want Composer to build an optimized autoload map, use:
+
+```bash
+composer dump-autoload -o
+```
+
+In day-to-day work, this is often the practical way to “clear the discovery cache”.
+
+## What about the `InvoiceSuiteClassFinder` cache?
+
+When people talk about the `InvoiceSuiteClassFinder` cache, they usually mean the practical effect that InvoiceSuite works with a discovered class list that is based on the current Composer autoload state.
+
+That means:
+
+- if you add a provider class
+- or move it to another namespace
+- or change the autoload mapping
+
+then InvoiceSuite may still behave as if nothing changed until the Composer autoload information is refreshed.
+
+In practical terms, the safest sequence after adding or moving a provider is:
+
+```bash
+composer dump-autoload
+```
+
+or, if you want optimized autoload data:
+
+```bash
+composer dump-autoload -o
+```
+
+Then start a fresh CLI process, test run, or request cycle.
+
+That is the important practical takeaway:
+
+**You usually do not “manually clear InvoiceSuiteClassFinder” directly. You refresh what it sees by rebuilding Composer autoload information.**
+
+## What has to be true for discovery to work?
+
+For automatic discovery to work, your provider class must:
+
+- be autoloadable through Composer
+- extend `InvoiceSuiteAbstractDocumentFormatProvider`
+- be located under a namespace and file path that matches your Composer autoload rules
+- contain no syntax errors that prevent loading
+
+A simple PSR-4 example in `composer.json` could look like this:
+
+```json
+{
+  "autoload": {
+    "psr-4": {
+      "MyCompany\\InvoiceSuiteExtensions\\": "src/"
+    }
+  }
+}
+```
+
+Then your provider class could live at:
+
+```text
+src/documents/providers/myformat/InvoiceSuiteMyFormatProvider.php
+```
+
+with a matching namespace such as:
+
+```php
+namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
+```
+
+If you add that class and InvoiceSuite still does not find it, the first checks should be:
+
+- is the namespace correct?
+- is the file path correct?
+- does the class extend `InvoiceSuiteAbstractDocumentFormatProvider`?
+- does `composer dump-autoload` fix the issue?
+
+## What happens during reading?
+
+When you call one of the `InvoiceSuiteDocumentReader::createFrom...()` methods, InvoiceSuite does not require you to specify the provider manually.
+
+Instead, it works roughly like this:
+
+1. discover all available providers
+2. keep only providers whose general content type fits
+3. call `getSerializedContentMatchesScheme()` on the remaining candidates
+4. use the first provider that positively identifies the document
+
+That is why `getSerializedContentMatchesScheme()` is so important. Discovery alone is not enough. Your provider must also have reliable format recognition.
+
+## What happens during building?
+
+When you call `InvoiceSuiteDocumentBuilder::createByProviderUniqueId('myformat')`, InvoiceSuite does not perform content-based matching. In that case, it resolves the provider from the discovered provider list by its unique ID.
+
+That means discovery still matters, but the important method here is:
+
+```php
+public function getUniqueId(): string
+```
+
+A builder can only be created if the provider:
+
+- has been discovered successfully
+- returns a stable and unique provider ID
+
+## A practical troubleshooting order
+
+If a custom provider does not work, use this order instead of changing random pieces of code.
+
+### Step 1: Make sure the provider can be discovered
+
+Check:
+
+- Composer autoload settings
+- namespace and file path
+- inheritance from `InvoiceSuiteAbstractDocumentFormatProvider`
+- `composer dump-autoload`
+
+### Step 2: Make sure the provider can match documents
+
+Check:
+
+- `getContentType()`
+- `getSerializedContentMatchesScheme()`
+- whether your recognition logic is too broad or too strict
+
+### Step 3: Only then debug reader or builder logic
+
+If discovery and matching are wrong, debugging reader or builder methods is usually wasted effort.
 
 # What a custom provider consists of
 
-In practice, a complete provider usually consists of these building blocks:
+A complete custom provider normally has four main layers.
 
-- one provider class
-- one reader class
-- one builder class
-- one root model class or model tree
-- serializer metadata and, only if really necessary, custom handlers
-- optionally one XSD file
-- optionally one PDF constructor class
+## Provider
 
-That means you should not think of a provider as “just one class”. A provider is a format module.
+The provider is the formal description of the format. It derives from `InvoiceSuiteAbstractDocumentFormatProvider` and defines the wiring.
+
+A provider typically answers questions like these:
+
+- What is the provider unique ID?
+- Is the format XML-based?
+- How can an incoming document be recognized?
+- Which reader and builder classes should be used?
+- Which serializer metadata, handlers, listeners, subscribers, and groups are required?
+- Is XSD validation available?
+- Is PDF embedding available?
+
+## Reader
+
+The reader derives from `InvoiceSuiteAbstractDocumentFormatReader` and is responsible for reading documents of your format.
+
+A good reader exposes business values through a predictable API. It should not turn into a second serializer layer.
+
+## Builder
+
+The builder derives from `InvoiceSuiteAbstractDocumentFormatBuilder` and is responsible for writing documents of your format.
+
+A good builder should give application code a stable and readable set of business methods instead of exposing low-level XML details.
+
+## Model and serializer layer
+
+Your model classes represent the actual XML structure of the format. InvoiceSuite uses JMS Serializer to serialize and deserialize these classes.
+
+That means a provider is never complete without thinking about:
+
+- the root object class
+- serializer metadata
+- optional custom handlers
+- optional listeners and subscribers
+- serializer groups if your format needs them
 
 # Recommended project structure
 
-The exact directory layout is up to you, but following the structure of the built-in providers makes the code easier to navigate later.
+The exact folder layout is up to you, but keeping it close to the built-in providers makes maintenance much easier.
 
 A practical structure looks like this:
 
@@ -82,21 +267,15 @@ src/
           myformat.xsd
 ```
 
-This keeps the roles visible at a glance:
+A clear separation between provider, reader, builder, models, metadata, PDF code, and XSD files will save you time later.
 
-- provider wiring in one place
-- reading logic in one place
-- writing logic in one place
-- XML mapping in one place
-- optional PDF and XSD support clearly separated
-
-# Implementing a custom provider step by step
+# Implementing the provider step by step
 
 ## 1. Create the provider class
 
-The provider class is the formal description of the format.
+The provider class is the entry point for your format.
 
-A minimal skeleton looks like this:
+A minimal provider skeleton looks like this:
 
 ```php
 <?php
@@ -202,22 +381,30 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
 }
 ```
 
-This class should stay focused. It should describe the format and wire the components together. It should not become a place for business logic.
+This skeleton already shows the central contract of a provider.
 
-A few rules are worth following from the start:
+A few implementation notes matter here:
 
-- `getUniqueId()` should be stable and unique
-- `getContentType()` should reflect the real serialized content
-- `getSerializedContentMatchesScheme()` should be strict enough to avoid false positives
-- optional features such as XSD or PDF support should return empty values if the format does not support them
+- `getUniqueId()` should be stable and descriptive.
+- `getContentType()` should reflect the real serialized format.
+- `getSerializedContentMatchesScheme()` should be strict enough to avoid false positives.
+- `getRootClassName()`, `getReaderClassName()`, and `getBuilderClassName()` should point to concrete classes.
+- optional features such as XSD and PDF support should return empty values if not supported.
 
 ## 2. Implement reliable format recognition
 
-Format recognition is one of the most important parts of a provider.
+Format recognition is one of the most important parts of a provider. A provider should not claim documents that belong to other formats.
 
-When InvoiceSuite reads a document, it asks the discovered providers whether they recognize the serialized content. If the recognition logic is too broad, the wrong provider may claim a document. If it is too strict, valid documents of your own format may not be recognized.
+Good recognition logic usually combines a few stable signals such as:
 
-A simple example could look like this:
+- namespace URIs
+- root element names
+- `CustomizationID`
+- `ProfileID`
+- guideline identifiers
+- other format-specific markers
+
+A simple example:
 
 ```php
 public function getSerializedContentMatchesScheme(string $serializedContent): bool
@@ -228,16 +415,7 @@ public function getSerializedContentMatchesScheme(string $serializedContent): bo
 }
 ```
 
-For production-grade formats, checking real XML nodes is usually better than checking raw strings only.
-
-Good recognition signals are usually things like:
-
-- namespace URIs
-- root element names
-- `CustomizationID`
-- `ProfileID`
-- guideline identifiers
-- other stable format-specific markers
+In production code, parsing the XML and inspecting real nodes is often safer than relying only on string checks.
 
 ## 3. Implement the root model and serializer metadata
 
@@ -260,24 +438,15 @@ class MyFormatDocument
 }
 ```
 
-The real model will usually be much richer, but the central rule stays the same: the provider, the models, and the serializer metadata must match each other.
+In real providers, the model will of course be much richer. The important point is that the provider and the serializer must agree on the same model tree.
 
-Use the metadata layer for XML mapping concerns such as:
-
-- element names
-- namespaces
-- collections
-- attributes
-- object nesting
-- value transformations that are really serialization-related
-
-That keeps reader and builder code easier to understand.
+If you need custom XML element names, namespaces, attributes, collections, or value transformations, keep that logic in the serializer metadata layer instead of scattering it across reader and builder code.
 
 ## 4. Implement the reader
 
-The reader should expose business values from the format-specific model through a clear API.
+The reader should expose the important business values of your format through a predictable API.
 
-A small skeleton:
+A simplified skeleton:
 
 ```php
 <?php
@@ -302,18 +471,18 @@ class InvoiceSuiteMyFormatProviderReader extends InvoiceSuiteAbstractDocumentFor
 }
 ```
 
-Good reader code should:
+The exact methods depend on your format and the data you want to expose, but the style should stay consistent:
 
-- return business meaning, not raw XML mechanics
-- keep methods small and focused
-- use naming that is easy to understand from the outside
-- avoid serializer-specific concerns unless really necessary
+- use descriptive method names
+- map from model values to business values
+- keep the methods focused
+- avoid serializer-specific code in the reader unless really necessary
 
 ## 5. Implement the builder
 
-The builder writes values into the document model.
+The builder should construct the document model in a clean and incremental way.
 
-A small skeleton:
+A simplified skeleton:
 
 ```php
 <?php
@@ -347,142 +516,44 @@ A good builder should:
 - initialize the root model cleanly
 - provide stable and descriptive business methods
 - validate arguments where appropriate
-- avoid forcing callers to understand XML internals
+- keep format-specific XML details out of calling code
 
-If your format supports DTO import, keep that logic structured and predictable as well.
+If your format supports DTO import, the builder should also participate in `createFromDTO()` in a structured and predictable way.
 
-## 6. Add serializer handlers only when they are really necessary
+## 6. Add serializer handlers only when you really need them
 
 Not every provider needs custom serializer handlers.
 
-Use them only for real format-specific needs such as:
+Use them only for cases such as:
 
 - special decimal formatting
 - code list transformations
 - custom date or time formatting
-- non-trivial value normalization
-- special object-to-value mappings
+- non-trivial XML value normalization
+- special object or value mappings
 
-The cleanest provider is usually the one that solves as much as possible with models and metadata and uses handlers only for true edge cases.
+The cleanest provider is usually the one that solves as much as possible in models and metadata and uses handlers only for real edge cases.
 
-## 7. Use `getParameters()` for stable format constants
+## 7. Expose parameters through `getParameters()`
 
-`getParameters()` is the right place for stable format-level constants such as:
+`getParameters()` is the right place for stable format constants and profile-level values.
+
+Typical examples are:
 
 - customization identifiers
 - profile identifiers
 - guideline identifiers
 - business process identifiers
-- namespace-related flags
+- static namespace-related flags
 - PDF-related metadata defaults
 
-That keeps constants in one place and reduces duplication across reader and builder code.
-
-# How auto-detection works
-
-InvoiceSuite discovers providers automatically. You do not register them in a central array or a manual factory map.
-
-That sounds simple, but it helps to separate two different steps:
-
-- **discovery**: can InvoiceSuite see your provider class at all?
-- **matching**: does your provider correctly recognize the document content?
-
-A provider is only useful when both parts work.
-
-## Discovery
-
-For discovery to work, your provider class must:
-
-- be autoloadable through Composer
-- extend `InvoiceSuiteAbstractDocumentFormatProvider`
-- have a valid namespace-to-path mapping
-- contain no syntax errors that prevent loading
-
-A simple PSR-4 example in `composer.json` could look like this:
-
-```json
-{
-  "autoload": {
-    "psr-4": {
-      "MyCompany\\InvoiceSuiteExtensions\\": "src/"
-    }
-  }
-}
-```
-
-And then your provider class might live at:
-
-```text
-src/documents/providers/myformat/InvoiceSuiteMyFormatProvider.php
-```
-
-with a matching namespace such as:
-
-```php
-namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
-```
-
-## Matching
-
-During reading, InvoiceSuite discovers the available providers, filters them by general content type, and then asks each candidate whether it matches the serialized content.
-
-That means discovery alone is not enough. Your provider must also implement `getSerializedContentMatchesScheme()` in a way that is strict and reliable.
-
-## What happens during building
-
-During building, InvoiceSuite does not detect the provider from content. Instead, it resolves the provider by the unique ID returned from `getUniqueId()`.
-
-That means the critical points for building are:
-
-- the provider must be discoverable
-- the unique ID must be stable and unique
-
-## The `InvoiceSuiteClassFinder` cache
-
-This is the part that often confuses people when they add a new custom provider and it is not discovered immediately.
-
-InvoiceSuite uses `InvoiceSuiteClassFinder` for class discovery. In practice this means InvoiceSuite does not magically scan every file on disk on every call. It works against the class information that is available through Composer autoloading and the class finder's cached discovery state.
-
-The practical consequence is simple:
-
-- when you add a new provider class
-- when you rename a provider class
-- when you change namespace-to-path mappings
-- or when you move provider files around
-
-then the discovery layer may still work with outdated class information until Composer autoload information is refreshed.
-
-The first thing to do in that situation is:
-
-```bash
-composer dump-autoload
-```
-
-If you prefer the optimized variant, you can also use:
-
-```bash
-composer dump-autoload -o
-```
-
-In day-to-day practice, this is the most important cache-reset step for custom providers. If the provider was not discovered because the class finder still sees the old autoload state, `dump-autoload` is usually the right fix.
-
-If you work in a long-running process, daemon, worker, or framework runtime that keeps PHP state alive, restart that process as well after refreshing the autoload information.
-
-A very practical troubleshooting order is this:
-
-1. run `composer dump-autoload`
-2. verify that the class can be autoloaded
-3. verify that the provider extends `InvoiceSuiteAbstractDocumentFormatProvider`
-4. verify that the namespace matches the file path
-5. verify that `getSerializedContentMatchesScheme()` is not too strict
-
-That sequence saves a lot of time.
+Keeping those values in the provider makes the reader and builder classes easier to read and maintain.
 
 # Optional XSD validation
 
-If your format has an XSD schema, you can expose it through the provider.
+If your custom format has an XSD schema, you can expose it through the provider.
 
-At provider level, that is simply:
+At provider level, the implementation is simple:
 
 ```php
 public function getValidationXsdFilename(): string
@@ -493,9 +564,16 @@ public function getValidationXsdFilename(): string
 
 If your format does not support XSD validation, return an empty string.
 
-This allows the provider to participate in `InvoiceSuiteXsdDocumentValidator` without forcing XSD validation on every custom format.
+This optional hook allows your provider to participate in `InvoiceSuiteXsdDocumentValidator` without forcing XSD validation on every custom format.
 
-A simple example:
+Practical advice:
+
+- keep the XSD file under version control
+- use a path relative to the provider
+- validate both positive and negative examples
+- make sure your serializer really emits XML that matches the schema
+
+A simple validation example from application code could look like this:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
@@ -508,22 +586,13 @@ $validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder($builde
 $isValid = $validator->validate();
 ```
 
-Practical advice:
-
-- keep the XSD file under version control
-- use a stable path relative to the provider
-- validate positive and negative examples
-- verify that the serializer output really matches the schema
+The exact validation workflow depends on your application, but the provider only needs to supply the XSD path.
 
 # Optional PDF embedding
 
-PDF embedding is optional and provider-dependent.
+PDF embedding is also provider-dependent.
 
-If your format should support hybrid PDF documents, the provider must define three things:
-
-- allowed attachment filenames
-- the default attachment filename
-- the PDF constructor class
+If your format should support hybrid PDF documents, your provider must define three PDF-related methods.
 
 ## Allowed attachment filenames
 
@@ -536,6 +605,8 @@ public function getPdfAllowedAttachmentFilenames(): array
 }
 ```
 
+This tells InvoiceSuite which attachment filenames are acceptable for the embedded invoice XML.
+
 ## Default attachment filename
 
 ```php
@@ -544,6 +615,8 @@ public function getPdfDefaultAttachmentFilename(): string
     return 'myformat-invoice.xml';
 }
 ```
+
+This is the default name used when the invoice XML is embedded into a PDF.
 
 ## PDF constructor class
 
@@ -554,11 +627,13 @@ public function getPdfConstructorClassName(): string
 }
 ```
 
-If the format does not support PDF embedding, return empty values.
+The PDF constructor is the format-specific piece that knows how to build a compliant hybrid PDF for your provider.
 
-A minimal format without PDF support is perfectly valid.
+If your format does not support PDF embedding, keep these methods empty.
 
-A small constructor skeleton could look like this:
+A minimal provider without PDF support is perfectly valid. Only implement PDF support if the format specification and your use case actually require it.
+
+## Example PDF constructor skeleton
 
 ```php
 <?php
@@ -569,11 +644,11 @@ namespace horstoeko\invoicesuite\documents\providers\myformat\pdf;
 
 class InvoiceSuiteMyFormatPdfConstructor
 {
-    // Implement provider-specific PDF embedding logic here.
+    // Implement the provider-specific PDF embedding logic here.
 }
 ```
 
-The exact constructor API depends on the PDF base classes you build on, but the design principle stays simple: PDF-specific logic belongs in a dedicated PDF class, not in the provider, reader, or builder.
+The exact constructor API depends on the PDF embedding base classes you choose to build on, but the design principle stays the same: PDF-specific logic belongs in a dedicated class, not in the provider, reader, or builder.
 
 # Testing your provider
 
@@ -581,13 +656,13 @@ A custom provider should be tested from three directions.
 
 ## Recognition tests
 
-Test that your provider recognizes valid documents and rejects foreign documents.
+Make sure your provider recognizes valid documents and rejects foreign documents.
 
-This is especially important if your format belongs to an XML family that looks similar to other formats.
+This is especially important if your format is structurally similar to other XML invoice families.
 
 ## Reader tests
 
-Test that the reader extracts the expected business values from realistic documents.
+Test that the reader extracts the expected values from realistic documents.
 
 Typical targets are:
 
@@ -597,110 +672,120 @@ Typical targets are:
 - parties
 - taxes
 - totals
-- line items
+- positions
 
 ## Builder tests
 
-Test that the builder creates correct output and that the output can be read back again.
+Test that the builder produces correct documents and that serialized output can be read back again.
 
-A strong test pattern is:
+A strong custom-provider test strategy often includes:
 
 - build a document
 - serialize it
 - read it again
-- compare the important business values
+- compare the key business values
 
 ## Optional validation and PDF tests
 
-If the provider exposes XSD validation, test valid and invalid documents.
+If your provider exposes XSD validation, test valid and invalid documents.
 
-If the provider supports PDF embedding, test:
+If your provider supports PDF embedding, test:
 
 - embedding invoice XML into a PDF
-- reading the embedded XML back again
+- reading the embedded document back again
 - allowed attachment filename handling
 
 # Coding style recommendations
 
-A custom provider becomes difficult very quickly if the code style is inconsistent or if XML details leak into every class.
+A custom provider becomes hard to maintain very quickly if the code style is inconsistent or if XML details are mixed into every class.
 
-A few rules help a lot.
+A few habits help a lot.
 
 ## Keep classes focused
 
-- the provider should wire the format together
+- the provider should wire things together
 - the reader should read
 - the builder should build
 - the PDF constructor should handle PDF-specific logic
-- validation should stay validation-specific
+- validators should stay validation-specific
 
-## Prefer clear business-oriented names
+Do not turn the provider class into a place for business logic.
 
-Good examples are:
+## Prefer clear method names
+
+Builder and reader methods should describe business intent, not low-level XML mechanics.
+
+Good examples:
 
 - `setDocumentNo()`
 - `setDocumentCurrency()`
 - `getDocumentNo()`
 - `getDocumentCurrency()`
 
-Try not to expose low-level XML concerns in the public method names.
+Avoid vague names that force the caller to understand your XML structure.
 
-## Keep validation and normalization near the boundary
+## Keep validation and normalization close to the boundary
 
 Input normalization belongs near the builder boundary.
+
 Document interpretation belongs in the reader.
-Do not spread tiny ad-hoc conversions across unrelated methods.
 
-## Be strict with recognition
+Do not spread small ad-hoc conversions across unrelated methods.
 
-Loose matching logic may feel convenient at first, but it causes hard-to-debug problems later when multiple providers are candidates for the same document.
+## Be strict with format recognition
+
+Loose recognition logic may look convenient during development, but it creates hard-to-debug issues later when multiple providers could match the same document.
 
 ## Reuse existing conventions
 
-If your format belongs to an existing syntax family, align naming, structure, and method style with the built-in providers. That makes the custom format easier to understand for future maintainers.
+If your format belongs to an existing syntax family, align naming, method style, and directory structure with the built-in providers. That makes the code easier to understand for future maintainers.
 
-## Keep the code easy to test
+## Write code that is easy to test
 
-Small methods, clear responsibilities, and explicit boundaries are usually better than clever abstractions.
+Small methods, clear responsibilities, and explicit dependencies help much more than clever abstractions.
 
 # Common pitfalls
 
-A few mistakes appear again and again when implementing custom providers.
+A few mistakes appear again and again when implementing new providers.
+
+## The provider is not discovered at all
+
+Typical causes are:
+
+- missing or wrong Composer autoload configuration
+- namespace and file path mismatch
+- forgetting `composer dump-autoload`
+- syntax errors in the provider class
 
 ## Recognition logic is too broad
 
-The wrong provider may claim foreign documents.
+If `getSerializedContentMatchesScheme()` is too permissive, the wrong provider may claim a document.
 
-## Recognition logic is too strict
+## Serializer metadata and models do not match
 
-Your own valid documents may not be recognized.
-
-## Models and serializer metadata drift apart
-
-If the model tree and the XML mapping no longer match, reading and writing become unstable.
+If the root model and metadata drift apart, reading and writing become unstable quickly.
 
 ## PDF support is declared but not actually implemented
 
-Only return PDF-related values if the provider really supports the required constructor and filename rules.
+Only return PDF-related values if the provider truly supports the required constructor and filename rules.
 
-## XSD paths are wrong or unstable
+## XSD path is wrong or unstable
 
 Validation support is only useful if the XSD can always be resolved reliably.
 
-## Discovery is expected to work without refreshing autoload information
+## Reader and builder APIs drift apart
 
-When new provider classes are added, changed, renamed, or moved, `composer dump-autoload` is often the first thing to do.
+If the builder writes values in one conceptual model and the reader exposes another, your provider becomes difficult to reason about.
 
 # Summary
 
-A clean custom provider in InvoiceSuite follows one simple principle: keep each responsibility in the right place.
+A clean custom provider in InvoiceSuite is built around a simple principle: keep each responsibility in the right place.
 
 - the provider defines the format
 - the reader reads the format
 - the builder writes the format
-- the serializer layer maps objects to XML
+- the serializer layer maps models to XML
 - XSD validation is optional
 - PDF embedding is optional
-- provider discovery depends on Composer visibility and reliable matching
 
-If you implement the provider conservatively, use strict recognition, keep the classes focused, and remember to refresh the Composer autoload state when you add or move classes, your custom provider will integrate much more smoothly into the InvoiceSuite architecture.
+If you start with discovery, make Composer autoloading part of your troubleshooting routine, implement strict format recognition, and keep the code readable, your custom format will integrate much more smoothly into the InvoiceSuite architecture.
