@@ -8,7 +8,6 @@
 - [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
 - [XRechnung providers](#xrechnung-providers)
 - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
-- [FatturaPA provider](#fatturapa-provider)
 - [How to use a provider](#how-to-use-a-provider)
 - [Choosing the right provider](#choosing-the-right-provider)
 
@@ -32,7 +31,6 @@ The currently available providers are grouped into four families:
 - Factur-X / ZUGFeRD
 - XRechnung
 - Peppol BIS Billing 3.0
-- FatturaPA
 
 The following sections list the available provider unique IDs and briefly explain their intended use.
 
@@ -78,16 +76,6 @@ These providers are used for Peppol BIS Billing 3.0 in UBL syntax.
 
 These are the right providers when you want to work with Peppol BIS Billing 3.0 documents directly.
 
-# FatturaPA provider
-
-InvoiceSuite also contains a dedicated provider for the Italian FatturaPA format.
-
-| Provider unique ID | Family | Syntax | Profile / document type | Notes |
-|:--|:--|:--|:--|:--|
-| `fatturapa` | FatturaPA | FatturaPA XML | Invoice | Dedicated implementation for the Italian FatturaPA format |
-
-This provider is separate from the Factur-X / ZUGFeRD, XRechnung, and Peppol families because it follows its own format model and serialization path.
-
 # How to use a provider
 
 When you create a document, you select the provider explicitly by its unique ID.
@@ -108,7 +96,6 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 $zugferdBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
 $xrechnungBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
 $peppolBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
-$fatturaPaBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('fatturapa');
 ```
 
 When reading a document with `InvoiceSuiteDocumentReader`, provider selection is normally automatic. In that case, the library identifies the matching provider based on the serialized input.
@@ -120,7 +107,6 @@ A good rule of thumb is:
 - choose `zffx...` when you need Factur-X / ZUGFeRD
 - choose `xrechnung...` when you need XRechnung
 - choose `peppol30...` when you need Peppol BIS Billing 3.0
-- choose `fatturapa` when you need FatturaPA
 
 Within one family, the provider name usually tells you whether you are dealing with:
 
