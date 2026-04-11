@@ -14,3 +14,4 @@
 - [BT-Rules for ZUGFeRD/Factur-X/XRechnung](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview)
 - [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers)
 - [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview)
+- [Implementing a custom provider](https://github.com/horstoeko/invoicesuite/wiki/Implementing-a-custom-provider)
