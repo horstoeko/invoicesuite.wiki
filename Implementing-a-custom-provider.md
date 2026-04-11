@@ -1,7 +1,5 @@
-# Table of Contents
-
 <!-- omit in toc -->
-## Table of contents
+# Table of contents
 
 - [Overview](#overview)
 - [What a custom provider consists of](#what-a-custom-provider-consists-of)
