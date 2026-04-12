@@ -436,12 +436,12 @@ class InvoiceSuiteMyFormatProviderReader extends InvoiceSuiteAbstractDocumentFor
 {
     public function getDocumentNo(?string &$documentNo): void
     {
-        $documentNo = $this->getRootDocument()?->id;
+        $documentNo = $this->getDocumentRootObject()?->id;
     }
 
     public function getDocumentCurrency(?string &$currency): void
     {
-        $currency = $this->getRootDocument()?->currencyCode;
+        $currency = $this->getDocumentRootObject()?->currencyCode;
     }
 }
 ```
@@ -478,14 +478,14 @@ class InvoiceSuiteMyFormatProviderBuilder extends InvoiceSuiteAbstractDocumentFo
 {
     public function setDocumentNo(string $documentNo): self
     {
-        $this->getRootDocument()->id = $documentNo;
+        $this->getDocumentRootObject()->id = $documentNo;
 
         return $this;
     }
 
     public function setDocumentCurrency(string $currencyCode): self
     {
-        $this->getRootDocument()->currencyCode = $currencyCode;
+        $this->getDocumentRootObject()->currencyCode = $currencyCode;
 
         return $this;
     }
