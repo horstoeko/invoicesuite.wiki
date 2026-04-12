@@ -115,44 +115,55 @@ then the provider may be discoverable, but the integration is not structurally c
 - an in-memory cache during the current PHP process
 - a file-based cache in InvoiceSuite's cache directory
 
-The file-based cache is important during development. If you add, rename, or move a provider class, Composer may already know the new class after `composer dump-autoload`, but InvoiceSuite may still reuse an older cached subclass list.
+The practical consequence is simple: after adding, moving, or renaming a custom provider class, Composer autoloading and the InvoiceSuite class-finder cache must both reflect the new state.
 
-That is why provider discovery problems often have two different causes:
-
-- Composer does not know the class yet
-- Composer knows the class, but InvoiceSuite is still using an old subclass cache
-
-In practice, the first thing to do after adding a provider is still:
-
-```bash
-composer dump-autoload -o
-```
-
-If the provider is still not discovered, clear the InvoiceSuite class-finder cache as well.
-
-InvoiceSuite provides a helper for that:
-
-```php
-use horstoeko\invoicesuite\utils\InvoiceSuiteClassFinder;
-
-InvoiceSuiteClassFinder::clearCache();
-```
-
-Because this method was clearly designed as a Composer helper, it is also a good idea to wire it into Composer scripts. A practical example is:
+The good news is that your `composer.json` already contains exactly the right hook:
 
 ```json
 {
   "scripts": {
     "post-autoload-dump": [
-      "@php -r \"require 'vendor/autoload.php'; \\horstoeko\\invoicesuite\\utils\\InvoiceSuiteClassFinder::clearCache();\""
+      "horstoeko\\invoicesuite\\utils\\InvoiceSuiteClassFinder::clearCache"
     ]
   }
 }
 ```
 
-With that in place, every `composer dump-autoload` also clears the InvoiceSuite subclass cache.
+That means every time you run:
 
-That is often the cleanest setup while developing custom providers.
+```bash
+composer dump-autoload
+```
+
+or:
+
+```bash
+composer dump-autoload -o
+```
+
+two things happen:
+
+1. Composer refreshes its autoload metadata.
+2. `InvoiceSuiteClassFinder::clearCache()` is executed automatically.
+
+So in your setup, `composer dump-autoload` is already the correct and usually sufficient step when a newly added provider is not discovered immediately.
+
+This is worth stating explicitly because it gives you a very practical development rule:
+
+- add or change a provider class
+- run `composer dump-autoload` or `composer dump-autoload -o`
+- test discovery again
+
+You normally do not need an extra manual cache-clearing step, because your Composer script already does that for you.
+
+If a provider is still not discovered after `composer dump-autoload`, the likely causes are usually elsewhere:
+
+- the provider class is not in an autoloaded namespace
+- the namespace and file path do not match
+- the class does not extend `InvoiceSuiteAbstractDocumentFormatProvider`
+- the file contains a syntax error and cannot be loaded
+
+In other words: in your project, `composer dump-autoload` is not only about Composer. It is also the normal way to refresh InvoiceSuite's provider discovery state.
 
 ## Discovery and matching are not the same thing
 
@@ -434,12 +445,12 @@ class InvoiceSuiteMyFormatProviderReader extends InvoiceSuiteAbstractDocumentFor
 {
     public function getDocumentNo(?string &$documentNo): void
     {
-        $documentNo = $this->getDocumentRootObject()?->id;
+        $documentNo = $this->getRootDocument()?->id;
     }
 
     public function getDocumentCurrency(?string &$currency): void
     {
-        $currency = $this->getDocumentRootObject()?->currencyCode;
+        $currency = $this->getRootDocument()?->currencyCode;
     }
 }
 ```
@@ -476,14 +487,14 @@ class InvoiceSuiteMyFormatProviderBuilder extends InvoiceSuiteAbstractDocumentFo
 {
     public function setDocumentNo(string $documentNo): self
     {
-        $this->getDocumentRootObject()->id = $documentNo;
+        $this->getRootDocument()->id = $documentNo;
 
         return $this;
     }
 
     public function setDocumentCurrency(string $currencyCode): self
     {
-        $this->getDocumentRootObject()->currencyCode = $currencyCode;
+        $this->getRootDocument()->currencyCode = $currencyCode;
 
         return $this;
     }
