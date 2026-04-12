@@ -3,9 +3,11 @@
 
 - [Overview](#overview)
 - [How InvoiceSuite finds a custom provider](#how-invoicesuite-finds-a-custom-provider)
-- [What a custom provider must consist of](#what-a-custom-provider-must-consist-of)
+- [The InvoiceSuiteClassFinder cache](#the-invoicesuiteclassfinder-cache)
+- [What a custom provider consists of](#what-a-custom-provider-consists-of)
 - [Implementing the provider class](#implementing-the-provider-class)
-- [Implementing the reader and builder](#implementing-the-reader-and-builder)
+- [Implementing the reader](#implementing-the-reader)
+- [Implementing the builder](#implementing-the-builder)
 - [Optional XSD validation support](#optional-xsd-validation-support)
 - [Optional PDF embedding support](#optional-pdf-embedding-support)
 - [Summary](#summary)
@@ -14,201 +16,126 @@
 
 This page explains how to implement a custom provider for InvoiceSuite.
 
-The most important point comes first: a custom provider is not only one class. In practice, a complete provider integration normally consists of:
+The most important idea is this: InvoiceSuite does not know your custom format in advance. It can only use your format if it can discover the provider class, instantiate it, and then instantiate the matching reader and builder classes.
 
-- one provider class
-- one reader class
-- one builder class
-- one root model class or model tree
-- serializer metadata and, if needed, serializer handlers
-- optionally one XSD file for validation
-- optionally one PDF constructor for hybrid PDF support
+That is why a custom implementation always starts with three required classes:
 
-A good mental model is the built-in **Factur-X / ZUGFeRD EN 16931 provider**:
+- one provider class derived from `InvoiceSuiteAbstractDocumentFormatProvider`
+- one reader class derived from `InvoiceSuiteAbstractDocumentFormatReader`
+- one builder class derived from `InvoiceSuiteAbstractDocumentFormatBuilder`
 
-- `InvoiceSuiteZfFxComfortProvider`
-- `InvoiceSuiteZfFxProviderReader`
-- `InvoiceSuiteZfFxProviderBuilder`
+This is not just a style recommendation. It is the basis for the provider discovery and usage flow.
 
-This is a good reference because it shows the intended split of responsibilities very clearly:
+A good mental model is:
 
-- the **provider** describes the format and wires everything together
-- the **reader** reads business values from the format-specific model
-- the **builder** writes business values into the format-specific model
+1. InvoiceSuite finds provider classes.
+2. The provider points to the correct reader and builder.
+3. The reader and builder work on the format-specific root object.
+4. Optional features such as XSD validation and PDF embedding are exposed by the provider.
 
-Just as important: provider, reader, and builder must always derive from the corresponding abstract base classes.
-
-- provider → `InvoiceSuiteAbstractDocumentFormatProvider`
-- reader → `InvoiceSuiteAbstractDocumentFormatReader`
-- builder → `InvoiceSuiteAbstractDocumentFormatBuilder`
-
-This is not only a style recommendation. It is required so that InvoiceSuite can discover the provider automatically and can instantiate the matching reader and builder classes.
+The built-in `InvoiceSuiteZfFxComfortProvider` and its related classes are a good reference for this structure.
 
 # How InvoiceSuite finds a custom provider
 
-Before you implement any business logic, it is important to understand how InvoiceSuite discovers providers.
+Before looking at provider, reader, and builder code, it is important to understand how a custom provider is discovered at all.
 
-InvoiceSuite does not use a central manual registration list. Instead, it discovers providers automatically through `InvoiceSuiteClassFinder`.
+InvoiceSuite uses `InvoiceSuiteClassFinder` to search for classes that extend `InvoiceSuiteAbstractDocumentFormatProvider`.
 
-The discovery process is easier to understand if you separate it into two steps:
+The discovery process is conceptually simple:
 
-## Step 1: Composer must know your class
+1. Composer must know the class through autoloading.
+2. `InvoiceSuiteClassFinder` reads the registered Composer class maps.
+3. It checks which classes are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
+4. These provider classes become available to the reader and builder facade classes.
 
-`InvoiceSuiteClassFinder` starts from Composer's registered class loaders and their class maps. That means a provider can only be discovered if Composer already knows the class.
+That means a custom provider must satisfy all of the following points:
 
-In practice, this means:
+- the provider class must be autoloadable through Composer
+- the provider class must extend `InvoiceSuiteAbstractDocumentFormatProvider`
+- the provider must reference a reader class that extends `InvoiceSuiteAbstractDocumentFormatReader`
+- the provider must reference a builder class that extends `InvoiceSuiteAbstractDocumentFormatBuilder`
 
-- your class must be in an autoloaded namespace
-- your namespace and file path must match
-- after adding a new class, you should refresh Composer's autoload metadata
+Strictly speaking, provider auto-detection looks for subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`. But in practice the provider is only usable after discovery if the referenced reader and builder classes also derive from the correct abstract base classes. Otherwise discovery may succeed, but actual usage will fail when InvoiceSuite tries to instantiate the reader or builder.
 
-A typical PSR-4 setup might look like this:
+A minimal custom provider class therefore only becomes a real InvoiceSuite provider if all three classes belong together and inherit from the correct abstract classes.
 
-```json
-{
-  "autoload": {
-    "psr-4": {
-      "MyCompany\\InvoiceSuiteExtensions\\": "src/"
-    }
-  }
-}
-```
+## Why `composer dump-autoload` matters
 
-If your provider class is new, run:
+`InvoiceSuiteClassFinder` can only find classes that Composer already knows about.
+
+So after adding a new provider class, a new reader, a new builder, or changing PSR-4 mappings, the first practical step is usually:
 
 ```bash
 composer dump-autoload
 ```
 
-or, if you want an optimized class map:
+If you prefer optimized autoloading, you can also use:
 
 ```bash
 composer dump-autoload -o
 ```
 
-This step is important because `InvoiceSuiteClassFinder` reads Composer's class map. If Composer does not know your class yet, InvoiceSuite cannot discover it either.
+If Composer does not know your class yet, InvoiceSuite cannot discover it.
 
-## Step 2: InvoiceSuiteClassFinder looks for subclasses
+This is the most common reason why a new custom provider is "not found" even though the PHP file already exists in the project.
 
-`InvoiceSuiteClassFinder` collects class names from Composer's registered loaders and then asks a simple but important question:
+# The InvoiceSuiteClassFinder cache
 
-- which of these classes are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`?
+`InvoiceSuiteClassFinder` does not scan the whole world on every call without remembering anything. It keeps an in-memory cache for subclass lookups and also writes cache files under InvoiceSuite's internal cache directory.
 
-That is why the inheritance requirement matters so much. A class that does not extend `InvoiceSuiteAbstractDocumentFormatProvider` is not a provider candidate.
+That is useful for performance, but it also means this practical rule matters:
 
-The same applies indirectly to reader and builder classes. The provider later instantiates them through:
+- when you add or rename provider classes, you should refresh Composer autoloading
+- when autoloading is refreshed, the provider discovery cache should be cleared as well
 
-- `getReaderClassName()`
-- `getBuilderClassName()`
-
-If those classes do not derive from:
-
-- `InvoiceSuiteAbstractDocumentFormatReader`
-- `InvoiceSuiteAbstractDocumentFormatBuilder`
-
-then the provider may be discoverable, but the integration is not structurally correct and will not behave like a normal InvoiceSuite provider.
-
-## The InvoiceSuiteClassFinder cache
-
-`InvoiceSuiteClassFinder` keeps two kinds of cache:
-
-- an in-memory cache during the current PHP process
-- a file-based cache in InvoiceSuite's cache directory
-
-The practical consequence is simple: after adding, moving, or renaming a custom provider class, Composer autoloading and the InvoiceSuite class-finder cache must both reflect the new state.
-
-The good news is that your `composer.json` already contains exactly the right hook:
+Your `composer.json` already contains exactly the right hook for this:
 
 ```json
-{
-  "scripts": {
+"scripts": {
     "post-autoload-dump": [
-      "horstoeko\\invoicesuite\\utils\\InvoiceSuiteClassFinder::clearCache"
+        "horstoeko\\invoicesuite\\utils\\InvoiceSuiteClassFinder::clearCache"
     ]
-  }
 }
 ```
 
-That means every time you run:
+This is important and helpful.
+
+It means that when you run:
 
 ```bash
 composer dump-autoload
 ```
 
-or:
+Composer does two things for you:
+
+1. it rebuilds the autoload information
+2. it then calls `InvoiceSuiteClassFinder::clearCache`
+
+So in your project you do not need a separate manual cache-clearing step in normal development. Running `composer dump-autoload` is already the correct and sufficient way to refresh discovery after adding a custom provider.
+
+In practical terms, if a newly added provider is not discovered, the most sensible first check is usually:
 
 ```bash
-composer dump-autoload -o
+composer dump-autoload
 ```
 
-two things happen:
+and then retry the provider lookup or document reading.
 
-1. Composer refreshes its autoload metadata.
-2. `InvoiceSuiteClassFinder::clearCache()` is executed automatically.
+# What a custom provider consists of
 
-So in your setup, `composer dump-autoload` is already the correct and usually sufficient step when a newly added provider is not discovered immediately.
+A complete custom provider usually has these parts:
 
-This is worth stating explicitly because it gives you a very practical development rule:
+- a provider class
+- a reader class
+- a builder class
+- a format-specific root model and related model classes
+- serializer metadata and, if needed, serializer handlers/listeners/subscribers
+- optionally an XSD file
+- optionally a PDF constructor class
 
-- add or change a provider class
-- run `composer dump-autoload` or `composer dump-autoload -o`
-- test discovery again
+The built-in ZUGFeRD / Factur-X providers are a useful reference because they keep these responsibilities clearly separated.
 
-You normally do not need an extra manual cache-clearing step, because your Composer script already does that for you.
-
-If a provider is still not discovered after `composer dump-autoload`, the likely causes are usually elsewhere:
-
-- the provider class is not in an autoloaded namespace
-- the namespace and file path do not match
-- the class does not extend `InvoiceSuiteAbstractDocumentFormatProvider`
-- the file contains a syntax error and cannot be loaded
-
-In other words: in your project, `composer dump-autoload` is not only about Composer. It is also the normal way to refresh InvoiceSuite's provider discovery state.
-
-## Discovery and matching are not the same thing
-
-A provider can be discovered and still not be selected during reading.
-
-That is because InvoiceSuite still needs a second decision step:
-
-- is the provider merely visible?
-- or does it actually match the serialized content?
-
-During reading, InvoiceSuite first discovers all provider classes, then checks the content type, and only then calls the provider's recognition logic.
-
-This means:
-
-- **discovery** depends on Composer autoloading, `InvoiceSuiteClassFinder`, and inheritance
-- **matching** depends on `getContentType()` and `getSerializedContentMatchesScheme()`
-
-A custom provider only works well if both parts are correct.
-
-# What a custom provider must consist of
-
-The built-in `InvoiceSuiteZfFxComfortProvider` is a good reference for the normal structure.
-
-It extends `InvoiceSuiteAbstractDocumentFormatProvider` and provides these key responsibilities:
-
-- a stable unique ID
-- the content type
-- a human-readable description
-- provider parameters
-- serializer configuration
-- recognition logic
-- the root model class
-- the reader class
-- the builder class
-- optional PDF support
-- optional XSD validation support
-
-The matching reader and builder classes follow the same pattern:
-
-- `InvoiceSuiteZfFxProviderReader` extends `InvoiceSuiteAbstractDocumentFormatReader`
-- `InvoiceSuiteZfFxProviderBuilder` extends `InvoiceSuiteAbstractDocumentFormatBuilder`
-
-This is the structure you should mirror for a custom format.
-
-A practical project structure can look like this:
+A practical folder layout can look like this:
 
 ```text
 src/
@@ -220,25 +147,38 @@ src/
         InvoiceSuiteMyFormatProviderBuilder.php
         models/
           MyFormatDocument.php
+          ...
         metadata/
           ...
-        pdf/
-          InvoiceSuiteMyFormatPdfConstructor.php
         xsd/
           myformat.xsd
 ```
 
+If your format supports hybrid PDF documents, a PDF constructor class can be added in a dedicated PDF-related namespace or folder as well.
+
 # Implementing the provider class
 
-The provider class is the formal definition of the format.
+The provider class is the central definition of the format. It must extend `InvoiceSuiteAbstractDocumentFormatProvider`.
 
-A custom provider should always extend:
+That requirement is fundamental, because `InvoiceSuiteClassFinder` looks for subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
 
-```php
-use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
-```
+A built-in example is `InvoiceSuiteZfFxComfortProvider`.
 
-A very small skeleton looks like this:
+Its job is to define:
+
+- a stable provider ID
+- the content type
+- a short description
+- format parameters
+- serializer wiring
+- the recognition logic for incoming serialized content
+- the root model class
+- the reader class
+- the builder class
+- optional PDF support
+- optional XSD support
+
+A simplified provider skeleton therefore looks like this:
 
 ```php
 <?php
@@ -270,8 +210,7 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
     public function getParameters(): array
     {
         return [
-            'CustomizationId' => 'urn:example:myformat:invoice:1',
-            'ProfileId' => 'urn:example:myformat:profile:basic',
+            'ContextParameter' => 'urn:example:myformat:invoice:1',
         ];
     }
 
@@ -344,93 +283,70 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
 }
 ```
 
-## What the ZUGFeRD/Factur-X comfort provider shows well
+## What to learn from `InvoiceSuiteZfFxComfortProvider`
 
-`InvoiceSuiteZfFxComfortProvider` is especially useful as a reference because it is small enough to understand and still covers all important extension points.
+`InvoiceSuiteZfFxComfortProvider` is a very good reference because it is compact but complete.
 
-A few concrete examples from that class are very instructive.
+A few details are especially instructive.
 
-### Unique ID and content type
+### Format parameters
 
-The class returns a stable unique ID and explicitly declares XML as its content type.
+The provider uses `getParameters()` to return stable format-specific values such as:
 
-```php
-public function getUniqueId(): string
-{
-    return 'zffxcomfort';
-}
+- `ContextParameter`
+- `AlternativeContextParameters`
+- PDF-related XMP values
+- the maximum profile indicator
 
-public function getContentType(): InvoiceSuiteContentType
-{
-    return InvoiceSuiteContentType::XML;
-}
-```
-
-That is the pattern your own provider should follow as well.
-
-### Provider parameters
-
-`InvoiceSuiteZfFxComfortProvider` uses `getParameters()` to define format-specific constants such as:
-
-- the context parameter used for recognition
-- PDF XMP metadata values
-- the maximum profile that the builder logic should target
-
-That is a good example of where provider-level constants belong. They should live in the provider, not be scattered across reader and builder code.
+That is a good pattern for custom providers as well. Put stable, format-defining constants into the provider instead of scattering them across builder and reader code.
 
 ### Recognition logic
 
-The comfort provider does not rely on a naive string check alone. It loads the XML, creates a `DOMXPath`, registers the relevant namespaces, and checks the guideline context parameter against the provider configuration.
+`InvoiceSuiteZfFxComfortProvider::getSerializedContentMatchesScheme()` does not rely on a casual string match only. It loads the XML into `DOMDocument`, uses `DOMXPath`, registers the relevant namespaces, and checks for the expected guideline context parameter.
 
-That is a good pattern for production-grade providers because it is more precise than simple substring matching.
+That is a strong example to follow. Recognition logic should be precise enough to avoid false positives. A custom provider should not claim documents that belong to another format.
 
-The important lesson is:
+### Reader and builder wiring
 
-- keep matching logic strict
-- use stable format markers
-- do not claim documents that belong to another provider
-
-### Shared reader and builder classes are valid
-
-One interesting detail of the built-in ZUGFeRD/Factur-X providers is that different concrete provider classes can reuse the same reader and builder classes.
-
-`InvoiceSuiteZfFxComfortProvider` returns:
+The Comfort provider explicitly returns:
 
 - `InvoiceSuiteZfFxProviderReader::class`
 - `InvoiceSuiteZfFxProviderBuilder::class`
 
-That means the concrete provider class does not have to be paired with a completely unique reader and builder every time. If several profiles share the same syntax family and the same implementation logic, reusing one reader and one builder is perfectly reasonable.
+This is another reason why reader and builder must derive from their matching abstract base classes. The provider discovery step is only useful if the referenced classes are valid InvoiceSuite reader and builder implementations.
 
-So the practical rule is not:
+# Implementing the reader
 
-- one provider always needs one unique reader and one unique builder
+The reader class must extend `InvoiceSuiteAbstractDocumentFormatReader`.
 
-The practical rule is:
+That matters for two reasons:
 
-- every provider must point to valid reader and builder classes
-- and those classes must derive from the correct abstract base classes
+- InvoiceSuite expects a real format reader implementation
+- the base class already handles serializer initialization and deserialization into the provider-specific root class
 
-# Implementing the reader and builder
+A good practical reference is `InvoiceSuiteZfFxProviderReader`.
 
-The reader and builder classes are where the actual business API lives.
+The base reader class already provides:
 
-## Reader
+- provider handling
+- serializer initialization
+- `deserializeFromContent()`
+- access to the document root object
 
-A custom reader should always extend:
+In the ZUGFeRD / Factur-X reader, a small helper method is used to work with the concrete root type:
 
 ```php
-use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatReader;
+protected function getCrossIndustryRootObject(): CrossIndustryInvoiceType
+{
+    return $this->getDocumentRootObject();
+}
 ```
 
-The abstract base class already takes care of important generic work:
+That is the right pattern for a custom reader as well.
 
-- storing the current format provider
-- creating and initializing the serializer
-- deserializing content into the provider's root model class
+Instead of inventing a new root-object API, derive from `InvoiceSuiteAbstractDocumentFormatReader`, then add a small typed helper for your own model tree.
 
-That is why deriving from the abstract reader is required. It is not only about naming consistency. It is how InvoiceSuite's normal reader lifecycle is established.
-
-A small skeleton looks like this:
+A custom reader skeleton can therefore look like this:
 
 ```php
 <?php
@@ -440,39 +356,56 @@ declare(strict_types=1);
 namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
 
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatReader;
+use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\MyFormatDocument;
 
 class InvoiceSuiteMyFormatProviderReader extends InvoiceSuiteAbstractDocumentFormatReader
 {
-    public function getDocumentNo(?string &$documentNo): void
+    protected function getMyFormatRootObject(): MyFormatDocument
     {
-        $documentNo = $this->getDocumentRootObject()?->id;
+        return $this->getDocumentRootObject();
     }
 
-    public function getDocumentCurrency(?string &$currency): void
+    public function getDocumentNo(?string &$documentNo): static
     {
-        $currency = $this->getDocumentRootObject()?->currencyCode;
+        $documentNo = $this->getMyFormatRootObject()->getId()?->getValue() ?? '';
+
+        return $this;
     }
 }
 ```
 
-The built-in ZUGFeRD/Factur-X reader follows exactly this pattern. For example, methods such as `getDocumentNo()` and `getDocumentCurrency()` read the requested values from the Cross Industry Invoice model and expose them through a stable business-oriented API.
+The important point is not the exact property names. The important point is the structure:
 
-## Builder
+- derive from `InvoiceSuiteAbstractDocumentFormatReader`
+- use the deserialized root object from the base class
+- add a typed helper method for the concrete root model
+- expose business-oriented getter methods
 
-A custom builder should always extend:
+That is exactly the pattern used by the built-in ZUGFeRD / Factur-X reader.
+
+# Implementing the builder
+
+The builder class must extend `InvoiceSuiteAbstractDocumentFormatBuilder`.
+
+Again, this matters both structurally and practically:
+
+- InvoiceSuite expects a real format builder implementation
+- the base class already initializes the serializer and the document root object for the selected provider
+
+A good reference is `InvoiceSuiteZfFxProviderBuilder`.
+
+There, the same pattern is used as in the reader: a small helper method returns the concrete root object type.
 
 ```php
-use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatBuilder;
+protected function getCrossIndustryRootObject(): CrossIndustryInvoiceType
+{
+    return $this->getDocumentRootObject();
+}
 ```
 
-Again, the inheritance matters technically. The abstract builder already handles:
+This is the correct pattern to mirror in a custom builder.
 
-- storing the current format provider
-- creating and initializing the serializer
-- creating and initializing the root document object
-- serializing the document back to XML
-
-A small skeleton looks like this:
+A custom builder skeleton can therefore look like this:
 
 ```php
 <?php
@@ -482,152 +415,128 @@ declare(strict_types=1);
 namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
 
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatBuilder;
+use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\MyFormatDocument;
 
 class InvoiceSuiteMyFormatProviderBuilder extends InvoiceSuiteAbstractDocumentFormatBuilder
 {
-    public function setDocumentNo(string $documentNo): self
+    protected function getMyFormatRootObject(): MyFormatDocument
     {
-        $this->getDocumentRootObject()->id = $documentNo;
-
-        return $this;
+        return $this->getDocumentRootObject();
     }
 
-    public function setDocumentCurrency(string $currencyCode): self
+    public function setDocumentNo(string $documentNo): static
     {
-        $this->getDocumentRootObject()->currencyCode = $currencyCode;
+        $this->getMyFormatRootObject()->getIdWithCreate()->setValue($documentNo);
 
         return $this;
     }
 }
 ```
 
-The built-in ZUGFeRD/Factur-X builder follows the same principle, only on a much richer model. Methods such as `setDocumentNo()` and `setDocumentCurrency()` write into the Cross Industry Invoice object tree.
+This example deliberately follows the same idea as `InvoiceSuiteZfFxProviderBuilder`:
 
-The main lesson here is simple:
+- derive from `InvoiceSuiteAbstractDocumentFormatBuilder`
+- add a typed helper for the concrete root object
+- implement business-oriented methods
+- keep provider wiring and serializer wiring out of application code
 
-- the provider wires the classes together
-- the reader reads business values
-- the builder writes business values
-- the abstract base classes provide the common InvoiceSuite lifecycle
+The built-in ZUGFeRD / Factur-X builder also shows another important pattern: provider parameters can be consumed by the builder during initialization. For example, `initDocumentRootObject()` uses provider parameter values such as `ContextParameter` and `BusinessProcess` to initialize the document context.
+
+That is a useful design for custom providers too. If your format has fixed identifiers that should always be initialized in the document root, the builder is a good place to apply them.
 
 # Optional XSD validation support
 
-XSD validation is optional, but if your format has a real schema, it is worth exposing it through the provider.
+XSD validation is optional, but if your format has a schema, the provider can expose it very neatly.
 
-The good reference here is again `InvoiceSuiteZfFxComfortProvider`.
+`InvoiceSuiteZfFxComfortProvider` does exactly that in `getValidationXsdFilename()`.
 
-Its implementation is very small:
+Conceptually, the method says:
+
+- the provider supports XSD validation
+- this is the exact XSD file that belongs to the provider
+
+A custom provider can implement the same hook like this:
 
 ```php
 public function getValidationXsdFilename(): string
 {
-    return InvoiceSuitePathUtils::combinePathWithFile(
-        InvoiceSuitePathUtils::combineAllPaths(__DIR__, 'xsd'),
-        'FACTUR-X_EN16931.xsd'
-    );
+    return __DIR__ . '/xsd/myformat.xsd';
 }
 ```
 
-This shows the intended pattern very clearly:
+If your format does not support XSD validation, return an empty string.
 
-- keep the XSD file close to the provider
-- return the full resolved path from the provider
-- let the validator use that information later
+The ZUGFeRD / Factur-X Comfort provider shows a slightly stronger variant by building the path explicitly with `InvoiceSuitePathUtils` and returning the concrete schema file for the profile.
 
-If your custom format does not support XSD validation, return an empty string.
-
-If your format does support it, keep these points in mind:
-
-- version the XSD file with your code
-- use stable relative paths
-- test at least one valid and one invalid example
-- make sure the builder output really matches the schema
-
-A typical validation flow from application code can then look like this:
-
-```php
-use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
-use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
-
-$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('myformat');
-$builder->setDocumentNo('INV-1000');
-
-$validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder($builder);
-$isValid = $validator->validate();
-```
+That is a good approach if your provider has profile-specific schemas or if you want path handling to stay explicit and readable.
 
 # Optional PDF embedding support
 
-PDF embedding is optional as well. Only implement it if your format specification and your use case really need hybrid PDF support.
+PDF embedding is also optional and is defined entirely at provider level.
 
-Again, `InvoiceSuiteZfFxComfortProvider` is a good reference because it shows all three required provider hooks.
+`InvoiceSuiteZfFxComfortProvider` is again a useful reference because it implements all three relevant PDF methods.
 
-## Allowed attachment filenames
+## Allowed invoice attachment filenames
 
-The comfort provider returns a list of allowed invoice attachment names:
+The Comfort provider returns a list of allowed embedded XML filenames such as:
 
-```php
-public function getPdfAllowedAttachmentFilenames(): array
-{
-    return [
-        'ZUGFeRD-invoice.xml',
-        'zugferd-invoice.xml',
-        'factur-x.xml',
-        'xrechnung.xml',
-    ];
-}
-```
+- `ZUGFeRD-invoice.xml`
+- `zugferd-invoice.xml`
+- `factur-x.xml`
+- `xrechnung.xml`
 
-This tells InvoiceSuite which embedded XML filenames are acceptable for this provider.
+This is exposed through `getPdfAllowedAttachmentFilenames()`.
 
-## Default attachment filename
+A custom provider can do the same if the format specification defines one or more valid invoice attachment names.
 
-The comfort provider also defines the default filename:
+## Default invoice attachment filename
 
-```php
-public function getPdfDefaultAttachmentFilename(): string
-{
-    return 'factur-x.xml';
-}
-```
+The Comfort provider returns `factur-x.xml` in `getPdfDefaultAttachmentFilename()`.
 
-That default is used when XML is embedded into a PDF and no custom attachment name is supplied.
+That is the filename InvoiceSuite will use by default when embedding the invoice XML into a PDF.
+
+A custom provider should return the canonical filename for its own format.
 
 ## PDF constructor class
 
-Finally, the provider returns the format-specific constructor class:
+The Comfort provider returns `InvoiceSuiteZffxPdfConstructor::class` in `getPdfConstructorClassName()`.
+
+This tells InvoiceSuite which PDF constructor implementation should be used for hybrid PDF generation.
+
+A custom provider with PDF support should do the same:
 
 ```php
 public function getPdfConstructorClassName(): string
 {
-    return InvoiceSuiteZffxPdfConstructor::class;
+    return InvoiceSuiteMyFormatPdfConstructor::class;
 }
 ```
 
-This is the decisive part. The provider itself does not perform the PDF embedding. It declares which dedicated PDF constructor class is responsible for it.
+If your format does not support PDF embedding, keep the PDF methods empty.
 
-That is the pattern your own provider should follow as well.
-
-If your format has no PDF support, return empty values for the PDF-related methods.
-
-If your format does support PDF embedding, implement:
-
-- valid attachment filename rules
-- a sensible default attachment filename
-- a dedicated PDF constructor class
+That is perfectly valid. PDF support should only be declared if the format really supports it and if the matching constructor class exists.
 
 # Summary
 
-The safest way to implement a custom provider is to follow the same overall structure as the built-in providers.
+A custom provider becomes part of InvoiceSuite in two stages:
 
-The key rules are:
+1. Composer must know the classes.
+2. `InvoiceSuiteClassFinder` must be able to discover the provider class.
+
+That is why the inheritance rules are so important:
 
 - the provider must extend `InvoiceSuiteAbstractDocumentFormatProvider`
 - the reader must extend `InvoiceSuiteAbstractDocumentFormatReader`
 - the builder must extend `InvoiceSuiteAbstractDocumentFormatBuilder`
-- Composer must know the classes
-- `InvoiceSuiteClassFinder` must be able to discover them
-- `getSerializedContentMatchesScheme()` must match documents reliably
-- XSD and PDF support should only be declared if they are really implemented
 
-If you start with discovery, keep the responsibilities separated, and model your implementation after a concrete built-in provider such as `InvoiceSuiteZfFxComfortProvider`, implementing a custom provider becomes much easier and much more predictable.
+This is the clean path that makes the provider discoverable and usable.
+
+Once discovery works, the provider defines the rest:
+
+- how the format is recognized
+- which root model class is used
+- which reader and builder belong to the format
+- whether XSD validation is available
+- whether PDF embedding is available
+
+If you want a practical blueprint, `InvoiceSuiteZfFxComfortProvider` and its related reader and builder classes are a very good place to start. They show the expected structure clearly and demonstrate how InvoiceSuite wires format detection, document reading, document building, optional XSD validation, and optional PDF embedding together.
