@@ -1,15 +1,3 @@
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Overview](#overview)
-- [Summary](#summary)
-- [Methods](#methods)
-
-# Overview
-
-This page provides the class and method reference for `InvoiceSuitePdfDocumentReader`.
-It is intended as a compact API reference for the currently documented methods of this class.
-
 ## Summary
 
 Class representing the PDF document reader
@@ -73,7 +61,7 @@ _Returns the document reader_
 #### Signature
 
 ```php
-public function getDocumentReader(): \InvoiceSuiteAbstractDocumentFormatReader
+public function getDocumentReader(): \InvoiceSuiteAbstractDocumentBaseReader
 {
 }
 
@@ -119,7 +107,7 @@ public function getAdditionalDocumentAttachments(): array
 
 #### Returns
 
-Returns a value of type __array<int,\InvoiceSuitePdfExtractorAttachment>__
+Returns a value of type __array<int, \InvoiceSuitePdfExtractorAttachment>__
 
 ### hasCurrentDocumentFormatProvider
 
@@ -221,7 +209,7 @@ public function resolveCurrentDocumentFormatProviderParameters(): array
 
 #### Returns
 
-Returns a value of type __array<string,mixed>__
+Returns a value of type __array<string, mixed>__
 
 ### hasCurrentDocumentFormatProviderParameter
 

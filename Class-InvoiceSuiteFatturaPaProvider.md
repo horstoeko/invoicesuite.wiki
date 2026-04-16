@@ -1,15 +1,3 @@
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Overview](#overview)
-- [Summary](#summary)
-- [Methods](#methods)
-
-# Overview
-
-This page provides the class and method reference for `InvoiceSuiteFatturaPaProvider`.
-It is intended as a compact API reference for the currently documented methods of this class.
-
 ## Summary
 
 ## Methods
@@ -88,7 +76,7 @@ public function getParameters(): array
 
 #### Returns
 
-Returns a value of type __array<string,mixed>__
+Returns a value of type __array<string, mixed>__
 
 ### getSerializerMetadataDirectories
 
@@ -107,7 +95,7 @@ public function getSerializerMetadataDirectories(): array
 
 #### Returns
 
-Returns a value of type __array<string,string>__
+Returns a value of type __array<string, string>__
 
 ### getSerializerHandlers
 
@@ -126,7 +114,7 @@ public function getSerializerHandlers(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__
 
 ### getSerializerListeners
 
@@ -145,7 +133,7 @@ public function getSerializerListeners(): array
 
 #### Returns
 
-Returns a value of type __array<string,\Closure>__
+Returns a value of type __array<string, \Closure>__
 
 ### getSerializerSubscribers
 
@@ -164,7 +152,7 @@ public function getSerializerSubscribers(): array
 
 #### Returns
 
-Returns a value of type __array<int,string>__
+Returns a value of type __array<int, string>__
 
 ### getSerializerGroups
 

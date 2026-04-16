@@ -1,15 +1,3 @@
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Overview](#overview)
-- [Summary](#summary)
-- [Methods](#methods)
-
-# Overview
-
-This page provides the class and method reference for `InvoiceSuiteDocumentReader`.
-It is intended as a compact API reference for the currently documented methods of this class.
-
 ## Summary
 
 Class representing the document reader
@@ -336,7 +324,7 @@ public function getMessagesInMessageBagBySeverity(
 
 #### Returns
 
-Returns a value of type __array<int,\InvoiceSuiteMessageBagItem>__
+Returns a value of type __array<int, \InvoiceSuiteMessageBagItem>__
 
 ### getInfoMessagesInMessageBag
 
@@ -355,7 +343,7 @@ public function getInfoMessagesInMessageBag(): array
 
 #### Returns
 
-Returns a value of type __array<int,\InvoiceSuiteMessageBagItem>__
+Returns a value of type __array<int, \InvoiceSuiteMessageBagItem>__
 
 ### getWarningMessagesInMessageBag
 
@@ -374,7 +362,7 @@ public function getWarningMessagesInMessageBag(): array
 
 #### Returns
 
-Returns a value of type __array<int,\InvoiceSuiteMessageBagItem>__
+Returns a value of type __array<int, \InvoiceSuiteMessageBagItem>__
 
 ### getErrorMessagesInMessageBag
 
@@ -393,7 +381,7 @@ public function getErrorMessagesInMessageBag(): array
 
 #### Returns
 
-Returns a value of type __array<int,\InvoiceSuiteMessageBagItem>__
+Returns a value of type __array<int, \InvoiceSuiteMessageBagItem>__
 
 ### convertToDTO
 
@@ -10135,7 +10123,7 @@ public function resolveCurrentDocumentFormatProviderParameters(): array
 
 #### Returns
 
-Returns a value of type __array<string,mixed>__
+Returns a value of type __array<string, mixed>__
 
 ### hasCurrentDocumentFormatProviderParameter
 
