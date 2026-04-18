@@ -47,6 +47,21 @@ public function getDescription(): void
 
 ```
 
+### getVersion
+
+#### Summary
+
+_{@inheritDoc}_
+
+#### Signature
+
+```php
+public function getVersion(): void
+{
+}
+
+```
+
 ### getParameters
 
 #### Summary

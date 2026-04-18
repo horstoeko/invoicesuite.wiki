@@ -59,6 +59,21 @@ public function getDescription(): string
 
 Returns a value of type __string__
 
+### getVersion
+
+#### Summary
+
+_{@inheritDoc}_
+
+#### Signature
+
+```php
+public function getVersion(): void
+{
+}
+
+```
+
 ### getParameters
 
 #### Summary

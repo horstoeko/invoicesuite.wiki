@@ -409,6 +409,25 @@ public function convertToDTO(
 
 Returns a value of type __static__
 
+### toDTO
+
+#### Summary
+
+_Get DTO from this document_
+
+#### Signature
+
+```php
+public function toDTO(): \InvoiceSuiteDocumentHeaderDTO
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __\InvoiceSuiteDocumentHeaderDTO__
+
 ### getDocumentNo
 
 #### Summary
