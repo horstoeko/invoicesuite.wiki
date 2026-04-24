@@ -61,7 +61,7 @@ _Returns the document reader_
 #### Signature
 
 ```php
-public function getDocumentReader(): \InvoiceSuiteAbstractDocumentBaseReader
+public function getDocumentReader(): \InvoiceSuiteDocumentReader
 {
 }
 
@@ -69,7 +69,7 @@ public function getDocumentReader(): \InvoiceSuiteAbstractDocumentBaseReader
 
 #### Returns
 
-Returns a value of type __\InvoiceSuiteAbstractDocumentBaseReader__
+Returns a value of type __\InvoiceSuiteDocumentReader__
 
 ### getInvoiceDocumentAttachment
 
