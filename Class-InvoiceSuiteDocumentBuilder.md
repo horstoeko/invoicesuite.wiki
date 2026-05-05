@@ -405,32 +405,6 @@ public function createFromDTO(
 
 Returns a value of type __static__
 
-### fromDTO
-
-#### Summary
-
-_Create a document by a DTO_
-
-_Alias for createFromDTO_
-
-#### Signature
-
-```php
-public function fromDTO(horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO $newDocumentDTO): static
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| newDocumentDTO | horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO | :x: | Data-Transfer-Object
-
-#### Returns
-
-Returns a value of type __static__
-
 ### setDocumentNo
 
 #### Summary
