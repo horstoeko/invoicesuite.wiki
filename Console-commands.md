@@ -308,8 +308,6 @@ vendor/bin/invoicesuite invoicesuite:merge [options] [--] <document-file> <pdf-f
 
 ## Important details
 
-Although the argument description says XML or JSON invoice document, the command currently checks the document file with the XML file check before embedding. In practice, use XML input for this command.
-
 The target file must not already exist unless `--force` is used.
 
 ## Examples
