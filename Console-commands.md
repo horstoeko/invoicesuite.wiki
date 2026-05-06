@@ -1,0 +1,523 @@
+<!-- omit in toc -->
+# Table of Contents
+
+- [Overview](#overview)
+- [How to run the console application](#how-to-run-the-console-application)
+- [Global console options](#global-console-options)
+- [Available InvoiceSuite commands](#available-invoicesuite-commands)
+- [`invoicesuite:providers:list`](#invoicesuiteproviderslist)
+- [`invoicesuite:providers:make`](#invoicesuiteprovidersmake)
+- [`invoicesuite:detect`](#invoicesuitedetect)
+- [`invoicesuite:merge`](#invoicesuitemerge)
+- [`invoicesuite:validate`](#invoicesuitevalidate)
+- [`invoicesuite:visualize`](#invoicesuitevisualize)
+- [Summary](#summary)
+
+# Overview
+
+InvoiceSuite ships with a small Symfony Console application. The console commands are useful for quick checks, batch processing, development tasks, and command-line based workflows around electronic invoice documents.
+
+The commands are registered by `InvoiceSuiteConsoleApplication` and implemented in `src/console/commands`.
+
+They cover these workflows:
+
+- listing available document format providers
+- creating a provider, reader, and builder scaffold
+- detecting the format of an XML, JSON, or PDF invoice document
+- embedding an XML invoice document into a PDF file
+- validating XML invoice documents with XSD and/or KoSIT
+- rendering XML or JSON invoice documents as PDF or HTML
+
+The console layer uses the same provider-based architecture as the PHP API. This means provider detection, reader creation, builder creation, validation support, and PDF support all depend on the providers available to InvoiceSuite.
+
+# How to run the console application
+
+After installing InvoiceSuite through Composer, the console entry point is available as Composer binary:
+
+```sh
+vendor/bin/invoicesuite list
+```
+
+When working inside the InvoiceSuite repository itself, you can also call the bundled executable directly:
+
+```sh
+php bin/invoicesuite list
+```
+
+The examples below use `vendor/bin/invoicesuite`, because that is the most common form when InvoiceSuite is used as a dependency in another project.
+
+To inspect a command directly, use `--help`:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate --help
+```
+
+# Global console options
+
+All commands also support the standard Symfony Console options.
+
+| Option | Description |
+|:--|:--|
+| `-h`, `--help` | Display help for the given command. |
+| `--silent` | Do not output any message. |
+| `-q`, `--quiet` | Only errors are displayed. All other output is suppressed. |
+| `-V`, `--version` | Display the console application version. |
+| `--ansi`, `--no-ansi` | Force or disable ANSI output. |
+| `-n`, `--no-interaction` | Do not ask any interactive question. |
+| `-v`, `-vv`, `-vvv`, `--verbose` | Increase output verbosity. |
+
+# Available InvoiceSuite commands
+
+| Command | Description |
+|:--|:--|
+| `invoicesuite:providers:list` | Lists all available document format providers. |
+| `invoicesuite:providers:make` | Generates a provider, reader, and builder scaffold. |
+| `invoicesuite:detect` | Detects the format of a given file. |
+| `invoicesuite:merge` | Embeds an XML invoice document into a PDF file. |
+| `invoicesuite:validate` | Validates an XML invoice document by XSD and/or KoSIT validator. |
+| `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
+
+# `invoicesuite:providers:list`
+
+Lists all available document format providers known to InvoiceSuite.
+
+This command is useful when you want to check which provider unique IDs are currently available and whether a provider exposes PDF support or XSD validation support.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:list [options]
+```
+
+## Arguments
+
+This command has no command-specific arguments.
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--output-json` | - | none | `false` | Outputs the result as JSON instead of a table. |
+
+## Output
+
+Without `--output-json`, the command prints a table with these columns:
+
+| Column | Description |
+|:--|:--|
+| `Provider` | Provider unique ID. |
+| `Description` | Short provider description. |
+| `Content-Type` | Provider content type, for example XML. |
+| `PDF` | Indicates whether PDF embedding support is available. |
+| `XSD` | Indicates whether XSD validation support is available. |
+
+With `--output-json`, every provider item contains these fields:
+
+| Field | Description |
+|:--|:--|
+| `id` | Provider unique ID. |
+| `description` | Short provider description. |
+| `contentType` | Provider content type. |
+| `pdfSupportAvailable` | Whether PDF support is available. |
+| `xsdValidationAvailable` | Whether XSD validation support is available. |
+
+## Examples
+
+List providers as table:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:list
+```
+
+List providers as JSON:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:list --output-json
+```
+
+# `invoicesuite:providers:make`
+
+Generates a scaffold for a new custom provider.
+
+The command creates three PHP files in the target directory:
+
+- the provider class
+- the reader class
+- the builder class
+
+The generated provider extends `InvoiceSuiteAbstractDocumentFormatProvider`. The generated reader extends `InvoiceSuiteAbstractDocumentFormatReader`. The generated builder extends `InvoiceSuiteAbstractDocumentFormatBuilder`.
+
+The scaffold is intentionally only a starting point. The generated classes still contain TODO sections for the format-specific behavior.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:make [options] [--] <namespace> <directory> <provider-class>
+```
+
+## Arguments
+
+| Argument | Required | Description |
+|:--|:--:|:--|
+| `namespace` | yes | Target PHP namespace for the generated classes. |
+| `directory` | yes | Target directory. The directory is created automatically if it does not exist. |
+| `provider-class` | yes | Provider class name without namespace. |
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--unique-id` | - | optional string | Lowercase provider class name | Provider unique ID returned by the generated provider. |
+| `--description` | - | optional string | Lowercase provider class name | Provider description returned by the generated provider. |
+| `--force` | `-f` | none | `false` | Overwrites existing target files. |
+
+## Generated filenames
+
+For a provider class named `MyInvoiceProvider`, the command writes these files:
+
+```text
+MyInvoiceProvider.php
+MyInvoiceProviderReader.php
+MyInvoiceProviderBuilder.php
+```
+
+## Examples
+
+Create a provider scaffold:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:make \
+    'Acme\InvoiceSuite\Providers' \
+    src/InvoiceSuite/Providers \
+    AcmeInvoiceProvider \
+    --unique-id=acmeinvoice \
+    --description='ACME invoice provider'
+```
+
+Overwrite already existing scaffold files:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:make \
+    'Acme\InvoiceSuite\Providers' \
+    src/InvoiceSuite/Providers \
+    AcmeInvoiceProvider \
+    --unique-id=acmeinvoice \
+    --description='ACME invoice provider' \
+    --force
+```
+
+After adding or changing provider classes, refresh Composer autoloading so InvoiceSuite can discover the provider:
+
+```sh
+composer dump-autoload
+```
+
+# `invoicesuite:detect`
+
+Detects the invoice document format of a given file.
+
+The command accepts XML, JSON, and PDF files. For XML and JSON input, it uses `InvoiceSuiteDocumentReader`. For PDF input, it uses `InvoiceSuitePdfDocumentReader` and also reports information about the embedded invoice attachment and additional PDF attachments.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:detect [options] [--] <input-file>
+```
+
+## Arguments
+
+| Argument | Required | Description |
+|:--|:--:|:--|
+| `input-file` | yes | File to detect the format of. |
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--output-json` | - | none | `false` | Outputs the result as JSON instead of a table. |
+
+## Output
+
+For XML and JSON input, the table output contains:
+
+| Info | Description |
+|:--|:--|
+| `ID` | Detected provider unique ID. |
+| `Description` | Detected provider description. |
+| `Error` | `no` if detection succeeded. |
+
+For PDF input, additional information is shown:
+
+| Info | Description |
+|:--|:--|
+| `Document Attachment name` | Filename of the embedded invoice document attachment. |
+| `Document Attachment type` | MIME type of the embedded invoice document attachment. |
+| `Additional attachments` | Number of additional PDF attachments. |
+| `Attachment name` | Filename of an additional attachment. |
+| `Attachment type` | MIME type of an additional attachment. |
+
+With `--output-json`, the XML and JSON result contains `id`, `description`, and `error`.
+
+For PDF files, the JSON output additionally contains `documentAttachmentName`, `documentAttachmentMimeType`, `noOfAdditionalAttachments`, and `additionalAttachments`.
+
+## Examples
+
+Detect an XML invoice document:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:detect invoice.xml
+```
+
+Detect a hybrid PDF invoice document:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:detect invoice.pdf
+```
+
+Return JSON output:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:detect invoice.pdf --output-json
+```
+
+# `invoicesuite:merge`
+
+Embeds an XML invoice document into a PDF file and writes a new target PDF file.
+
+The command uses `InvoiceSuitePdfDocumentBuilder::createFromDocumentContentAndPdfFile(...)`. The matching provider is detected from the invoice document content. PDF embedding therefore depends on the detected provider exposing PDF support.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:merge [options] [--] <document-file> <pdf-file> <output-file>
+```
+
+## Arguments
+
+| Argument | Required | Description |
+|:--|:--:|:--|
+| `document-file` | yes | XML or JSON invoice document to embed. |
+| `pdf-file` | yes | Base PDF file. |
+| `output-file` | yes | Target PDF file. Parent directories are created automatically if needed. |
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--force` | `-f` | none | `false` | Overwrites the target PDF file if it already exists. |
+
+## Important details
+
+Although the argument description says XML or JSON invoice document, the command currently checks the document file with the XML file check before embedding. In practice, use XML input for this command.
+
+The target file must not already exist unless `--force` is used.
+
+## Examples
+
+Embed an XML invoice document into a base PDF:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:merge invoice.xml invoice-base.pdf invoice-final.pdf
+```
+
+Overwrite the target PDF if it already exists:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:merge invoice.xml invoice-base.pdf invoice-final.pdf --force
+```
+
+# `invoicesuite:validate`
+
+Validates an XML invoice document with XSD validation, KoSIT validation, or both.
+
+The command returns a successful exit code only when all selected validators finish without error messages. If at least one selected validator reports errors, the command returns a failure exit code.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate [options] [--] <input-file>
+```
+
+## Arguments
+
+| Argument | Required | Description |
+|:--|:--:|:--|
+| `input-file` | yes | XML file to validate. |
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--output-json` | - | none | `false` | Outputs the validation result as JSON instead of table and message output. |
+| `--validator` | - | required string | `all` | Validator to use. Allowed values are `all`, `xsd`, and `kosit`. |
+| `--xsd-file` | - | required string | none | Uses a custom XSD file for XSD validation. |
+| `--kosit-base-directory` | - | required string | none | Base directory for KoSIT validator downloads and temporary files. |
+| `--kosit-keep-files` | - | none | `false` | Keeps KoSIT validator downloads and temporary files. |
+| `--kosit-remote-host` | - | required string | none | Remote KoSIT validator host. |
+| `--kosit-remote-port` | - | required integer | `0` | Remote KoSIT validator port. |
+
+## Validator selection
+
+| Value | Behavior |
+|:--|:--|
+| `all` | Runs XSD validation and KoSIT validation. |
+| `xsd` | Runs only XSD validation. |
+| `kosit` | Runs only KoSIT validation. |
+
+Any other value is rejected.
+
+## Output
+
+Without `--output-json`, each selected validator prints a table with:
+
+| Column | Description |
+|:--|:--|
+| `Validator` | Validator name, for example `XSD` or `KoSIT`. |
+| `Info` | Result field, for example status, errors, warnings, or infos. |
+| `Value` | Result value. |
+
+After the table, messages from the validator message bag are printed line by line.
+
+With `--output-json`, the command prints a JSON object for each selected validator with these fields:
+
+| Field | Description |
+|:--|:--|
+| `status` | `valid` or `invalid`. |
+| `errors` | Number of error messages. |
+| `warnings` | Number of warning messages. |
+| `infos` | Number of info messages. |
+| `errormessages` | Error message list. |
+| `warningmessages` | Warning message list. |
+| `infomessages` | Info message list. |
+
+## XSD examples
+
+Validate with the default XSD resolution:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=xsd
+```
+
+Validate with a custom XSD file:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=xsd \
+    --xsd-file=schema/custom-invoice.xsd
+```
+
+Return JSON output:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=xsd --output-json
+```
+
+## KoSIT examples
+
+Validate with KoSIT and a custom base directory:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=kosit \
+    --kosit-base-directory=var/kosit
+```
+
+Keep downloaded and temporary KoSIT files:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=kosit \
+    --kosit-base-directory=var/kosit \
+    --kosit-keep-files
+```
+
+Use a remote KoSIT validator:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=kosit \
+    --kosit-remote-host=127.0.0.1 \
+    --kosit-remote-port=8080
+```
+
+Run XSD and KoSIT validation together:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=all
+```
+
+# `invoicesuite:visualize`
+
+Renders an XML or JSON invoice document as human-readable PDF or HTML output.
+
+The command uses `InvoiceSuiteVisualizer::createFromFile(...)`. If no custom template is given, the built-in default template is used.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize [options] [--] <input-file> <output-file>
+```
+
+## Arguments
+
+| Argument | Required | Description |
+|:--|:--:|:--|
+| `input-file` | yes | XML or JSON invoice document to visualize. |
+| `output-file` | yes | Target PDF or HTML file. Parent directories are created automatically if needed. |
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--format` | - | required string | `pdf` | Output format. Allowed values are `pdf` and `html`. |
+| `--template` | - | required string | none | Uses a custom visualizer template file. |
+| `--force` | `-f` | none | `false` | Overwrites the target file if it already exists. |
+
+## Format selection
+
+| Value | Behavior |
+|:--|:--|
+| `pdf` | Renders a PDF file. |
+| `html` | Renders an HTML file. |
+
+Any other value is rejected.
+
+## Examples
+
+Render a PDF with the default template:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf
+```
+
+Render HTML with the default template:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.html --format=html
+```
+
+Render with a custom template:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf \
+    --template=templates/invoice-visualization.php
+```
+
+Overwrite the target file if it already exists:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf --force
+```
+
+# Summary
+
+The console commands are thin command-line entry points around the same core APIs used by InvoiceSuite itself:
+
+- `invoicesuite:providers:list` helps inspect provider availability.
+- `invoicesuite:providers:make` creates the required provider, reader, and builder class scaffold for custom formats.
+- `invoicesuite:detect` checks which provider can read an XML, JSON, or PDF invoice document.
+- `invoicesuite:merge` creates a hybrid PDF invoice document from XML and a base PDF.
+- `invoicesuite:validate` runs XSD and/or KoSIT validation.
+- `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
+
+For application code, the PHP API remains the primary integration point. The console commands are useful for manual checks, automation, CI jobs, and development workflows around the supported providers and document formats.
