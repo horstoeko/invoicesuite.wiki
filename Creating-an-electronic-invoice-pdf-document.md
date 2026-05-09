@@ -84,6 +84,7 @@ The following providers do not currently provide PDF embedding support:
 - `peppol30creditnote`
 - `xrechnungublinvoice`
 - `xrechnungublcreditnote`
+- `fatturapa`
 
 If you need a hybrid PDF invoice, you therefore have to choose a PDF-capable provider from the beginning.
 

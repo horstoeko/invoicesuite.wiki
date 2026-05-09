@@ -44,6 +44,7 @@ If that works, the package is installed and autoloading is set up correctly.
 
 After the base package is installed, the next step depends on your use case:
 
+- if you want a quick overview of executable scripts, continue with the examples page
 - if you want to **generate invoices**, continue with the page about creating an electronic invoice document
 - if you want to **create hybrid PDF invoices**, continue with the page about creating an electronic invoice PDF document
 - if you want to **tune numeric formatting or serializer behavior**, continue with the configuration page

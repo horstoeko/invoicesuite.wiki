@@ -42,6 +42,7 @@ That separation allows application code to work with the same central classes re
 - XRechnung CII
 - XRechnung UBL
 - Peppol BIS Billing 3.0
+- FatturaPA
 - ...
 
 The public API stays stable, while the format-specific behavior is encapsulated in the provider layer.
@@ -362,6 +363,9 @@ In the current codebase, the provider architecture is grouped around a few impor
 - **Peppol BIS Billing 3.0**
   - `peppol30invoice`
   - `peppol30creditnote`
+
+- **FatturaPA**
+  - `fatturapa`
 
 One important architectural insight is that XRechnung is represented in two technical families: a CII-based variant and a UBL-based variant. That is why the provider model works so well here. The functional business concept is similar, but the syntax families and technical implementation paths are different.
 

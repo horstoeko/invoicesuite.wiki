@@ -2,50 +2,87 @@
 # Table of Contents
 
 - [Overview](#overview)
-- [Quick examples](#quick-examples)
-- [Documentation](#documentation)
+- [Start here](#start-here)
+- [Core concepts](#core-concepts)
+- [Common workflows](#common-workflows)
+- [Reference pages](#reference-pages)
+- [Advanced topics](#advanced-topics)
 
 # Overview
 
-InvoiceSuite is a multi-format library for electronic invoices with the goal of supporting as many formats and real-world variants as possible — from international standards to country-specific profiles. This includes German formats such as ZUGFeRD (and Factur-X, which is closely aligned with it) as well as XRechnung, with XRechnung explicitly supported in UBL syntax. The library also aims to cover interoperability ecosystems such as Peppol.
+InvoiceSuite is a PHP library for creating, reading, validating, visualizing, and processing electronic invoices. Its main focus is European invoice formats and real-world interoperability scenarios.
 
-InvoiceSuite is designed to be extensible: if you follow the defined conventions and interfaces, you can add your own formats, profiles, or converters independently, without having to bend or modify the core.
+The library currently contains providers for these format families:
 
-# Quick examples
+- **Factur-X / ZUGFeRD** in CII syntax
+- **XRechnung** in CII and UBL syntax
+- **Peppol BIS Billing 3.0** in UBL syntax
+- **FatturaPA** as a bundled provider
 
-Create a document builder for a target provider:
+The central design idea is simple: application code works with a stable public API, while format-specific behavior is encapsulated behind providers, readers, and builders.
+
+# Start here
+
+If you are new to InvoiceSuite, the most useful reading order is:
+
+1. [Installation](https://github.com/horstoeko/invoicesuite/wiki/Installation)
+2. [Examples](https://github.com/horstoeko/invoicesuite/wiki/Examples)
+3. [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers)
+4. [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture)
+
+This gives you a practical first result before going into the deeper provider architecture.
+
+# Core concepts
+
+InvoiceSuite is built around three central concepts:
+
+- A **provider** describes one concrete format, profile, or document type.
+- A **builder** creates invoice documents for a selected provider.
+- A **reader** detects and reads existing invoice documents.
+
+The most important entry points are:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
-
-$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
-```
-
-Read an existing XML invoice document:
-
-```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
 $reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
 ```
 
-# Documentation
+For hybrid PDF invoices, the corresponding entry points are:
 
-The wiki covers the most important concepts and workflows in InvoiceSuite:
+```php
+use horstoeko\invoicesuite\InvoiceSuitePdfDocumentBuilder;
+use horstoeko\invoicesuite\InvoiceSuitePdfDocumentReader;
+```
 
-- [Installation](https://github.com/horstoeko/invoicesuite/wiki/Installation)
-- [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture)
-- [Configuration](https://github.com/horstoeko/invoicesuite/wiki/Configuration)
+# Common workflows
+
+Use these pages when you want to solve a concrete task:
+
 - [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document)
-- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document)
 - [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document)
+- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document)
 - [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document)
-- [Legacy Support for horstoeko/zugferd](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support)
 - [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation)
 - [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization)
-- [BT-Rules for ZUGFeRD/Factur-X/XRechnung](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview)
+- [Configuration](https://github.com/horstoeko/invoicesuite/wiki/Configuration)
+
+# Reference pages
+
+Use these pages when you already know the workflow and need details:
+
+- [Examples](https://github.com/horstoeko/invoicesuite/wiki/Examples)
 - [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers)
 - [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview)
-- [Implementing a custom provider](https://github.com/horstoeko/invoicesuite/wiki/Implementing-a-custom-provider)
+- [BT-Rules for ZUGFeRD/Factur-X/XRechnung](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview)
 - [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands)
-- [Examples](https://github.com/horstoeko/invoicesuite/wiki/Examples)
+
+# Advanced topics
+
+These pages are useful when you migrate existing code or extend InvoiceSuite itself:
+
+- [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture)
+- [Implementing a custom provider](https://github.com/horstoeko/invoicesuite/wiki/Implementing-a-custom-provider)
+- [Legacy Support for horstoeko/zugferd](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support)

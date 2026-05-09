@@ -1,6 +1,6 @@
+<!-- omit in toc -->
 # Table of Contents
 
-- [Table of Contents](#table-of-contents)
 - [Overview](#overview)
 - [Coverage and scope](#coverage-and-scope)
 - [How to use this page](#how-to-use-this-page)

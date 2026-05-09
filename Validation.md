@@ -190,6 +190,7 @@ That currently includes:
 - `xrechnungublcreditnote`
 - `peppol30invoice`
 - `peppol30creditnote`
+- `fatturapa`
 
 The actual XSD file is determined by the provider. For example, the ZUGFeRD / Factur-X providers point to their profile-specific XSD files, Peppol and XRechnung UBL point to UBL schema files.
 

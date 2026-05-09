@@ -1,117 +1,135 @@
+<!-- omit in toc -->
 # Table of Contents
 
-<!-- omit in toc -->
-## Table of contents
-
 - [Overview](#overview)
+- [How provider selection works](#how-provider-selection-works)
 - [Available providers](#available-providers)
-- [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
-- [XRechnung providers](#xrechnung-providers)
-- [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
-- [How to use a provider](#how-to-use-a-provider)
+  - [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
+  - [XRechnung providers](#xrechnung-providers)
+  - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
+  - [FatturaPA provider](#fatturapa-provider)
 - [Choosing the right provider](#choosing-the-right-provider)
+- [Related examples](#related-examples)
 
 # Overview
 
-InvoiceSuite is built around a provider-based architecture. Each provider represents one concrete invoice format, profile, or document type and acts as the technical entry point for creating and reading documents in that format.
+InvoiceSuite is built around a provider-based architecture. Each provider represents one concrete invoice format, profile, syntax family, or document type.
 
-This page provides a compact overview of the providers that are currently available in the library. It is intended as a practical lookup page when you need to answer questions such as:
+When you create a document, you choose the provider explicitly. When you read a document, InvoiceSuite usually detects the provider automatically from the serialized invoice content.
 
-- Which provider unique IDs are currently available?
-- Which provider should I use for Factur-X / ZUGFeRD?
-- Which provider should I use for XRechnung?
-- Which providers support invoices and which support credit notes?
+The provider unique ID is therefore one of the most important practical identifiers in the library.
 
-In day-to-day usage, the provider unique ID is especially important when creating a document with `InvoiceSuiteDocumentBuilder::createByProviderUniqueId(...)`.
+# How provider selection works
+
+For creation, the provider is selected by unique ID:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
+    InvoiceSuiteBuiltInProviders::ZFFX_COMFORT
+);
+```
+
+A string value also works:
+
+```php
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
+```
+
+Using `InvoiceSuiteBuiltInProviders` is usually easier to maintain because typos in provider IDs become more visible in code.
+
+For reading, the usual entry point is provider detection:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+
+$reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
+```
+
+InvoiceSuite then asks the registered providers whether they can handle the content.
 
 # Available providers
 
-The currently available providers are grouped into four families:
+The bundled providers are grouped into these families:
 
 - Factur-X / ZUGFeRD
 - XRechnung
 - Peppol BIS Billing 3.0
+- FatturaPA
 
-The following sections list the available provider unique IDs and briefly explain their intended use.
+## Factur-X / ZUGFeRD providers
 
-# Factur-X / ZUGFeRD providers
+These providers use CII syntax and represent the common Factur-X / ZUGFeRD profile levels.
 
-These providers are used for the Factur-X / ZUGFeRD family and mainly represent different profile levels.
-
-| Provider unique ID | Family | Syntax | Profile / document type | Notes |
+| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
 |:--|:--|:--|:--|:--|
-| `zffxminimum` | Factur-X / ZUGFeRD | CII | MINIMUM | Entry-level profile for simple invoice scenarios |
-| `zffxbasicwl` | Factur-X / ZUGFeRD | CII | BASIC WL | Basic profile variant with limited data model |
-| `zffxbasic` | Factur-X / ZUGFeRD | CII | BASIC | Broader profile than BASIC WL |
-| `zffxcomfort` | Factur-X / ZUGFeRD | CII | COMFORT | Common practical profile for many business scenarios |
-| `zffxextended` | Factur-X / ZUGFeRD | CII | EXTENDED | Most feature-rich profile in this family |
+| `InvoiceSuiteBuiltInProviders::ZFFX_MINIMUM` | `zffxminimum` | CII | MINIMUM | Entry-level profile for simple invoice scenarios |
+| `InvoiceSuiteBuiltInProviders::ZFFX_BASIC_WL` | `zffxbasicwl` | CII | BASIC WL | Basic profile variant with limited data model |
+| `InvoiceSuiteBuiltInProviders::ZFFX_BASIC` | `zffxbasic` | CII | BASIC | Broader profile than BASIC WL |
+| `InvoiceSuiteBuiltInProviders::ZFFX_COMFORT` | `zffxcomfort` | CII | COMFORT / EN 16931 | Common practical profile for many business scenarios |
+| `InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED` | `zffxextended` | CII | EXTENDED | Most feature-rich profile in this family |
 
-These providers are typically the right choice when you want to generate or read a Factur-X / ZUGFeRD document and you already know which profile level is required.
+Use these providers when you need Factur-X / ZUGFeRD XML or a Factur-X / ZUGFeRD hybrid PDF.
 
-# XRechnung providers
+## XRechnung providers
 
-XRechnung is represented in two technical syntax families in InvoiceSuite:
+XRechnung is represented in CII and UBL syntax. This distinction matters because the root document model and the technical implementation path are different.
 
-- CII-based XRechnung
-- UBL-based XRechnung
-
-| Provider unique ID | Family | Syntax | Profile / document type | Notes |
+| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
 |:--|:--|:--|:--|:--|
-| `xrechnungcii` | XRechnung | CII | Invoice | XRechnung represented in CII syntax |
-| `xrechnungublinvoice` | XRechnung | UBL | Invoice | UBL-based XRechnung invoice |
-| `xrechnungublcreditnote` | XRechnung | UBL | Credit note | UBL-based XRechnung credit note |
+| `InvoiceSuiteBuiltInProviders::XRECHNUNG_CII` | `xrechnungcii` | CII | Invoice | XRechnung represented in CII syntax |
+| `InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_INVOICE` | `xrechnungublinvoice` | UBL | Invoice | UBL-based XRechnung invoice |
+| `InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_CREDIT_NOTE` | `xrechnungublcreditnote` | UBL | Credit note | UBL-based XRechnung credit note |
 
-This distinction is important because “XRechnung” is not handled as one single technical format in the library. Instead, InvoiceSuite reflects the underlying syntax family explicitly.
+Use `xrechnungcii` when you need CII. Use one of the UBL providers when your target process explicitly expects UBL Invoice or UBL CreditNote.
 
-If you need a CII-style XRechnung document, use `xrechnungcii`. If you need a UBL-style XRechnung document, use one of the UBL-based providers.
+## Peppol BIS Billing 3.0 providers
 
-# Peppol BIS Billing 3.0 providers
+These providers use UBL syntax and target Peppol BIS Billing 3.0 documents directly.
 
-These providers are used for Peppol BIS Billing 3.0 in UBL syntax.
-
-| Provider unique ID | Family | Syntax | Profile / document type | Notes |
+| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
 |:--|:--|:--|:--|:--|
-| `peppol30invoice` | Peppol BIS Billing 3.0 | UBL | Invoice | Standard Peppol BIS Billing 3.0 invoice |
-| `peppol30creditnote` | Peppol BIS Billing 3.0 | UBL | Credit note | Standard Peppol BIS Billing 3.0 credit note |
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE` | `peppol30invoice` | UBL | Invoice | Peppol BIS Billing 3.0 invoice |
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE` | `peppol30creditnote` | UBL | Credit note | Peppol BIS Billing 3.0 credit note |
 
-These are the right providers when you want to work with Peppol BIS Billing 3.0 documents directly.
+Use these providers when the target process is Peppol BIS Billing 3.0 rather than XRechnung.
 
-# How to use a provider
+## FatturaPA provider
 
-When you create a document, you select the provider explicitly by its unique ID.
+The bundled FatturaPA provider is represented by this unique ID:
 
-Example:
+| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
+|:--|:--|:--|:--|:--|
+| `InvoiceSuiteBuiltInProviders::FATTURA_PA` | `fatturapa` | FatturaPA XML | Invoice | Italian FatturaPA provider |
 
-```php
-use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
-
-$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
-```
-
-Further examples:
-
-```php
-use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
-
-$zugferdBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
-$xrechnungBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
-$peppolBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
-```
-
-When reading a document with `InvoiceSuiteDocumentReader`, provider selection is normally automatic. In that case, the library identifies the matching provider based on the serialized input.
+This provider has its own XML structure and should not be treated as a ZUGFeRD, XRechnung, or Peppol variant.
 
 # Choosing the right provider
 
-A good rule of thumb is:
+A good selection process is:
 
-- choose `zffx...` when you need Factur-X / ZUGFeRD
-- choose `xrechnung...` when you need XRechnung
-- choose `peppol30...` when you need Peppol BIS Billing 3.0
+1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol, or FatturaPA.
+2. Identify the syntax family if the format has more than one technical representation, especially CII vs. UBL.
+3. Identify the document type, for example invoice vs. credit note.
+4. Select the matching provider unique ID or `InvoiceSuiteBuiltInProviders` constant.
 
-Within one family, the provider name usually tells you whether you are dealing with:
+Practical shortcuts:
 
-- a specific profile level, such as `minimum`, `basic`, `comfort`, or `extended`
-- a specific syntax family, such as `cii` or `ubl`
-- a specific business document type, such as `invoice` or `creditnote`
+- choose `zffx...` for Factur-X / ZUGFeRD
+- choose `xrechnung...` for XRechnung
+- choose `peppol30...` for Peppol BIS Billing 3.0
+- choose `fatturapa` for FatturaPA
 
-If you are unsure which provider to use, start by identifying the business format first, then the syntax family, and finally the target profile or document type.
+If you need a hybrid PDF invoice, also check whether the provider supports PDF integration. That is covered on the [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) page.
+
+# Related examples
+
+The following examples show provider selection in practice:
+
+- [`01_BuildInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/01_BuildInvoice.php) for Factur-X / ZUGFeRD COMFORT
+- [`11_BuildXRechnungCiiInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/11_BuildXRechnungCiiInvoice.php) for XRechnung CII
+- [`12_BuildXRechnungUblInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/12_BuildXRechnungUblInvoice.php) for XRechnung UBL Invoice
+- [`13_BuildXRechnungUblCreditNote.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/13_BuildXRechnungUblCreditNote.php) for XRechnung UBL CreditNote
+- [`16_ListProviders.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/16_ListProviders.php) for listing the registered providers and selected capabilities

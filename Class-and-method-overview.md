@@ -2,49 +2,44 @@
 # Table of Contents
 
 - [Overview](#overview)
-- [Main entry points](#main-entry-points)
-- [PDF processing](#pdf-processing)
-- [Provider classes](#provider-classes)
-  - [ZUGFeRD / Factur-X providers](#zugferd--factur-x-providers)
+- [Start with these pages](#start-with-these-pages)
+- [Format provider classes](#format-provider-classes)
+  - [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
   - [XRechnung providers](#xrechnung-providers)
   - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
+  - [FatturaPA provider](#fatturapa-provider)
 - [Builder and reader classes](#builder-and-reader-classes)
-  - [Shared builder and reader classes](#shared-builder-and-reader-classes)
-  - [ZUGFeRD / Factur-X builders and readers](#zugferd--factur-x-builders-and-readers)
+  - [Shared implementation classes](#shared-implementation-classes)
+  - [Factur-X / ZUGFeRD builders and readers](#factur-x--zugferd-builders-and-readers)
   - [XRechnung builders and readers](#xrechnung-builders-and-readers)
   - [Peppol BIS Billing 3.0 builders and readers](#peppol-bis-billing-30-builders-and-readers)
-  - [Additional generated class pages](#additional-generated-class-pages)
+  - [FatturaPA builders and readers](#fatturapa-builders-and-readers)
+- [PDF-related classes](#pdf-related-classes)
 
 # Overview
 
-This page provides a structured navigation overview of the available class reference pages in the InvoiceSuite wiki.
+This page is a structured index of the class reference pages in the InvoiceSuite wiki.
 
-It is intended as a quick index for readers who already know the main workflows and want to jump directly to a specific class. The list is grouped by responsibility and by format family so that related classes can be found more easily.
+For normal usage, start with the public entry points. The provider-specific pages are mainly useful when you want to understand how a format family is implemented internally or when you are implementing your own provider.
 
-# Main entry points
+# Start with these pages
 
-These are the most important public entry classes for day-to-day work with InvoiceSuite:
+These are the most important public entry classes for day-to-day work:
 
 - [InvoiceSuiteDocumentBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteDocumentBuilder)
 - [InvoiceSuiteDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteDocumentReader)
-
-# PDF processing
-
-These classes are used when working with PDF documents that contain embedded invoice XML or when extracting invoice content from PDF files:
-
 - [InvoiceSuitePdfDocumentBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentBuilder)
 - [InvoiceSuitePdfDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentReader)
-- [InvoiceSuitePdfExtractor](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfExtractor)
 
-# Provider classes
+# Format provider classes
 
-Provider classes describe the supported invoice formats and profiles. They are the central format definition classes behind the builder and reader facades.
+Provider classes describe supported invoice formats and profiles. They are the central format definition classes behind the builder and reader facades.
 
-## ZUGFeRD / Factur-X providers
+## Factur-X / ZUGFeRD providers
 
 - [InvoiceSuiteZfFxMinimumProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxMinimumProvider)
-- [InvoiceSuiteZfFxBasicProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProvider)
 - [InvoiceSuiteZfFxBasicWlProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicWlProvider)
+- [InvoiceSuiteZfFxBasicProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProvider)
 - [InvoiceSuiteZfFxComfortProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxComfortProvider)
 - [InvoiceSuiteZfFxExtendedProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedProvider)
 
@@ -59,31 +54,42 @@ Provider classes describe the supported invoice formats and profiles. They are t
 - [InvoiceSuitePeppol30InvoiceProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30InvoiceProvider)
 - [InvoiceSuitePeppol30CreditNoteProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProvider)
 
+## FatturaPA provider
+
+- [InvoiceSuiteFatturaPaProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProvider)
+
 # Builder and reader classes
 
 The following class pages document the format-specific builders and readers that sit behind the generic document builder and document reader APIs.
 
-## Shared builder and reader classes
+## Shared implementation classes
 
-These classes are shared across more than one profile or act as a common implementation layer:
+These classes hold the common implementation used by more than one concrete provider.
 
 - [InvoiceSuiteZfFxProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxProviderBuilder)
 - [InvoiceSuiteZfFxProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxProviderReader)
 
-## ZUGFeRD / Factur-X builders and readers
+## Factur-X / ZUGFeRD builders and readers
+
+The profile-specific Factur-X / ZUGFeRD builder and reader classes mainly select the profile-specific provider context. The common behavior is implemented in the shared ZUGFeRD / Factur-X implementation classes.
 
 - [InvoiceSuiteZfFxMinimumProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxMinimumProviderBuilder)
 - [InvoiceSuiteZfFxMinimumProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxMinimumProviderReader)
-- [InvoiceSuiteZfFxBasicProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProviderBuilder)
-- [InvoiceSuiteZfFxBasicProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProviderReader)
 - [InvoiceSuiteZfFxBasicWlProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicWlProviderBuilder)
 - [InvoiceSuiteZfFxBasicWlProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicWlProviderReader)
+- [InvoiceSuiteZfFxBasicProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProviderBuilder)
+- [InvoiceSuiteZfFxBasicProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProviderReader)
 - [InvoiceSuiteZfFxComfortProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxComfortProviderBuilder)
 - [InvoiceSuiteZfFxComfortProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxComfortProviderReader)
 - [InvoiceSuiteZfFxExtendedProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedProviderBuilder)
 - [InvoiceSuiteZfFxExtendedProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedProviderReader)
 
 ## XRechnung builders and readers
+
+XRechnung reuses common implementation paths depending on the syntax family:
+
+- CII-based XRechnung reuses the ZUGFeRD / Factur-X CII implementation.
+- UBL-based XRechnung reuses the Peppol / UBL implementation.
 
 - [InvoiceSuiteXRechnungCIIInvoiceProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteXRechnungCIIInvoiceProviderBuilder)
 - [InvoiceSuiteXRechnungCIIInvoiceProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteXRechnungCIIInvoiceProviderReader)
@@ -99,9 +105,15 @@ These classes are shared across more than one profile or act as a common impleme
 - [InvoiceSuitePeppol30CreditNoteProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProviderBuilder)
 - [InvoiceSuitePeppol30CreditNoteProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProviderReader)
 
-## Additional generated class pages
+## FatturaPA builders and readers
 
-The wiki currently also contains a few additional generated class pages that can be useful as technical reference pages:
+- [InvoiceSuiteFatturaPaProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProviderBuilder)
+- [InvoiceSuiteFatturaPaProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProviderReader)
 
-- [InvoiceSuiteUblInvoiceProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteUblInvoiceProviderBuilder)
-- [InvoiceSuiteUblInvoiceProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteUblInvoiceProviderReader)
+# PDF-related classes
+
+These classes are used when working with hybrid PDF documents or embedded invoice attachments:
+
+- [InvoiceSuitePdfDocumentBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentBuilder)
+- [InvoiceSuitePdfDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentReader)
+- [InvoiceSuitePdfExtractor](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfExtractor)

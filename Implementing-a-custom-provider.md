@@ -1,5 +1,5 @@
 <!-- omit in toc -->
-# Table of contents
+# Table of Contents
 
 - [Overview](#overview)
 - [How InvoiceSuite finds a custom provider](#how-invoicesuite-finds-a-custom-provider)

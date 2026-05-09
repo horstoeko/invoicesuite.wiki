@@ -107,6 +107,7 @@ The providers that do **not** currently support PDF-integrated reading are:
 - `peppol30creditnote`
 - `xrechnungublinvoice`
 - `xrechnungublcreditnote`
+- `fatturapa`
 
 This matters because a PDF may still contain attachments, but `InvoiceSuitePdfDocumentReader` only treats one of them as the invoice document when the active provider explicitly supports PDF integration.
 
