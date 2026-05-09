@@ -48,3 +48,4 @@ The wiki covers the most important concepts and workflows in InvoiceSuite:
 - [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview)
 - [Implementing a custom provider](https://github.com/horstoeko/invoicesuite/wiki/Implementing-a-custom-provider)
 - [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands)
+- [Examples](https://github.com/horstoeko/invoicesuite/wiki/Examples)
