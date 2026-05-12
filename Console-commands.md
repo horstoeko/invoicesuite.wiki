@@ -469,6 +469,7 @@ vendor/bin/invoicesuite invoicesuite:visualize [options] [--] <input-file> <outp
 |:--|:--|:--|:--|:--|
 | `--format` | - | required string | `pdf` | Output format. Allowed values are `pdf` and `html`. |
 | `--template` | - | required string | none | Uses a custom visualizer template file. |
+| `--embed` | - | none | `false` | Embed XML or JSON invoice document to target file (PDF only) |
 | `--force` | `-f` | none | `false` | Overwrites the target file if it already exists. |
 
 ## Format selection
