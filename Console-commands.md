@@ -9,6 +9,7 @@
 - [`invoicesuite:providers:make`](#invoicesuiteprovidersmake)
 - [`invoicesuite:detect`](#invoicesuitedetect)
 - [`invoicesuite:merge`](#invoicesuitemerge)
+- [`invoicesuite:pdfattachmentsexport`](#invoicesuitepdfattachmentsexport)
 - [`invoicesuite:validate`](#invoicesuitevalidate)
 - [`invoicesuite:visualize`](#invoicesuitevisualize)
 - [Summary](#summary)
@@ -25,6 +26,7 @@ They cover these workflows:
 - creating a provider, reader, and builder scaffold
 - detecting the format of an XML, JSON, or PDF invoice document
 - embedding an XML invoice document into a PDF file
+- exporting embedded and additional attachments from a hybrid PDF invoice document
 - validating XML invoice documents with XSD and/or KoSIT
 - rendering XML or JSON invoice documents as PDF or HTML
 
@@ -74,6 +76,7 @@ All commands also support the standard Symfony Console options.
 | `invoicesuite:providers:make` | Generates a provider, reader, and builder scaffold. |
 | `invoicesuite:detect` | Detects the format of a given file. |
 | `invoicesuite:merge` | Embeds an XML invoice document into a PDF file. |
+| `invoicesuite:pdfattachmentsexport` | Exports attachments from a hybrid PDF invoice document. |
 | `invoicesuite:validate` | Validates an XML invoice document by XSD and/or KoSIT validator. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
 
@@ -324,6 +327,113 @@ Overwrite the target PDF if it already exists:
 vendor/bin/invoicesuite invoicesuite:merge invoice.xml invoice-base.pdf invoice-final.pdf --force
 ```
 
+
+# `invoicesuite:pdfattachmentsexport`
+
+Exports attachments from a hybrid PDF invoice document.
+
+The command reads the PDF with `InvoiceSuitePdfDocumentReader` and exports all attachments that are exposed by the reader:
+
+- the embedded invoice document attachment, if available
+- all additional PDF attachments, if available
+
+By default, the attachments are written as separate files into the target directory. Alternatively, the command can create JSON output. The JSON file name is derived from the input PDF file name.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport [options] [--] <input-file> <target-directory>
+```
+
+## Arguments
+
+| Argument | Required | Description |
+|:--|:--:|:--|
+| `input-file` | yes | Hybrid PDF invoice document to read. The file must exist and must be a PDF file. |
+| `target-directory` | yes | Target directory for exported attachment files or for the generated JSON export file. The directory is created automatically if it does not exist. |
+
+## Options
+
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--output-json` | - | required string | `0` | Controls JSON output. Allowed values are `0`, `1`, `2`, and `3`. |
+| `--force` | `-f` | none | `false` | Overwrites target files if they already exist. |
+
+## JSON output modes
+
+| Value | Behavior |
+|:--:|:--|
+| `0` | No JSON output. Attachments are exported as files into the target directory. |
+| `1` | Writes a JSON file into the target directory. |
+| `2` | Prints the JSON output to the console. |
+| `3` | Writes a JSON file into the target directory and also prints the JSON output to the console. |
+
+Any other value is rejected.
+
+## File output
+
+Without JSON output, exported files are written to the target directory. The generated filenames contain the attachment index, the attachment type, and the original attachment filename.
+
+The attachment type is either `invoice` for the embedded invoice document attachment or `additional` for additional PDF attachments.
+
+Existing target files are not overwritten unless `--force` is used.
+
+## JSON output
+
+With `--output-json=1`, the command writes a JSON file into the target directory. The JSON file name is based on the input PDF file name:
+
+```text
+invoice.pdf -> invoice.json
+```
+
+Each JSON item contains these fields:
+
+| Field | Description |
+|:--|:--|
+| `type` | Attachment type. The value is `invoice` or `additional`. |
+| `index` | Attachment index. |
+| `filename` | Original attachment filename from the PDF. |
+| `mimeType` | Attachment MIME type from the PDF. |
+| `content` | Base64-encoded attachment content. |
+
+When `--output-json=2` is used, the JSON is printed to the console instead of being written to a file.
+
+When `--output-json=3` is used, both outputs are created.
+
+Existing JSON files are not overwritten unless `--force` is used.
+
+## Examples
+
+Export all attachments as files:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attachments
+```
+
+Overwrite existing attachment files:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attachments --force
+```
+
+Export attachments to a JSON file:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attachments --output-json=1
+```
+
+Print JSON output to the console:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attachments --output-json=2
+```
+
+Write JSON to a file and also print it to the console:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attachments --output-json=3
+```
+
 # `invoicesuite:validate`
 
 Validates an XML invoice document with XSD validation, KoSIT validation, or both.
@@ -516,6 +626,7 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:providers:make` creates the required provider, reader, and builder class scaffold for custom formats.
 - `invoicesuite:detect` checks which provider can read an XML, JSON, or PDF invoice document.
 - `invoicesuite:merge` creates a hybrid PDF invoice document from XML and a base PDF.
+- `invoicesuite:pdfattachmentsexport` exports invoice and additional attachments from a hybrid PDF invoice document.
 - `invoicesuite:validate` runs XSD and/or KoSIT validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
 
