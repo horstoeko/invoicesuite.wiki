@@ -13,6 +13,7 @@
 - [`invoicesuite:validate`](#invoicesuitevalidate)
 - [`invoicesuite:visualize`](#invoicesuitevisualize)
 - [`invoicesuite:cache:clear`](#invoicesuitecacheclear)
+- [`invoicesuite:cache:rebuild`](#invoicesuitecacherebuild)
 - [Summary](#summary)
 
 # Overview
@@ -30,6 +31,7 @@ They cover these workflows:
 - exporting embedded and additional attachments from a hybrid PDF invoice document
 - validating XML invoice documents with XSD and/or KoSIT
 - rendering XML or JSON invoice documents as PDF or HTML
+- clearing and rebuilding InvoiceSuite cache files
 
 The console layer uses the same provider-based architecture as the PHP API. This means provider detection, reader creation, builder creation, validation support, and PDF support all depend on the providers available to InvoiceSuite.
 
@@ -81,6 +83,7 @@ All commands also support the standard Symfony Console options.
 | `invoicesuite:validate` | Validates an XML invoice document by XSD and/or KoSIT validator. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
 | `invoicesuite:cache:clear` | Clears InvoiceSuite cache files. |
+| `invoicesuite:cache:rebuild` | Rebuilds InvoiceSuite class finder cache files. |
 
 # `invoicesuite:providers:list`
 
@@ -648,6 +651,38 @@ Clear InvoiceSuite cache files:
 vendor/bin/invoicesuite invoicesuite:cache:clear
 ```
 
+# `invoicesuite:cache:rebuild`
+
+Rebuilds InvoiceSuite class finder cache files.
+
+The command first clears the existing InvoiceSuite cache files. Afterwards, it resolves all available document format providers and writes a fresh class finder cache file.
+
+This command is useful after adding, removing, or changing custom providers when you want to make sure the provider discovery cache is recreated immediately.
+
+The JMS serializer cache is still created by the serializer itself when invoice documents are read or written.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
+
+## Arguments
+
+This command has no command-specific arguments.
+
+## Options
+
+This command has no command-specific options.
+
+## Examples
+
+Rebuild InvoiceSuite cache files:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
+
 # Summary
 
 The console commands are thin command-line entry points around the same core APIs used by InvoiceSuite itself:
@@ -660,5 +695,6 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:validate` runs XSD and/or KoSIT validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
 - `invoicesuite:cache:clear` clears InvoiceSuite cache files.
+- `invoicesuite:cache:rebuild` clears and rebuilds InvoiceSuite class finder cache files.
 
 For application code, the PHP API remains the primary integration point. The console commands are useful for manual checks, automation, CI jobs, and development workflows around the supported providers and document formats.
