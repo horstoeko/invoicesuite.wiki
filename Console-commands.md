@@ -12,6 +12,7 @@
 - [`invoicesuite:pdfattachmentsexport`](#invoicesuitepdfattachmentsexport)
 - [`invoicesuite:validate`](#invoicesuitevalidate)
 - [`invoicesuite:visualize`](#invoicesuitevisualize)
+- [`invoicesuite:cache:clear`](#invoicesuitecacheclear)
 - [Summary](#summary)
 
 # Overview
@@ -79,6 +80,7 @@ All commands also support the standard Symfony Console options.
 | `invoicesuite:pdfattachmentsexport` | Exports attachments from a hybrid PDF invoice document. |
 | `invoicesuite:validate` | Validates an XML invoice document by XSD and/or KoSIT validator. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
+| `invoicesuite:cache:clear` | Clears InvoiceSuite cache files. |
 
 # `invoicesuite:providers:list`
 
@@ -616,6 +618,35 @@ Overwrite the target file if it already exists:
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf --force
+```
+
+
+# `invoicesuite:cache:clear`
+
+Clears InvoiceSuite cache files.
+
+This command is useful after adding, removing, or changing custom providers when you want to refresh InvoiceSuite's cached class discovery data manually.
+
+## Usage
+
+```sh
+vendor/bin/invoicesuite invoicesuite:cache:clear
+```
+
+## Arguments
+
+This command has no command-specific arguments.
+
+## Options
+
+This command has no command-specific options.
+
+## Examples
+
+Clear InvoiceSuite cache files:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:cache:clear
 ```
 
 # Summary
