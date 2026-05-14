@@ -620,7 +620,6 @@ Overwrite the target file if it already exists:
 vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf --force
 ```
 
-
 # `invoicesuite:cache:clear`
 
 Clears InvoiceSuite cache files.
@@ -660,5 +659,6 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:pdfattachmentsexport` exports invoice and additional attachments from a hybrid PDF invoice document.
 - `invoicesuite:validate` runs XSD and/or KoSIT validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
+- `invoicesuite:cache:clear` clears InvoiceSuite cache files.
 
 For application code, the PHP API remains the primary integration point. The console commands are useful for manual checks, automation, CI jobs, and development workflows around the supported providers and document formats.
