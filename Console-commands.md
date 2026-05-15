@@ -491,7 +491,13 @@ Without `--output-json`, each selected validator prints a table with:
 
 After the table, messages from the validator message bag are printed line by line.
 
-With `--output-json`, the command prints a JSON object for each selected validator with these fields:
+With `--output-json`, the command prints one single JSON document followed by a line break. Table output and individual message lines are not printed in this mode.
+
+The top-level object contains one property for each selected validator. The possible top-level properties are `xsd` and `kosit`.
+
+When `--validator=all` is used, the JSON document contains both validator results in the same output.
+
+Each validator result contains these fields:
 
 | Field | Description |
 |:--|:--|
@@ -519,11 +525,13 @@ vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
     --xsd-file=schema/custom-invoice.xsd
 ```
 
-Return JSON output:
+Return JSON output for XSD validation:
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=xsd --output-json
 ```
+
+In this case, the JSON document contains only the `xsd` result object.
 
 ## KoSIT examples
 
@@ -558,6 +566,14 @@ Run XSD and KoSIT validation together:
 ```sh
 vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=all
 ```
+
+Return one JSON document containing both validator results:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=all --output-json
+```
+
+In this case, the JSON document contains the `xsd` result object and the `kosit` result object.
 
 # `invoicesuite:visualize`
 
