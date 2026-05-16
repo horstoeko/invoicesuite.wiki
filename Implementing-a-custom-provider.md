@@ -5,6 +5,7 @@
 - [How InvoiceSuite finds a custom provider](#how-invoicesuite-finds-a-custom-provider)
 - [The InvoiceSuiteClassFinder cache](#the-invoicesuiteclassfinder-cache)
 - [What a custom provider consists of](#what-a-custom-provider-consists-of)
+- [Creating the provider scaffold with the console command](#creating-the-provider-scaffold-with-the-console-command)
 - [Implementing the provider class](#implementing-the-provider-class)
 - [Implementing the reader](#implementing-the-reader)
 - [Implementing the builder](#implementing-the-builder)
@@ -155,6 +156,74 @@ src/
 ```
 
 If your format supports hybrid PDF documents, a PDF constructor class can be added in a dedicated PDF-related namespace or folder as well.
+
+# Creating the provider scaffold with the console command
+
+InvoiceSuite also provides a console command that creates the basic provider, reader, and builder files for a new custom provider. This is the recommended starting point when you do not want to write the three class shells by hand.
+
+The command is:
+
+```bash
+vendor/bin/invoicesuite invoicesuite:providers:make \
+    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
+    src/documents/providers/myformat \
+    InvoiceSuiteMyFormatProvider \
+    --unique-id=myformat \
+    --description='My custom invoice format'
+```
+
+When working inside the InvoiceSuite repository itself, the same command can also be called through the bundled executable:
+
+```bash
+php bin/invoicesuite invoicesuite:providers:make \
+    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
+    src/documents/providers/myformat \
+    InvoiceSuiteMyFormatProvider \
+    --unique-id=myformat \
+    --description='My custom invoice format'
+```
+
+The command writes these files to the target directory:
+
+```text
+InvoiceSuiteMyFormatProvider.php
+InvoiceSuiteMyFormatProviderReader.php
+InvoiceSuiteMyFormatProviderBuilder.php
+```
+
+The generated scaffold already uses the correct base classes:
+
+- the provider extends `InvoiceSuiteAbstractDocumentFormatProvider`
+- the reader extends `InvoiceSuiteAbstractDocumentFormatReader`
+- the builder extends `InvoiceSuiteAbstractDocumentFormatBuilder`
+
+The scaffold is intentionally incomplete. It contains the technical class structure, but the format-specific parts still need to be implemented manually: the root model class, serializer metadata, format recognition, reader methods, builder methods, and optional XSD/PDF support.
+
+Use `--force` only when you intentionally want to overwrite already generated files:
+
+```bash
+vendor/bin/invoicesuite invoicesuite:providers:make \
+    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
+    src/documents/providers/myformat \
+    InvoiceSuiteMyFormatProvider \
+    --unique-id=myformat \
+    --description='My custom invoice format' \
+    --force
+```
+
+After generating or changing the provider classes, refresh Composer autoloading so the provider can be discovered:
+
+```bash
+composer dump-autoload
+```
+
+After that, `invoicesuite:providers:list` is the quickest check whether InvoiceSuite can see the provider:
+
+```bash
+vendor/bin/invoicesuite invoicesuite:providers:list
+```
+
+If the provider is listed there, the same provider is also available to the reader, builder, detection, validation, visualization, and PDF-related console workflows. These commands do not need a separate registration step. They use the provider discovery mechanism described above.
 
 # Implementing the provider class
 
