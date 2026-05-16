@@ -12,6 +12,11 @@
   - [Reading an embedded XML from a PDF](#reading-an-embedded-xml-from-a-pdf)
 - [Profiles and provider mapping](#profiles-and-provider-mapping)
 - [Configuration and settings](#configuration-and-settings)
+- [Exception migration](#exception-migration)
+  - [General rule for catches](#general-rule-for-catches)
+  - [Old exception classes and replacements](#old-exception-classes-and-replacements)
+  - [Where old exceptions were thrown](#where-old-exceptions-were-thrown)
+  - [Additional exception classes in InvoiceSuite workflows](#additional-exception-classes-in-invoicesuite-workflows)
 - [Validation and conversion](#validation-and-conversion)
   - [XSD validation](#xsd-validation)
   - [KoSIT validation](#kosit-validation)
@@ -364,6 +369,149 @@ At the same time, the same general limitation as in native InvoiceSuite still ap
 - settings are global and static
 - not every provider uses numeric settings in exactly the same way
 - the settings are helper hooks, not a full provider configuration system
+
+# Exception migration
+
+The legacy namespace keeps the most important public workflows available, but it does **not** keep the old exception namespace alive.
+
+The following classes from the old package are no longer part of InvoiceSuite:
+
+```php
+horstoeko\zugferd\exception\ZugferdBaseException;
+horstoeko\zugferd\exception\ZugferdFileNotFoundException;
+horstoeko\zugferd\exception\ZugferdFileNotReadableException;
+horstoeko\zugferd\exception\ZugferdInvalidArgumentException;
+horstoeko\zugferd\exception\ZugferdNoPdfAttachmentFoundException;
+horstoeko\zugferd\exception\ZugferdUnknownDateFormatException;
+horstoeko\zugferd\exception\ZugferdUnknownMimetype;
+horstoeko\zugferd\exception\ZugferdUnknownProfileException;
+horstoeko\zugferd\exception\ZugferdUnknownProfileIdException;
+horstoeko\zugferd\exception\ZugferdUnknownProfileParameterException;
+horstoeko\zugferd\exception\ZugferdUnknownXmlContentException;
+horstoeko\zugferd\exception\ZugferdUnsupportedMimetype;
+```
+
+Existing application code that catches one of these classes must be updated. The new exceptions live in:
+
+```php
+horstoeko\invoicesuite\exceptions
+```
+
+## General rule for catches
+
+Do not catch the old `horstoeko\zugferd\exception` classes when running on InvoiceSuite. They are not provided by the compatibility layer.
+
+Old code often looked like this:
+
+```php
+use horstoeko\zugferd\exception\ZugferdBaseException;
+
+try {
+    $reader = ZugferdDocumentReader::readAndGuessFromFile($filename);
+} catch (ZugferdBaseException $exception) {
+    // legacy error handling
+}
+```
+
+With InvoiceSuite, catch the new base class or the concrete new exception classes:
+
+```php
+use horstoeko\invoicesuite\exceptions\InvoiceSuiteBaseException;
+use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotFoundException;
+use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotReadableException;
+use horstoeko\invoicesuite\exceptions\InvoiceSuiteFormatProviderNotFoundException;
+use horstoeko\invoicesuite\exceptions\InvoiceSuiteUnknownContentException;
+
+try {
+    $reader = ZugferdDocumentReader::readAndGuessFromFile($filename);
+} catch (InvoiceSuiteFileNotFoundException | InvoiceSuiteFileNotReadableException $exception) {
+    // file handling
+} catch (InvoiceSuiteFormatProviderNotFoundException | InvoiceSuiteUnknownContentException $exception) {
+    // document detection or content handling
+} catch (InvoiceSuiteBaseException $exception) {
+    // other InvoiceSuite-specific errors
+}
+```
+
+Some workflows can still throw exceptions from dependencies or from PHP itself. Typical examples are `JMS\Serializer\Exception\RuntimeException`, `PrinsFrank\PdfParser\Exception\PdfParserException`, `BadMethodCallException`, `Error`, `ValueError`, or regular SPL/runtime exceptions. `InvoiceSuiteBaseException` only covers InvoiceSuite's own exception hierarchy.
+
+## Old exception classes and replacements
+
+| Old exception class | Replacement or migration target | Notes |
+|---|---|---|
+| `ZugferdBaseException` | `InvoiceSuiteBaseException` | New base class for InvoiceSuite-specific exceptions. It does not cover dependency exceptions such as PDF parser or serializer exceptions. |
+| `ZugferdFileNotFoundException` | `InvoiceSuiteFileNotFoundException` | Used when an explicitly passed file path cannot be used as a readable file path. |
+| `ZugferdFileNotReadableException` | `InvoiceSuiteFileNotReadableException` | Used when a file exists but reading its content fails. |
+| `ZugferdInvalidArgumentException` | `InvoiceSuiteInvalidArgumentException` | Used for invalid method arguments, invalid profile IDs in legacy builders, missing attachment content, invalid BASE64 input, and similar argument problems. |
+| `ZugferdUnknownProfileParameterException` | `InvoiceSuiteInvalidArgumentException` or `InvoiceSuiteUnknownProviderParameterException` | Legacy profile metadata access now usually throws `InvoiceSuiteInvalidArgumentException`. Native provider parameter access throws `InvoiceSuiteUnknownProviderParameterException`. |
+| `ZugferdUnknownXmlContentException` | `InvoiceSuiteUnknownContentException` or `InvoiceSuiteFormatProviderNotFoundException` | Unknown or unsupported document content is now handled by provider detection and deserialization. If no provider matches, `InvoiceSuiteFormatProviderNotFoundException` is common. If the provider detects unreadable/unknown content, `InvoiceSuiteUnknownContentException` can be thrown. |
+| `ZugferdUnknownProfileException` | `InvoiceSuiteFormatProviderNotFoundException` | Old profile-string detection was replaced by provider detection. An unknown detected profile normally means no suitable provider could be resolved. |
+| `ZugferdUnknownProfileIdException` | `InvoiceSuiteFormatProviderNotFoundException` or `InvoiceSuiteInvalidArgumentException` | `ZugferdProfileResolver::resolveById()` now throws `InvoiceSuiteFormatProviderNotFoundException`; invalid profile IDs passed to `ZugferdDocumentBuilder` are rejected with `InvoiceSuiteInvalidArgumentException`. |
+| `ZugferdNoPdfAttachmentFoundException` | `InvoiceSuiteFormatProviderNotFoundException` | There is no direct replacement class. If no supported embedded invoice document is found in a PDF, the PDF reader cannot select a format provider and throws `InvoiceSuiteFormatProviderNotFoundException`. |
+| `ZugferdUnknownMimetype` | `InvoiceSuiteUnknownContentException` | Used mainly around additional PDF attachments. If InvoiceSuite cannot map attachment content/extension to a known MIME type in this area, `InvoiceSuiteUnknownContentException` is the closest replacement. |
+| `ZugferdUnsupportedMimetype` | No direct replacement; sometimes `InvoiceSuiteUnknownContentException` | The old builder had stricter MIME checks for some referenced documents. InvoiceSuite now usually carries the detected MIME type through `InvoiceSuiteAttachment`; unsupported MIME type handling is no longer represented by a dedicated exception class. |
+| `ZugferdUnknownDateFormatException` | No direct replacement | `InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime()` returns `null` for unknown ZUGFeRD/Factur-X date format codes. Invalid date values may still lead to PHP-level date handling behavior. |
+| `ZugferdExceptionCodes` | `InvoiceSuiteExceptionCodes` | Numeric codes changed. Application code should not rely on old Zugferd exception codes after migration. |
+
+## Where old exceptions were thrown
+
+The following table summarizes the concrete throw sites found in the last old `horstoeko/zugferd` code base and the closest InvoiceSuite migration target.
+
+| Old exception | Old throw site | Old situation | InvoiceSuite behavior |
+|---|---|---|---|
+| `ZugferdUnknownProfileParameterException` | `src/ZugferdDocument.php:161`<br>`ZugferdDocument::getProfileDefinitionParameter()` | Requested profile definition parameter did not exist. | Legacy builder/reader profile metadata access now uses `InvoiceSuiteInvalidArgumentException`; native provider parameter access uses `InvoiceSuiteUnknownProviderParameterException`. |
+| `ZugferdFileNotFoundException` | `src/ZugferdDocumentPdfBuilder.php:48`<br>`ZugferdDocumentPdfBuilder::fromPdfFile()` | Source PDF file path was not found/readable as a file path. | `InvoiceSuiteFileNotFoundException` in `compat/zugferd/ZugferdDocumentPdfBuilder::fromPdfFile()` and native `InvoiceSuitePdfDocumentBuilder`. |
+| `ZugferdInvalidArgumentException` | `src/ZugferdDocumentPdfBuilderAbstract.php:297`<br>`ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByRealFile()` | Missing filename for an additional PDF attachment. | `InvoiceSuiteInvalidArgumentException` in `InvoiceSuiteAbstractPdfConstructor::addAdditionalDocumentByRealFile()`. |
+| `ZugferdFileNotFoundException` | `src/ZugferdDocumentPdfBuilderAbstract.php:301`<br>`ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByRealFile()` | Additional attachment file was not found. | `InvoiceSuiteFileNotFoundException` in `InvoiceSuiteAbstractPdfConstructor::addAdditionalDocumentByRealFile()`. |
+| `ZugferdFileNotReadableException` | `src/ZugferdDocumentPdfBuilderAbstract.php:309`<br>`ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByRealFile()` | Additional attachment file existed but could not be read. | `InvoiceSuiteFileNotReadableException` in `InvoiceSuiteAbstractPdfConstructor::addAdditionalDocumentByRealFile()`. |
+| `ZugferdInvalidArgumentException` | `src/ZugferdDocumentPdfBuilderAbstract.php:340`<br>`ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByContent()` | Missing binary/string content for an additional PDF attachment. | `InvoiceSuiteInvalidArgumentException` in `InvoiceSuiteAbstractPdfConstructor::addAdditionalDocumentByContent()`. |
+| `ZugferdInvalidArgumentException` | `src/ZugferdDocumentPdfBuilderAbstract.php:346`<br>`ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByContent()` | Missing filename for an additional PDF attachment passed by content. | `InvoiceSuiteInvalidArgumentException` in `InvoiceSuiteAbstractPdfConstructor::addAdditionalDocumentByContent()`. |
+| `ZugferdUnknownMimetype` | `src/ZugferdDocumentPdfBuilderAbstract.php:354`<br>`ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByContent()` | MIME type could not be detected for the additional attachment filename/content. | `InvoiceSuiteUnknownContentException` in `InvoiceSuiteAbstractPdfConstructor::addAdditionalDocumentByContent()` when MIME type lookup by extension fails. |
+| `ZugferdFileNotReadableException` | `src/ZugferdDocumentPdfMerger.php:75`<br>`ZugferdDocumentPdfMerger::getXmlContent()` | XML data was treated as filename but could not be read. | Legacy PDF merge now delegates through the native PDF document builder/reader workflow; file failures are represented by `InvoiceSuiteFileNotFoundException` or `InvoiceSuiteFileNotReadableException` depending on the entry point. |
+| `ZugferdUnknownProfileParameterException` | `src/ZugferdDocumentPdfMerger.php:156`<br>`ZugferdDocumentPdfMerger::getProfileDefinitionParameter()` | Requested profile definition parameter did not exist. | Same migration target as other profile metadata lookups: usually `InvoiceSuiteInvalidArgumentException`, or `InvoiceSuiteUnknownProviderParameterException` for native provider parameters. |
+| `ZugferdFileNotFoundException` | `src/ZugferdDocumentPdfReaderExt.php:101`<br>`ZugferdDocumentPdfReaderExt::fromFile()` | Input PDF file path was not found/readable as a file path. | `InvoiceSuiteFileNotFoundException` in `InvoiceSuitePdfDocumentReader::createFromFile()` / `InvoiceSuitePdfExtractor::fromFile()`. |
+| `ZugferdFileNotReadableException` | `src/ZugferdDocumentPdfReaderExt.php:107`<br>`ZugferdDocumentPdfReaderExt::fromFile()` | Input PDF file existed but could not be read. | `InvoiceSuiteFileNotReadableException` in `InvoiceSuitePdfDocumentReader::createFromFile()` / `InvoiceSuitePdfExtractor::fromFile()`. |
+| `ZugferdNoPdfAttachmentFoundException` | `src/ZugferdDocumentPdfReaderExt.php:255`<br>`ZugferdDocumentPdfReaderExt::resolveInvoiceDocumentContent()` | No valid embedded invoice XML attachment was found in the PDF. | No direct replacement class. `InvoiceSuitePdfDocumentReader` throws `InvoiceSuiteFormatProviderNotFoundException` when no supported embedded invoice document can be resolved. |
+| `ZugferdFileNotFoundException` | `src/ZugferdDocumentProfileConverter.php:153`<br>`ZugferdDocumentProfileConverter::convertFromFile()` | Source XML file for profile conversion was not found/readable as a file path. | `InvoiceSuiteFileNotFoundException` through `InvoiceSuiteDocumentReader::createFromFile()` and the legacy converter wrapper. |
+| `ZugferdFileNotReadableException` | `src/ZugferdDocumentProfileConverter.php:159`<br>`ZugferdDocumentProfileConverter::convertFromFile()` | Source XML file for profile conversion existed but could not be read. | `InvoiceSuiteFileNotReadableException` through `InvoiceSuiteDocumentReader::createFromFile()` and the legacy converter wrapper. |
+| `ZugferdFileNotFoundException` | `src/ZugferdDocumentReader.php:261`<br>`ZugferdDocumentReader::readAndGuessFromFile()` | XML input file was not found/readable as a file path. | `InvoiceSuiteFileNotFoundException` in `InvoiceSuiteDocumentReader::createFromFile()`. |
+| `ZugferdFileNotReadableException` | `src/ZugferdDocumentReader.php:267`<br>`ZugferdDocumentReader::readAndGuessFromFile()` | XML input file existed but could not be read. | `InvoiceSuiteFileNotReadableException` in `InvoiceSuiteDocumentReader::createFromFile()`. |
+| `ZugferdUnsupportedMimetype` | `src/ZugferdObjectHelper.php:532`<br>`ZugferdObjectHelper::getReferencedDocumentType()` | MIME type could not be detected from BASE64 attachment content. | No direct replacement. Legacy builder now creates `InvoiceSuiteAttachment` objects; invalid BASE64 throws `InvoiceSuiteInvalidArgumentException`, while MIME type is carried from detected attachment data. |
+| `ZugferdUnsupportedMimetype` | `src/ZugferdObjectHelper.php:548`<br>`ZugferdObjectHelper::getReferencedDocumentType()` | Detected BASE64 MIME type was not in the old supported MIME type list. | No dedicated unsupported MIME exception in the current builder path. Validate attachment MIME types in application code if this distinction still matters. |
+| `ZugferdUnsupportedMimetype` | `src/ZugferdObjectHelper.php:553`<br>`ZugferdObjectHelper::getReferencedDocumentType()` | No file extension could be found for the detected MIME type. | No direct replacement. The current attachment model generally forwards filename and detected MIME type instead of throwing this old exception. |
+| `ZugferdUnsupportedMimetype` | `src/ZugferdObjectHelper.php:581`<br>`ZugferdObjectHelper::getReferencedDocumentType()` | MIME type could not be mapped from the attachment filename. | No direct replacement. File-based attachments use `InvoiceSuiteAttachment::fromFile()` and can throw `InvoiceSuiteFileNotFoundException` or `InvoiceSuiteFileNotReadableException`; MIME validation is no longer exposed through a dedicated exception. |
+| `ZugferdUnsupportedMimetype` | `src/ZugferdObjectHelper.php:586`<br>`ZugferdObjectHelper::getReferencedDocumentType()` | File extension was known, but none of the mapped MIME types was supported by the old list. | No dedicated replacement. Use application-side validation if you must preserve the old allow-list behavior. |
+| `ZugferdUnknownDateFormatException` | `src/ZugferdObjectHelper.php:1562`<br>`ZugferdObjectHelper::toDateTime()` | Unknown ZUGFeRD/Factur-X date format code. | No direct replacement. `InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime()` returns `null` for unknown format codes. |
+| `ZugferdFileNotFoundException` | `src/ZugferdPdfValidator.php:197`<br>`ZugferdPdfValidator::fromFile()` | PDF file for PDF validation was not found/readable as a file path. | PDF validation is no longer the same old public workflow; file-based native validation/reading paths use `InvoiceSuiteFileNotFoundException`. |
+| `ZugferdFileNotReadableException` | `src/ZugferdPdfValidator.php:203`<br>`ZugferdPdfValidator::fromFile()` | PDF file for PDF validation existed but could not be read. | PDF validation is no longer the same old public workflow; file-based native validation/reading paths use `InvoiceSuiteFileNotReadableException`. |
+| `ZugferdUnknownXmlContentException` | `src/ZugferdProfileResolver.php:49`<br>`ZugferdProfileResolver::resolve()` | XML parsing or XPath lookup failed while detecting the profile. | Provider detection now happens through `InvoiceSuiteDocumentReader`. Unknown content can surface as `InvoiceSuiteFormatProviderNotFoundException` or `InvoiceSuiteUnknownContentException`. |
+| `ZugferdUnknownXmlContentException` | `src/ZugferdProfileResolver.php:52`<br>`ZugferdProfileResolver::resolve()` | XML could not be parsed or inspected. | Same as above: provider detection replaces manual CII profile string parsing. |
+| `ZugferdUnknownXmlContentException` | `src/ZugferdProfileResolver.php:59`<br>`ZugferdProfileResolver::resolve()` | Expected profile context parameter was missing. | Same as above: provider detection replaces manual CII profile string parsing. |
+| `ZugferdUnknownProfileException` | `src/ZugferdProfileResolver.php:72`<br>`ZugferdProfileResolver::resolve()` | A profile context parameter was found, but no old profile definition matched it. | `InvoiceSuiteFormatProviderNotFoundException` if no suitable provider can be resolved. |
+| `ZugferdUnknownProfileIdException` | `src/ZugferdProfileResolver.php:111`<br>`ZugferdProfileResolver::resolveById()` | Unknown legacy profile ID. | `InvoiceSuiteFormatProviderNotFoundException` in `compat/zugferd/ZugferdProfileResolver::resolveById()`; `InvoiceSuiteInvalidArgumentException` in `ZugferdDocumentBuilder::__construct()` for invalid builder profile IDs. |
+| `ZugferdFileNotFoundException` | `src/ZugferdXsdValidator.php:188`<br>`ZugferdXsdValidator::getDocumentXsdFilename()` | Expected XSD file was not found. | `InvoiceSuiteFileNotFoundException` in native XSD validator setup, for example `InvoiceSuiteXsdDocumentValidator::setXsdFilename()`. |
+
+## Additional exception classes in InvoiceSuite workflows
+
+When migrating old `catch` blocks, also consider exceptions that are not direct replacements for old `Zugferd*` classes but can appear in the same workflows:
+
+| Exception class | Typical workflow |
+|---|---|
+| `InvoiceSuiteBadMethodCallException` | Forwarded legacy calls when a method does not exist on the wrapped native builder or reader. |
+| `InvoiceSuiteFormatProviderNotFoundException` | Provider detection failed for XML content, PDF attachments, profile IDs, or provider IDs. |
+| `InvoiceSuiteUnknownContentException` | A provider or PDF helper cannot handle the supplied content. |
+| `InvoiceSuiteUnknownProviderParameterException` | Native provider parameter lookup failed. |
+| `JMS\Serializer\Exception\RuntimeException` | Serialization or deserialization in reader/builder workflows. |
+| `PrinsFrank\PdfParser\Exception\PdfParserException` | PDF attachment extraction and PDF reading workflows. |
+| `BadMethodCallException` / `Error` | Dynamic forwarding through the legacy compatibility layer. |
+| `ValueError` | PHP date handling or other native PHP APIs used by helper code. |
+
+For migration code, a practical rule is:
+
+- catch concrete `InvoiceSuite*` exceptions where the application can react specifically
+- catch dependency exceptions around PDF and serializer boundaries when needed
+- avoid catching old `Zugferd*Exception` classes, because they are no longer part of the package
+
 
 # Validation and conversion
 
