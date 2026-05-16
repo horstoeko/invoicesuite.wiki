@@ -600,6 +600,11 @@ vendor/bin/invoicesuite invoicesuite:visualize [options] [--] <input-file> <outp
 |:--|:--|:--|:--|:--|
 | `--format` | - | required string | `pdf` | Output format. Allowed values are `pdf` and `html`. |
 | `--template` | - | required string | none | Uses a custom visualizer template file. |
+| `--pdf-font-directory` | - | required string, repeatable | none | Adds a directory where the PDF engine searches for fonts. PDF only. |
+| `--pdf-font-data` | - | required string, repeatable | none | Adds a font definition in the form `name:style:filename`. PDF only. |
+| `--pdf-font-default` | - | required string | none | Sets the default PDF font. PDF only. |
+| `--pdf-paper-size` | - | required string | `A4` | Sets the PDF paper size, for example `A4`, `A5` or `Letter`. PDF only. |
+| `--pdf-orientation` | - | required string | `P` | Sets the PDF orientation. Allowed values are `P`, `L`, `portrait` and `landscape`. PDF only. |
 | `--embed` | - | none | `false` | Embed XML or JSON invoice document to target file (PDF only) |
 | `--force` | `-f` | none | `false` | Overwrites the target file if it already exists. |
 
@@ -611,6 +616,16 @@ vendor/bin/invoicesuite invoicesuite:visualize [options] [--] <input-file> <outp
 | `html` | Renders an HTML file. |
 
 Any other value is rejected.
+
+## PDF page setup
+
+For PDF output, `--pdf-paper-size` and `--pdf-orientation` are passed to the internal `InvoiceSuiteVisualizer` PDF configuration. The command combines both values into the mPDF format notation used by `InvoiceSuiteVisualizer::setPdfPaperSize(...)`, for example `A4-P` or `A5-L`.
+
+## PDF font setup
+
+Additional fonts can be configured with repeatable `--pdf-font-directory` and `--pdf-font-data` options. Font data uses the form `name:style:filename`, matching `InvoiceSuiteVisualizer::addPdfFontData(...)`. Common style keys are `R`, `B`, `I` and `BI`.
+
+The font file name is usually relative to one of the configured font directories. Use `--pdf-font-default` when the added font should be used as the default PDF font.
 
 ## Examples
 
@@ -631,6 +646,24 @@ Render with a custom template:
 ```sh
 vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf \
     --template=templates/invoice-visualization.php
+```
+
+Render a landscape PDF with a different paper size:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf \
+    --pdf-paper-size=A5 \
+    --pdf-orientation=landscape
+```
+
+Render a PDF with an additional font directory and a custom default font:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf \
+    --pdf-font-directory=/path/to/fonts \
+    --pdf-font-data=frutiger:R:Frutiger-Normal.ttf \
+    --pdf-font-data=frutiger:I:FrutigerObl-Normal.ttf \
+    --pdf-font-default=frutiger
 ```
 
 Overwrite the target file if it already exists:
