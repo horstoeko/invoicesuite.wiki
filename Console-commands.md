@@ -1,3 +1,8 @@
+<style>
+    table {
+        width: 100%;
+    }
+</style>
 <!-- omit in toc -->
 # Table of Contents
 
