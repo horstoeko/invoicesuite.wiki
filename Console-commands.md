@@ -604,7 +604,7 @@ vendor/bin/invoicesuite invoicesuite:visualize [options] [--] <input-file> <outp
 | `--pdf-font-data` | - | required string, repeatable | none | Adds a font definition in the form `name:style:filename`. PDF only. |
 | `--pdf-font-default` | - | required string | none | Sets the default PDF font. PDF only. |
 | `--pdf-paper-size` | - | required string | `A4` | Sets the PDF paper size, for example `A4`, `A5` or `Letter`. PDF only. |
-| `--pdf-orientation` | - | required string | `P` | Sets the PDF orientation. Allowed values are `P`, `L`, `portrait` and `landscape`. PDF only. |
+| `--pdf-orientation` | - | required string | `P` | Sets the PDF orientation. Allowed values are `P` and `L`. PDF only. |
 | `--embed` | - | none | `false` | Embed XML or JSON invoice document to target file (PDF only) |
 | `--force` | `-f` | none | `false` | Overwrites the target file if it already exists. |
 
@@ -653,7 +653,7 @@ Render a landscape PDF with a different paper size:
 ```sh
 vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf \
     --pdf-paper-size=A5 \
-    --pdf-orientation=landscape
+    --pdf-orientation=L
 ```
 
 Render a PDF with an additional font directory and a custom default font:
