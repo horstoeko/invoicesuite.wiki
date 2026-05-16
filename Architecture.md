@@ -228,7 +228,7 @@ Internally, the library performs these steps:
 4. create the concrete reader class for that provider
 5. deserialize the content into the provider-specific root object
 
-The caller does not need to know in advance whether the content is CII, UBL, ZUGFeRD, or Peppol.
+The caller does not need to know in advance whether the content is CII, UBL, ZUGFeRD / Factur-X, Peppol, or FatturaPA.
 
 ## Building a document
 
@@ -281,6 +281,8 @@ Typical recognition markers are:
   - `GuidelineSpecifiedDocumentContextParameter`
 - **UBL / Peppol / XRechnung UBL**
   - `CustomizationID` and `ProfileID`
+- **FatturaPA**
+  - `FatturaElettronicaHeader` below the `FatturaElettronica` root
 
 This puts the recognition logic exactly where it belongs: inside the format definition itself.
 

@@ -3,6 +3,7 @@
 
 - [Overview](#overview)
 - [Installation](#installation)
+- [Requirements](#requirements)
 - [Autoloading and first usage](#autoloading-and-first-usage)
 - [What to install next](#what-to-install-next)
 
@@ -21,6 +22,17 @@ composer require horstoeko/invoicesuite
 ```
 
 That installs the package and its required dependencies.
+
+# Requirements
+
+The current package definition requires PHP `>=8.2`. It also requires these PHP extensions:
+
+- `ext-dom`
+- `ext-fileinfo`
+- `ext-mbstring`
+- `ext-simplexml`
+
+PDF, console, serializer, validation, and visualization support are installed through Composer dependencies of the package. If Composer reports a missing PHP extension, install or enable that extension in the PHP runtime used by your project and then run Composer again.
 
 # Autoloading and first usage
 

@@ -89,7 +89,7 @@ A few examples require additional runtime capabilities:
 | [`15_VisualizerCustomTemplate.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/15_VisualizerCustomTemplate.php) | Renders an invoice with a small custom visualizer template file. | `examples/15_CustomTemplate.tmpl`, `examples/15_CustomTemplateInvoice.html`, `examples/15_CustomTemplateInvoice.pdf` |
 | [`16_ListProviders.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/16_ListProviders.php) | Lists the registered document format providers and selected provider capabilities. | Console output with provider IDs, descriptions, PDF support, and XSD support. |
 | [`17_Settings.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/17_Settings.php) | Configures global `InvoiceSuiteSettings` before creating an invoice document. | `examples/17_SettingsInvoice.xml` and console output with active settings. |
-| [`18_BuildVisualizedPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/18_BuildVisualizedPdfInvoice.php) | Build an electronic invoice document, render it as a visual PDF and embed the invoice XML into that PDF | `examples/18_HybridInvoice.pdf` and console output |
+| [`18_BuildVisualizedPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/18_BuildVisualizedPdfInvoice.php) | Builds an electronic invoice document, renders it as a visual PDF, and embeds the invoice XML into that PDF. | `examples/18_Invoice.xml`, `examples/18_VisualInvoice.pdf`, `examples/18_HybridInvoice.pdf`, and console output |
 
 # Generated and local working files
 

@@ -59,17 +59,19 @@ The bundled providers are grouped into these families:
 - Peppol BIS Billing 3.0
 - FatturaPA
 
+The table data below follows the provider definitions in the current codebase. You can also inspect the same information from the command line with `invoicesuite:providers:list`.
+
 ## Factur-X / ZUGFeRD providers
 
 These providers use CII syntax and represent the common Factur-X / ZUGFeRD profile levels.
 
-| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
-|:--|:--|:--|:--|:--|
-| `InvoiceSuiteBuiltInProviders::ZFFX_MINIMUM` | `zffxminimum` | CII | MINIMUM | Entry-level profile for simple invoice scenarios |
-| `InvoiceSuiteBuiltInProviders::ZFFX_BASIC_WL` | `zffxbasicwl` | CII | BASIC WL | Basic profile variant with limited data model |
-| `InvoiceSuiteBuiltInProviders::ZFFX_BASIC` | `zffxbasic` | CII | BASIC | Broader profile than BASIC WL |
-| `InvoiceSuiteBuiltInProviders::ZFFX_COMFORT` | `zffxcomfort` | CII | COMFORT / EN 16931 | Common practical profile for many business scenarios |
-| `InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED` | `zffxextended` | CII | EXTENDED | Most feature-rich profile in this family |
+| Constant | Provider unique ID | Syntax | Profile | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::ZFFX_MINIMUM` | `zffxminimum` | CII | MINIMUM | `1.0.0` | yes | yes |
+| `InvoiceSuiteBuiltInProviders::ZFFX_BASIC_WL` | `zffxbasicwl` | CII | BASIC WL | `1.0.0` | yes | yes |
+| `InvoiceSuiteBuiltInProviders::ZFFX_BASIC` | `zffxbasic` | CII | BASIC | `1.0.0` | yes | yes |
+| `InvoiceSuiteBuiltInProviders::ZFFX_COMFORT` | `zffxcomfort` | CII | COMFORT / EN 16931 | `1.0.0` | yes | yes |
+| `InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED` | `zffxextended` | CII | EXTENDED | `1.0.0` | yes | yes |
 
 Use these providers when you need Factur-X / ZUGFeRD XML or a Factur-X / ZUGFeRD hybrid PDF.
 
@@ -77,11 +79,11 @@ Use these providers when you need Factur-X / ZUGFeRD XML or a Factur-X / ZUGFeRD
 
 XRechnung is represented in CII and UBL syntax. This distinction matters because the root document model and the technical implementation path are different.
 
-| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
-|:--|:--|:--|:--|:--|
-| `InvoiceSuiteBuiltInProviders::XRECHNUNG_CII` | `xrechnungcii` | CII | Invoice | XRechnung represented in CII syntax |
-| `InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_INVOICE` | `xrechnungublinvoice` | UBL | Invoice | UBL-based XRechnung invoice |
-| `InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_CREDIT_NOTE` | `xrechnungublcreditnote` | UBL | Credit note | UBL-based XRechnung credit note |
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::XRECHNUNG_CII` | `xrechnungcii` | CII | Invoice | `1.0.0` | yes | yes |
+| `InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_INVOICE` | `xrechnungublinvoice` | UBL | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_CREDIT_NOTE` | `xrechnungublcreditnote` | UBL | Credit note | `1.0.0` | no | yes |
 
 Use `xrechnungcii` when you need CII. Use one of the UBL providers when your target process explicitly expects UBL Invoice or UBL CreditNote.
 
@@ -89,10 +91,10 @@ Use `xrechnungcii` when you need CII. Use one of the UBL providers when your tar
 
 These providers use UBL syntax and target Peppol BIS Billing 3.0 documents directly.
 
-| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
-|:--|:--|:--|:--|:--|
-| `InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE` | `peppol30invoice` | UBL | Invoice | Peppol BIS Billing 3.0 invoice |
-| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE` | `peppol30creditnote` | UBL | Credit note | Peppol BIS Billing 3.0 credit note |
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE` | `peppol30invoice` | UBL | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE` | `peppol30creditnote` | UBL | Credit note | `1.0.0` | no | yes |
 
 Use these providers when the target process is Peppol BIS Billing 3.0 rather than XRechnung.
 
@@ -100,9 +102,9 @@ Use these providers when the target process is Peppol BIS Billing 3.0 rather tha
 
 The bundled FatturaPA provider is represented by this unique ID:
 
-| Constant | Provider unique ID | Syntax | Profile / document type | Notes |
-|:--|:--|:--|:--|:--|
-| `InvoiceSuiteBuiltInProviders::FATTURA_PA` | `fatturapa` | FatturaPA XML | Invoice | Italian FatturaPA provider |
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::FATTURA_PA` | `fatturapa` | FatturaPA XML | Invoice | `0.1.0-alpha` | no | yes |
 
 This provider has its own XML structure and should not be treated as a ZUGFeRD, XRechnung, or Peppol variant.
 

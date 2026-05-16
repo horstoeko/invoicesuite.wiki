@@ -27,7 +27,7 @@ They cover these workflows:
 - listing available document format providers
 - creating a provider, reader, and builder scaffold
 - detecting the format of an XML, JSON, or PDF invoice document
-- embedding an XML invoice document into a PDF file
+- embedding an XML or JSON invoice document into a PDF file
 - exporting embedded and additional attachments from a hybrid PDF invoice document
 - validating XML invoice documents with XSD and/or KoSIT
 - rendering XML or JSON invoice documents as PDF or HTML
@@ -78,7 +78,7 @@ All commands also support the standard Symfony Console options.
 | `invoicesuite:providers:list` | Lists all available document format providers. |
 | `invoicesuite:providers:make` | Generates a provider, reader, and builder scaffold. |
 | `invoicesuite:detect` | Detects the format of a given file. |
-| `invoicesuite:merge` | Embeds an XML invoice document into a PDF file. |
+| `invoicesuite:merge` | Embeds an XML or JSON invoice document into a PDF file. |
 | `invoicesuite:pdfattachmentsexport` | Exports attachments from a hybrid PDF invoice document. |
 | `invoicesuite:validate` | Validates an XML invoice document by XSD and/or KoSIT validator. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
@@ -115,6 +115,7 @@ Without `--output-json`, the command prints a table with these columns:
 |:--|:--|
 | `Provider` | Provider unique ID. |
 | `Description` | Short provider description. |
+| `Version` | Provider version. |
 | `Content-Type` | Provider content type, for example XML. |
 | `PDF` | Indicates whether PDF embedding support is available. |
 | `XSD` | Indicates whether XSD validation support is available. |
@@ -125,6 +126,7 @@ With `--output-json`, every provider item contains these fields:
 |:--|:--|
 | `id` | Provider unique ID. |
 | `description` | Short provider description. |
+| `version` | Provider version. |
 | `contentType` | Provider content type. |
 | `pdfSupportAvailable` | Whether PDF support is available. |
 | `xsdValidationAvailable` | Whether XSD validation support is available. |
@@ -220,6 +222,18 @@ After adding or changing provider classes, refresh Composer autoloading so Invoi
 composer dump-autoload
 ```
 
+If you want to rebuild the InvoiceSuite class finder cache immediately, run:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
+
+A final provider check is usually helpful:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:list
+```
+
 # `invoicesuite:detect`
 
 Detects the invoice document format of a given file.
@@ -290,7 +304,7 @@ vendor/bin/invoicesuite invoicesuite:detect invoice.pdf --output-json
 
 # `invoicesuite:merge`
 
-Embeds an XML invoice document into a PDF file and writes a new target PDF file.
+Embeds an XML or JSON invoice document into a PDF file and writes a new target PDF file.
 
 The command uses `InvoiceSuitePdfDocumentBuilder::createFromDocumentContentAndPdfFile(...)`. The matching provider is detected from the invoice document content. PDF embedding therefore depends on the detected provider exposing PDF support.
 
@@ -320,7 +334,7 @@ The target file must not already exist unless `--force` is used.
 
 ## Examples
 
-Embed an XML invoice document into a base PDF:
+Embed an XML or JSON invoice document into a base PDF:
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:merge invoice.xml invoice-base.pdf invoice-final.pdf

@@ -4,8 +4,8 @@
 - [Overview](#overview)
 - [How InvoiceSuite finds a custom provider](#how-invoicesuite-finds-a-custom-provider)
 - [The InvoiceSuiteClassFinder cache](#the-invoicesuiteclassfinder-cache)
+- [Creating a provider scaffold with the console command](#creating-a-provider-scaffold-with-the-console-command)
 - [What a custom provider consists of](#what-a-custom-provider-consists-of)
-- [Creating the provider scaffold with the console command](#creating-the-provider-scaffold-with-the-console-command)
 - [Implementing the provider class](#implementing-the-provider-class)
 - [Implementing the reader](#implementing-the-reader)
 - [Implementing the builder](#implementing-the-builder)
@@ -112,15 +112,56 @@ Composer does two things for you:
 1. it rebuilds the autoload information
 2. it then calls `InvoiceSuiteClassFinder::clearCache`
 
-So in your project you do not need a separate manual cache-clearing step in normal development. Running `composer dump-autoload` is already the correct and sufficient way to refresh discovery after adding a custom provider.
+So in your project you do not need a separate manual cache-clearing step in normal development. Running `composer dump-autoload` refreshes Composer autoloading and clears the InvoiceSuite class finder cache.
 
-In practical terms, if a newly added provider is not discovered, the most sensible first check is usually:
+If you want InvoiceSuite to rebuild the provider discovery cache immediately, or if you want to verify provider discovery from the command line, use:
+
+```bash
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
+
+This command clears the existing class finder cache, resolves all available document format providers, and writes a fresh cache file. It does not replace `composer dump-autoload`; it uses the classes Composer already knows.
+
+In practical terms, if a newly added provider is not discovered, the most sensible first checks are usually:
 
 ```bash
 composer dump-autoload
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+vendor/bin/invoicesuite invoicesuite:providers:list
 ```
 
 and then retry the provider lookup or document reading.
+
+# Creating a provider scaffold with the console command
+
+InvoiceSuite contains a console command that can create the first provider, reader, and builder files for a custom format:
+
+```bash
+vendor/bin/invoicesuite invoicesuite:providers:make \
+    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
+    src/documents/providers/myformat \
+    InvoiceSuiteMyFormatProvider \
+    --unique-id=myformat \
+    --description='My custom invoice format'
+```
+
+The command writes three files into the target directory:
+
+- `InvoiceSuiteMyFormatProvider.php`
+- `InvoiceSuiteMyFormatProviderReader.php`
+- `InvoiceSuiteMyFormatProviderBuilder.php`
+
+The generated classes are a scaffold only. They already use the correct abstract base classes, but the format-specific parts still have to be completed manually. That includes the content type, root model class, content recognition, serializer metadata, XSD support, PDF support, and all business methods that should be exposed by the reader and builder.
+
+After generating or editing the classes, refresh discovery in this order:
+
+```bash
+composer dump-autoload
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+vendor/bin/invoicesuite invoicesuite:providers:list
+```
+
+Use `composer dump-autoload` to refresh Composer's class map. Use `invoicesuite:cache:rebuild` to rebuild InvoiceSuite's class finder cache based on that class map. Use `invoicesuite:providers:list` to check whether your provider is actually discoverable.
 
 # What a custom provider consists of
 
@@ -156,86 +197,6 @@ src/
 ```
 
 If your format supports hybrid PDF documents, a PDF constructor class can be added in a dedicated PDF-related namespace or folder as well.
-
-# Creating the provider scaffold with the console command
-
-InvoiceSuite also provides a console command that creates the basic provider, reader, and builder files for a new custom provider. This is the recommended starting point when you do not want to write the three class shells by hand.
-
-The command is:
-
-```bash
-vendor/bin/invoicesuite invoicesuite:providers:make \
-    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
-    src/documents/providers/myformat \
-    InvoiceSuiteMyFormatProvider \
-    --unique-id=myformat \
-    --description='My custom invoice format'
-```
-
-When working inside the InvoiceSuite repository itself, the same command can also be called through the bundled executable:
-
-```bash
-php bin/invoicesuite invoicesuite:providers:make \
-    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
-    src/documents/providers/myformat \
-    InvoiceSuiteMyFormatProvider \
-    --unique-id=myformat \
-    --description='My custom invoice format'
-```
-
-The command writes these files to the target directory:
-
-```text
-InvoiceSuiteMyFormatProvider.php
-InvoiceSuiteMyFormatProviderReader.php
-InvoiceSuiteMyFormatProviderBuilder.php
-```
-
-The generated scaffold already uses the correct base classes:
-
-- the provider extends `InvoiceSuiteAbstractDocumentFormatProvider`
-- the reader extends `InvoiceSuiteAbstractDocumentFormatReader`
-- the builder extends `InvoiceSuiteAbstractDocumentFormatBuilder`
-
-The scaffold is intentionally incomplete. It contains the technical class structure, but the format-specific parts still need to be implemented manually: the root model class, serializer metadata, format recognition, reader methods, builder methods, and optional XSD/PDF support.
-
-Use `--force` only when you intentionally want to overwrite already generated files:
-
-```bash
-vendor/bin/invoicesuite invoicesuite:providers:make \
-    'MyCompany\InvoiceSuiteExtensions\documents\providers\myformat' \
-    src/documents/providers/myformat \
-    InvoiceSuiteMyFormatProvider \
-    --unique-id=myformat \
-    --description='My custom invoice format' \
-    --force
-```
-
-After generating or changing the provider classes, refresh Composer autoloading so the provider can be discovered:
-
-```bash
-composer dump-autoload
-```
-
-If InvoiceSuite has already created class finder cache files, rebuild the InvoiceSuite cache as well. This makes sure that newly added, renamed, or removed provider classes are reflected in the provider discovery result:
-
-```bash
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
-```
-
-Inside the InvoiceSuite repository, the same command can be called through the bundled executable:
-
-```bash
-php bin/invoicesuite invoicesuite:cache:rebuild
-```
-
-After that, `invoicesuite:providers:list` is the quickest check whether InvoiceSuite can see the provider:
-
-```bash
-vendor/bin/invoicesuite invoicesuite:providers:list
-```
-
-The cache rebuild clears and repopulates the class finder cache before the provider list is checked. If the provider is listed there, the same provider is also available to the reader, builder, detection, validation, visualization, and PDF-related console workflows. These commands do not need a separate registration step. They use the provider discovery mechanism described above.
 
 # Implementing the provider class
 
