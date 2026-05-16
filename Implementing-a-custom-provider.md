@@ -217,13 +217,25 @@ After generating or changing the provider classes, refresh Composer autoloading 
 composer dump-autoload
 ```
 
+If InvoiceSuite has already created class finder cache files, rebuild the InvoiceSuite cache as well. This makes sure that newly added, renamed, or removed provider classes are reflected in the provider discovery result:
+
+```bash
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
+
+Inside the InvoiceSuite repository, the same command can be called through the bundled executable:
+
+```bash
+php bin/invoicesuite invoicesuite:cache:rebuild
+```
+
 After that, `invoicesuite:providers:list` is the quickest check whether InvoiceSuite can see the provider:
 
 ```bash
 vendor/bin/invoicesuite invoicesuite:providers:list
 ```
 
-If the provider is listed there, the same provider is also available to the reader, builder, detection, validation, visualization, and PDF-related console workflows. These commands do not need a separate registration step. They use the provider discovery mechanism described above.
+The cache rebuild clears and repopulates the class finder cache before the provider list is checked. If the provider is listed there, the same provider is also available to the reader, builder, detection, validation, visualization, and PDF-related console workflows. These commands do not need a separate registration step. They use the provider discovery mechanism described above.
 
 # Implementing the provider class
 
