@@ -16,7 +16,7 @@ InvoiceSuite currently provides two validation entry points:
 - `InvoiceSuiteXsdDocumentValidator`
 - `InvoiceSuiteKositDocumentValidator`
 
-Both validators operate on **electronic invoice XML**. They do not validate the visual PDF layer itself. If you work with a PDF document that contains an embedded invoice, you must first extract the embedded XML and then validate that XML content.
+The general document layer can work with structured invoice documents such as XML and JSON. The validators described on this page are XML-focused. They do not validate the visual PDF layer itself. If you work with a PDF document that contains an embedded invoice, you must first extract the embedded invoice document and then validate its XML content when the selected validator requires XML.
 
 The two validators serve different purposes:
 
@@ -572,7 +572,7 @@ if ($validator->hasErrorMessagesInMessageBag()) {
 
 This pattern is useful if Java is not available on the PHP host or if you want to run validation centrally.
 
-## Example 6: validate XML extracted from a PDF invoice
+## Example 6: validate an XML invoice extracted from a PDF invoice
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuitePdfDocumentReader;
@@ -582,7 +582,7 @@ $pdfReader = InvoiceSuitePdfDocumentReader::createFromFile(__DIR__ . '/invoice-w
 $invoiceAttachment = $pdfReader->getInvoiceDocumentAttachment();
 
 if ($invoiceAttachment === null) {
-    throw new RuntimeException('No embedded invoice XML found in PDF.');
+    throw new RuntimeException('No embedded invoice document found in PDF.');
 }
 
 $validator = InvoiceSuiteXsdDocumentValidator::createFromContent(
@@ -592,7 +592,7 @@ $validator = InvoiceSuiteXsdDocumentValidator::createFromContent(
 $validator->validate();
 ```
 
-This example shows the correct boundary between PDF handling and validation: the validator still validates XML, but the XML may have been obtained from a PDF workflow.
+This example shows the correct boundary between PDF handling and validation: the validator still validates XML content, but that content may have been obtained from a PDF workflow.
 
 # Recommendations
 

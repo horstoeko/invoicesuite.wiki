@@ -18,6 +18,8 @@ InvoiceSuite is built around a provider-based architecture. Each provider repres
 
 When you create a document, you choose the provider explicitly. When you read a document, InvoiceSuite usually detects the provider automatically from the serialized invoice content.
 
+InvoiceSuite currently supports structured invoice documents in XML and JSON. The bundled European providers listed below are mainly XML-based, which is why many examples use `.xml` files.
+
 The provider unique ID is therefore one of the most important practical identifiers in the library.
 
 # How provider selection works
@@ -113,7 +115,7 @@ This provider has its own XML structure and should not be treated as a ZUGFeRD, 
 
 Use this table when you need to choose a provider by capability rather than by format name.
 
-| Provider unique ID | Format family | Syntax | Document type | XML create/read | PDF create/read | XSD validation | Typical validation path |
+| Provider unique ID | Format family | Syntax | Document type | Document create/read | PDF create/read | XSD validation | Typical validation path |
 |:--|:--|:--|:--|:--:|:--:|:--:|:--|
 | `zffxminimum` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
 | `zffxbasicwl` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
@@ -127,7 +129,7 @@ Use this table when you need to choose a provider by capability rather than by f
 | `peppol30creditnote` | Peppol BIS Billing 3.0 | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
 | `fatturapa` | FatturaPA | FatturaPA XML | Invoice | yes | no | yes | XSD and target-platform checks |
 
-`PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read XML even when it does not support PDF integration.
+`Document create/read` means support through `InvoiceSuiteDocumentBuilder` and `InvoiceSuiteDocumentReader`. `PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read structured invoice content even when it does not support PDF integration.
 
 # Choosing the right provider
 

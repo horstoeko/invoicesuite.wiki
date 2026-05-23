@@ -18,7 +18,7 @@
   - [Post-init callback](#post-init-callback)
 - [Using the built-in default template](#using-the-built-in-default-template)
 - [Practical examples](#practical-examples)
-  - [Example 1: render a PDF from an existing XML invoice file](#example-1-render-a-pdf-from-an-existing-xml-invoice-file)
+  - [Example 1: render a PDF from an existing invoice document file](#example-1-render-a-pdf-from-an-existing-invoice-document-file)
   - [Example 2: render HTML right after creating an invoice](#example-2-render-html-right-after-creating-an-invoice)
   - [Example 3: render with a custom PHP template file](#example-3-render-with-a-custom-php-template-file)
   - [Example 4: render in Laravel with a Blade view](#example-4-render-in-laravel-with-a-blade-view)
@@ -33,7 +33,7 @@ Its purpose is simple: it takes an electronic invoice document that has already 
 
 In practice, this means:
 
-- XML invoice in
+- structured invoice document in, currently XML or JSON
 - `InvoiceSuiteDocumentReader` internally
 - HTML markup out, or
 - PDF out
@@ -44,7 +44,7 @@ The central entry point is:
 use horstoeko\invoicesuite\visualizers\InvoiceSuiteVisualizer;
 ```
 
-The visualization layer is a convenience layer on top of the reader and builder APIs. It does **not** replace the normal document creation or reading workflow. It also does **not** create a hybrid PDF with embedded XML. That is the job of `InvoiceSuitePdfDocumentBuilder`.
+The visualization layer is a convenience layer on top of the reader and builder APIs. It does **not** replace the normal document creation or reading workflow. It also does **not** create a hybrid PDF with an embedded machine-readable invoice document. That is the job of `InvoiceSuitePdfDocumentBuilder`.
 
 # What the visualization layer does
 
@@ -54,12 +54,12 @@ That means you can start from different input forms:
 
 - an existing `InvoiceSuiteDocumentReader`
 - an `InvoiceSuiteDocumentBuilder`
-- raw XML content
+- raw structured invoice content
 - a document file on disk
 
 Internally, the visualizer converts those inputs into a reader and then passes that reader into a renderer.
 
-This is an important design detail because your template code works against the same reader API that is used elsewhere in the library. The template is therefore not tied to one provider-specific XML model. It asks the reader for document data through methods like:
+This is an important design detail because your template code works against the same reader API that is used elsewhere in the library. The template is therefore not tied to one provider-specific serialized model. It asks the reader for document data through methods like:
 
 - `getDocumentNo(...)`
 - `getDocumentDate(...)`
@@ -79,7 +79,7 @@ use horstoeko\invoicesuite\visualizers\InvoiceSuiteVisualizer;
 
 InvoiceSuiteVisualizer::createFromDocumentReader($reader);
 InvoiceSuiteVisualizer::createFromDocumentBuilder($builder);
-InvoiceSuiteVisualizer::createFromContent($xmlContent);
+InvoiceSuiteVisualizer::createFromContent($documentContent);
 InvoiceSuiteVisualizer::createFromFile(__DIR__ . '/invoice.xml');
 ```
 
@@ -89,9 +89,9 @@ These methods are meant for different application styles.
 
 `createFromDocumentBuilder(...)` is convenient if you just created a document and want to generate a visual representation immediately afterwards.
 
-`createFromContent(...)` is useful in service-oriented applications that work with XML strings.
+`createFromContent(...)` is useful in service-oriented applications that work with serialized invoice strings.
 
-`createFromFile(...)` is useful in scripts, command-line tools, or batch jobs where the invoice XML is already stored on disk.
+`createFromFile(...)` is useful in scripts, command-line tools, or batch jobs where the invoice document is already stored on disk.
 
 A very small example looks like this:
 
@@ -169,7 +169,7 @@ InvoiceSuiteVisualizer::createFromDocumentReader($reader)
     ->renderPdfFile(__DIR__ . '/invoice.pdf');
 ```
 
-Remember that this produces a normal human-readable PDF from the invoice data. It does **not** embed the XML back into the PDF. If you need a hybrid PDF with embedded XML, use the dedicated PDF builder documented separately.
+Remember that this produces a normal human-readable PDF from the invoice data. It does **not** embed the machine-readable invoice document back into the PDF. If you need a hybrid PDF with an embedded invoice document, use the dedicated PDF builder documented separately.
 
 # Working with templates and renderers
 
@@ -498,7 +498,7 @@ If you want a custom layout, the most practical workflow is usually:
 
 # Practical examples
 
-## Example 1: render a PDF from an existing XML invoice file
+## Example 1: render a PDF from an existing invoice document file
 
 ```php
 use horstoeko\invoicesuite\visualizers\InvoiceSuiteVisualizer;
@@ -529,7 +529,7 @@ $visualizer = InvoiceSuiteVisualizer::createFromDocumentBuilder($builder)
 $html = $visualizer->renderMarkup();
 ```
 
-This is useful in systems where the XML is generated first and the human-readable preview is needed immediately afterwards.
+This is useful in systems where the structured invoice document is generated first and the human-readable preview is needed immediately afterwards.
 
 ## Example 3: render with a custom PHP template file
 
@@ -580,7 +580,7 @@ Do **not** confuse it with the hybrid PDF functionality.
 
 If your goal is:
 
-- a PDF that contains embedded invoice XML
+- a PDF that contains an embedded machine-readable invoice document
 - provider-specific PDF attachment rules
 - additional attached files inside the PDF
 

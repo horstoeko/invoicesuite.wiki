@@ -15,10 +15,10 @@
 
 `InvoiceSuitePdfDocumentReader` is the entry point for reading an electronic invoice that is embedded inside a PDF document.
 
-This is the counterpart to the PDF builder workflow. Instead of starting from raw XML, you start from a hybrid PDF that contains:
+This is the counterpart to the PDF builder workflow. Instead of starting from standalone structured invoice content, you start from a hybrid PDF that contains:
 
 - a human-readable PDF invoice, and
-- a machine-readable invoice attachment, usually XML
+- a machine-readable invoice attachment, usually XML for the currently PDF-capable providers
 
 The purpose of `InvoiceSuitePdfDocumentReader` is not to replace `InvoiceSuiteDocumentReader`. Its job is different.
 
@@ -28,12 +28,12 @@ After that, you continue reading the invoice data through the underlying documen
 
 That is the most important thing to understand about this class:
 
-- `InvoiceSuiteDocumentReader` reads **XML invoice content directly**
+- `InvoiceSuiteDocumentReader` reads **structured invoice content directly**
 - `InvoiceSuitePdfDocumentReader` reads a **PDF container** and then exposes the embedded invoice reader
 
 # Creating a PDF reader
 
-As with the XML reader, there are two factory methods.
+As with the document reader, there are two factory methods.
 
 Use `createFromFile()` when the PDF is stored on disk:
 
@@ -119,7 +119,7 @@ After creating the PDF reader, the next step is to retrieve the embedded invoice
 $documentReader = $pdfReader->getDocumentReader();
 ```
 
-This returned object is the actual provider-specific invoice reader that was initialized from the embedded XML attachment.
+This returned object is the actual provider-specific invoice reader that was initialized from the embedded invoice document attachment.
 
 From that point on, you use the same reading API that you already know from `InvoiceSuiteDocumentReader`.
 
@@ -150,7 +150,7 @@ $provider = $pdfReader->getCurrentDocumentFormatProvider();
 echo $provider?->getUniqueId();
 ```
 
-Reading repeated structures works in exactly the same way as with the XML reader:
+Reading repeated structures works in exactly the same way as with the direct document reader:
 
 ```php
 while ($documentReader->nextDocumentNote()) {
@@ -214,10 +214,10 @@ if ($invoiceAttachment !== null) {
 
 This is useful when you want to:
 
-- archive the original embedded XML separately
+- archive the original embedded invoice document separately
 - inspect or debug the raw attachment filename and MIME type
-- re-process the exact original XML outside the PDF
-- hand the extracted XML to another system
+- re-process the exact original invoice document outside the PDF
+- hand the extracted invoice document to another system
 
 The PDF reader therefore gives you both levels of access:
 
@@ -226,7 +226,7 @@ The PDF reader therefore gives you both levels of access:
 
 # Accessing additional PDF attachments
 
-Hybrid invoice PDFs can contain more than one attachment. The invoice XML is only one of them.
+Hybrid invoice PDFs can contain more than one attachment. The invoice document attachment is only one of them.
 
 All other embedded files are available through:
 
@@ -284,7 +284,7 @@ That makes the PDF reader practical not only for invoice reading, but also for a
 
 # Converting the embedded invoice for further processing
 
-Once you have the embedded document reader, you can use the same post-processing workflows as with XML input.
+Once you have the embedded document reader, you can use the same post-processing workflows as with direct structured invoice input.
 
 To convert the embedded invoice to a DTO:
 
@@ -299,14 +299,14 @@ To copy it back into a builder of the same provider:
 
 ```php
 $builder = $pdfReader->getDocumentReader()->copyToBuilder();
-$xmlContent = $builder->getContent();
+$documentContent = $builder->getContent();
 ```
 
 This is useful when you want to:
 
 - import invoice data into your own business model
 - transform a PDF-embedded invoice into a normalized DTO structure
-- re-serialize the embedded XML
+- re-serialize the embedded invoice document
 - validate, enrich, or transform the invoice after extraction
 
 You can also combine both levels of processing in one workflow:
@@ -321,7 +321,7 @@ That makes `InvoiceSuitePdfDocumentReader` a practical fit for real-world inbox,
 
 # Practical advice
 
-Use `InvoiceSuitePdfDocumentReader` only when your input is really a hybrid PDF. If you already have plain XML, `InvoiceSuiteDocumentReader` is the simpler and more direct choice.
+Use `InvoiceSuitePdfDocumentReader` only when your input is really a hybrid PDF. If you already have plain structured invoice content, `InvoiceSuiteDocumentReader` is the simpler and more direct choice.
 
 Always distinguish between the PDF container and the embedded invoice. The PDF reader handles the container. The document reader handles the invoice content.
 
@@ -331,4 +331,4 @@ Do not ignore the additional attachments. In many business scenarios they contai
 
 Store the raw invoice attachment if auditability matters. Even if you also convert the invoice into DTOs or internal entities, keeping the original attachment content is often useful.
 
-Use the same reading helpers for XML and PDF workflows. Once you have `$documentReader = $pdfReader->getDocumentReader()`, you can reuse the same header, party, tax, and line-reading code that you use for `InvoiceSuiteDocumentReader`.
+Use the same reading helpers for direct document and PDF workflows. Once you have `$documentReader = $pdfReader->getDocumentReader()`, you can reuse the same header, party, tax, and line-reading code that you use for `InvoiceSuiteDocumentReader`.

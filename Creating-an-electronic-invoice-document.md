@@ -9,18 +9,18 @@
   - [Add the seller and buyer](#add-the-seller-and-buyer)
   - [Add delivery data, taxes, payment data, and totals](#add-delivery-data-taxes-payment-data-and-totals)
   - [Add invoice lines](#add-invoice-lines)
-  - [Save the XML document](#save-the-xml-document)
+  - [Save the invoice document](#save-the-invoice-document)
 - [Creating an invoice from DTOs](#creating-an-invoice-from-dtos)
   - [Build the document DTO](#build-the-document-dto)
   - [Build the line DTOs](#build-the-line-dtos)
-  - [Generate XML from the DTO graph](#generate-xml-from-the-dto-graph)
+  - [Generate the invoice document from the DTO graph](#generate-the-invoice-document-from-the-dto-graph)
 - [How to read the BT annotations in the Factur-X / ZUGFeRD builder](#how-to-read-the-bt-annotations-in-the-factur-x--zugferd-builder)
 - [Which workflow should you use](#which-workflow-should-you-use)
 - [Practical recommendations](#practical-recommendations)
 
 # Overview
 
-InvoiceSuite creates electronic invoice documents through `InvoiceSuiteDocumentBuilder`.
+InvoiceSuite creates electronic invoice documents through `InvoiceSuiteDocumentBuilder`. The serialized document content can be XML or JSON, depending on the selected provider and content type. The examples on this page use `zffxcomfort`, so their generated output is XML.
 
 There are two common workflows:
 
@@ -76,7 +76,7 @@ InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungublinvoice');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
 ```
 
-The selected provider determines the target XML syntax, the available business terms, the serializer behavior, the profile restrictions, and optional PDF or validation support.
+The selected provider determines the target document syntax, the available business terms, the serializer behavior, the profile restrictions, and optional PDF or validation support.
 
 ## Create and fill the document header
 
@@ -344,9 +344,9 @@ $documentBuilder->setDocumentPositionSummation(275.00);
 
 The second line is useful because it shows the same structural pattern with a different VAT rate. It is also a good reminder that the line-level taxes and the invoice-level tax breakdown must match logically.
 
-## Save the XML document
+## Save the invoice document
 
-At the end of the first example, the generated document is written to disk:
+At the end of the first example, the generated document is written to disk. Because the selected provider is Factur-X / ZUGFeRD, the target file is an XML file:
 
 ```php
 $documentBuilder->saveContentToFile(__DIR__ . '/01_SimpleInvoice.xml');
@@ -358,7 +358,7 @@ That is usually the last step of the creation workflow.
 
 The second example, `01_BuildInvoiceFromDTO.php`, demonstrates the DTO-based workflow.
 
-This approach is especially useful when your application already has a business object model and you do not want to populate the target XML syntax step by step. Instead, you build a neutral DTO graph and let the builder map that graph into the selected provider format.
+This approach is especially useful when your application already has a business object model and you do not want to populate the target provider syntax step by step. Instead, you build a neutral DTO graph and let the builder map that graph into the selected provider format.
 
 ## Build the document DTO
 
@@ -386,7 +386,7 @@ This excerpt shows the key advantage of the DTO workflow:
 
 - the code expresses invoice business data directly
 - nested structures are modeled as nested DTOs
-- the DTO graph is independent from the final XML syntax
+- the DTO graph is independent from the final provider syntax
 
 The full example goes much further and also includes:
 
@@ -444,9 +444,9 @@ The full DTO example goes even further by demonstrating:
 
 That makes the DTO example especially valuable for larger application scenarios.
 
-## Generate XML from the DTO graph
+## Generate the invoice document from the DTO graph
 
-Once the header DTO and the position DTOs are complete, the actual XML generation becomes very compact:
+Once the header DTO and the position DTOs are complete, the actual document generation becomes very compact:
 
 ```php
 $dtoDocumentHeader->addPosition($dtoDocumentPositionOne);
@@ -483,7 +483,7 @@ A builder method can:
 
 - cover one primary BT term
 - map optional related terms as well
-- bundle multiple technical XML nodes behind one semantic method
+- bundle multiple technical format nodes behind one semantic method
 
 So the BT reference is best understood as a **semantic orientation aid**, not as a one-line replacement for reading the method signature and the profile rules.
 
@@ -493,7 +493,7 @@ For learning and implementation work, a solid workflow is this:
 2. find the related builder method and read its docblock
 3. inspect the method parameters
 4. check whether the selected provider profile supports the scenario
-5. validate the resulting XML if the use case is sensitive
+5. validate the resulting document if the use case is sensitive
 
 # Which workflow should you use
 
@@ -509,7 +509,7 @@ Use the **step-by-step builder workflow** when:
 Use the **DTO workflow** when:
 
 - your application already has a domain model or transfer model
-- you want to decouple business data from XML syntax details
+- you want to decouple business data from provider syntax details
 - you plan to support multiple output providers
 - you want a conversion-friendly internal representation
 
@@ -525,4 +525,4 @@ A few practical habits make invoice creation easier.
 - Treat the document summation as a critical consistency block.
 - For Factur-X / ZUGFeRD, use the BT annotations in the builder docblocks as your semantic guide.
 - Prefer the DTO approach when your application already works with structured business objects.
-- Save and validate the generated XML in development so profile or consistency issues become visible early.
+- Save and validate the generated document in development so profile or consistency issues become visible early.

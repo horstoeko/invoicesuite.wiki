@@ -220,7 +220,7 @@ Its job is to define:
 - optional PDF support
 - optional XSD support
 
-A simplified provider skeleton therefore looks like this:
+A simplified provider skeleton therefore looks like this. The example below uses XML; for a JSON-based format, choose the matching content type and serializer setup instead.
 
 ```php
 <?php
@@ -535,7 +535,7 @@ A custom provider can do the same if the format specification defines one or mor
 
 The Comfort provider returns `factur-x.xml` in `getPdfDefaultAttachmentFilename()`.
 
-That is the filename InvoiceSuite will use by default when embedding the invoice XML into a PDF.
+That is the filename InvoiceSuite will use by default when embedding the invoice document into a PDF.
 
 A custom provider should return the canonical filename for its own format.
 

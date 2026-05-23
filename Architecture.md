@@ -104,7 +104,7 @@ Provider
 
 When you **read** a document, the library starts with the serialized content and asks the available providers which one can handle it. Once a provider matches, its concrete reader is instantiated and deserializes the content into the correct root class.
 
-When you **build** a document, the flow is the other way around. The application explicitly chooses a provider, the provider chooses the correct builder and root class, and the builder writes the data into the format-specific model. The result can then be serialized as XML or used as the source for a hybrid PDF.
+When you **build** a document, the flow is the other way around. The application explicitly chooses a provider, the provider chooses the correct builder and root class, and the builder writes the data into the format-specific model. The result can then be serialized as structured invoice content, currently XML or JSON depending on provider support, or used as the source for a hybrid PDF.
 
 # The provider concept
 
@@ -121,7 +121,7 @@ horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatPro
 A provider typically defines all technical characteristics that belong to a format:
 
 - a **unique ID** such as `zffxcomfort` or `peppol30invoice`
-- the **content type**, for example XML
+- the **content type**, for example XML or JSON
 - a **human-readable description**
 - format-specific **parameters** such as profile constants or identifiers
 - the **root class** of the document model
@@ -379,7 +379,7 @@ On top of the core provider-reader-builder architecture, the library contains se
 - **PDF layer**
   - `InvoiceSuitePdfDocumentBuilder`
   - `InvoiceSuitePdfDocumentReader`
-  - used for hybrid PDF invoices with embedded XML
+  - used for hybrid PDF invoices with embedded invoice document attachments, usually XML for the currently PDF-capable providers
 
 - **Validation layer**
   - schema validation through XSD-based validators

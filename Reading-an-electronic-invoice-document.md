@@ -15,7 +15,7 @@
 
 # Overview
 
-`InvoiceSuiteDocumentReader` is the main entry point for reading an electronic invoice from XML.
+`InvoiceSuiteDocumentReader` is the main entry point for reading an electronic invoice from structured invoice content such as XML or JSON.
 
 It gives you a uniform API for documents that may internally belong to different provider families such as:
 
@@ -25,11 +25,11 @@ It gives you a uniform API for documents that may internally belong to different
 - Peppol BIS Billing 3.0
 - ...
 
-This means that your application usually does **not** need to know the XML syntax in advance. You pass XML content or a filename into `InvoiceSuiteDocumentReader`, and InvoiceSuite resolves the matching provider automatically.
+This means that your application usually does **not** need to know the serialized syntax in advance. You pass document content or a filename into `InvoiceSuiteDocumentReader`, and InvoiceSuite resolves the matching provider automatically.
 
 A typical reading workflow has four steps:
 
-1. create the reader from a file or from raw XML content
+1. create the reader from a file or from raw document content
 2. let InvoiceSuite detect the matching provider
 3. read scalar values, repeating structures, parties, taxes, and positions
 4. optionally convert the result to a DTO or copy it into a builder
@@ -48,18 +48,18 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 $reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/01_SimpleInvoice.xml');
 ```
 
-Use `createFromContent()` if your XML is already available as a string:
+Use `createFromContent()` if the serialized invoice document is already available as a string:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
-$xmlContent = file_get_contents(__DIR__ . '/01_SimpleInvoice.xml');
-$reader = InvoiceSuiteDocumentReader::createFromContent($xmlContent);
+$documentContent = file_get_contents(__DIR__ . '/01_SimpleInvoice.xml');
+$reader = InvoiceSuiteDocumentReader::createFromContent($documentContent);
 ```
 
-Both methods end up at the same internal workflow. The difference is only where the XML comes from.
+Both methods end up at the same internal workflow. The difference is only where the serialized document content comes from.
 
-In practice, `createFromFile()` is convenient for scripts, batch jobs, and tests. `createFromContent()` is usually the better choice in applications that already exchange XML through APIs, queues, database storage, or memory buffers.
+In practice, `createFromFile()` is convenient for scripts, batch jobs, and tests. `createFromContent()` is usually the better choice in applications that already exchange structured invoice content through APIs, queues, database storage, or memory buffers.
 
 Once the reader exists, you can inspect the detected provider if you need to:
 
@@ -80,7 +80,7 @@ Internally, the reader resolves the registered format providers and asks each pr
 This is why code such as the following works without you hardcoding the target syntax:
 
 ```php
-$reader = InvoiceSuiteDocumentReader::createFromContent($xmlContent);
+$reader = InvoiceSuiteDocumentReader::createFromContent($documentContent);
 ```
 
 That design has two practical benefits.
@@ -89,7 +89,7 @@ First, your application can accept different invoice formats through one entry p
 
 Second, you can write format-neutral reading code for the common data that InvoiceSuite exposes consistently, such as invoice number, dates, parties, taxes, and invoice lines.
 
-If no provider matches the XML, reader creation fails with an exception. Successful construction already means that InvoiceSuite could identify a matching provider for the document.
+If no provider matches the content, reader creation fails with an exception. Successful construction already means that InvoiceSuite could identify a matching provider for the document.
 
 # Reading header data
 
@@ -425,7 +425,7 @@ This is useful when you want to:
 
 - normalize multiple input formats into one application model
 - validate and enrich invoice data in your own service layer
-- pass invoice data around without tying your code to provider-specific XML models
+- pass invoice data around without tying your code to provider-specific serialized models
 - convert from one provider family to another later
 
 The reader can also be copied back into a builder of the same provider:
@@ -441,10 +441,10 @@ This is very practical when you want to:
 - read, modify, and re-export a document
 - use a reader as the starting point for corrective processing or transformation
 
-You can also access the original XML content that the reader was created from:
+You can also access the original document content that the reader was created from:
 
 ```php
-$originalXml = $reader->getOriginalDocumentContent();
+$originalDocumentContent = $reader->getOriginalDocumentContent();
 ```
 
 That is useful when you need to archive the exact original input alongside your parsed data.
@@ -484,7 +484,7 @@ This is particularly useful in import scenarios where you do not want to reject 
 
 Start simple. First read a few scalar fields such as number, date, currency, seller, buyer, and totals. Then add loops for the repeating structures you actually need.
 
-Prefer `createFromContent()` if your application already has XML in memory. This avoids unnecessary temporary files.
+Prefer `createFromContent()` if your application already has the document content in memory. This avoids unnecessary temporary files.
 
 Use the provider ID for diagnostics. Logging the detected provider is extremely helpful when you accept mixed invoice formats.
 

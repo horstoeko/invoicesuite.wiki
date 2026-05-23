@@ -318,7 +318,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the type of relationship for the XML attachment to "Data"_
+_Set the type of relationship for the invoice document attachment to "Data"_
 
 #### Signature
 
@@ -337,7 +337,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the type of relationship for the XML attachment to "Alternative"_
+_Set the type of relationship for the invoice document attachment to "Alternative"_
 
 #### Signature
 
@@ -356,7 +356,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the type of relationship for the XML attachment to "Source"_
+_Set the type of relationship for the invoice document attachment to "Source"_
 
 #### Signature
 

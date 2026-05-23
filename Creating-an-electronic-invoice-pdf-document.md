@@ -6,36 +6,36 @@
   - [Providers with PDF support](#providers-with-pdf-support)
   - [Providers without PDF support](#providers-without-pdf-support)
 - [Creating a PDF with an embedded invoice](#creating-a-pdf-with-an-embedded-invoice)
-  - [Build the invoice XML first](#build-the-invoice-xml-first)
+  - [Build the invoice document first](#build-the-invoice-document-first)
   - [Use an existing PDF as the visual invoice](#use-an-existing-pdf-as-the-visual-invoice)
   - [Combine both parts with `InvoiceSuitePdfDocumentBuilder`](#combine-both-parts-with-invoicesuitepdfdocumentbuilder)
-  - [Create the PDF directly from XML content](#create-the-pdf-directly-from-xml-content)
+  - [Create the PDF directly from serialized invoice content](#create-the-pdf-directly-from-serialized-invoice-content)
 - [Working with `InvoiceSuitePdfDocumentBuilder`](#working-with-invoicesuitepdfdocumentbuilder)
   - [Call order](#call-order)
   - [Factory methods](#factory-methods)
   - [Output methods](#output-methods)
   - [Creator metadata methods](#creator-metadata-methods)
-  - [Relationship methods for the invoice XML attachment](#relationship-methods-for-the-invoice-xml-attachment)
+  - [Relationship methods for the invoice document attachment](#relationship-methods-for-the-invoice-document-attachment)
   - [PDF/A conformance-level methods](#pdfa-conformance-level-methods)
   - [Methods for additional attachments](#methods-for-additional-attachments)
   - [Deterministic mode and metadata templates](#deterministic-mode-and-metadata-templates)
   - [Attachment pane visibility](#attachment-pane-visibility)
-- [Invoice XML attachment versus additional attachments](#invoice-xml-attachment-versus-additional-attachments)
-  - [The embedded invoice XML attachment](#the-embedded-invoice-xml-attachment)
+- [Invoice document attachment versus additional attachments](#invoice-document-attachment-versus-additional-attachments)
+  - [The embedded invoice document attachment](#the-embedded-invoice-document-attachment)
   - [Additional attachments in the same PDF](#additional-attachments-in-the-same-pdf)
 - [Reading an embedded invoice back from a PDF](#reading-an-embedded-invoice-back-from-a-pdf)
 - [Practical recommendations](#practical-recommendations)
 
 # Overview
 
-InvoiceSuite can create a PDF document that contains an embedded electronic invoice XML.
+InvoiceSuite can create a PDF document that contains an embedded machine-readable invoice document.
 
 This is useful when you want to combine:
 
 - a human-readable PDF invoice for people
-- a machine-readable XML invoice for systems
+- a machine-readable invoice document for systems
 
-into one hybrid document.
+into one hybrid document. At the structured document level, InvoiceSuite currently supports XML and JSON. The PDF-capable providers listed below currently use XML-based invoice attachments.
 
 In InvoiceSuite, this is handled by `InvoiceSuitePdfDocumentBuilder`.
 
@@ -92,7 +92,7 @@ If you need a hybrid PDF invoice, you therefore have to choose a PDF-capable pro
 
 # Creating a PDF with an embedded invoice
 
-## Build the invoice XML first
+## Build the invoice document first
 
 The first step is always the same as in normal invoice generation: create the electronic invoice document with `InvoiceSuiteDocumentBuilder`.
 
@@ -142,11 +142,11 @@ $documentBuilder->setDocumentSummation(
 );
 ```
 
-At this point you have a normal electronic invoice builder. The document is still just an XML invoice.
+At this point you have a normal electronic invoice builder. The document is still just structured invoice content; with the `zffxcomfort` provider used here, that content is XML.
 
 ## Use an existing PDF as the visual invoice
 
-The hybrid-PDF builder does **not** create the visible PDF layout itself. Instead, it takes an already existing PDF and embeds the machine-readable invoice XML into it.
+The hybrid-PDF builder does **not** create the visible PDF layout itself. Instead, it takes an already existing PDF and embeds the machine-readable invoice document into it.
 
 That PDF may come from:
 
@@ -180,39 +180,39 @@ A useful mental model is:
 
 ```text
 InvoiceSuiteDocumentBuilder
-    -> produces invoice XML
+    -> produces structured invoice content
 
 Existing PDF
     -> provides the human-readable visual invoice
 
 InvoiceSuitePdfDocumentBuilder
-    -> embeds the invoice XML into the existing PDF
+    -> embeds the invoice document into the existing PDF
     -> optionally adds more attachments
     -> writes the final hybrid PDF
 ```
 
-## Create the PDF directly from XML content
+## Create the PDF directly from serialized invoice content
 
-If you already have the invoice XML as a string, you do not need to keep the original document builder instance.
+If you already have the serialized invoice content as a string, you do not need to keep the original document builder instance.
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuitePdfDocumentBuilder;
 
-$xmlContent = $documentBuilder->getContent();
+$documentContent = $documentBuilder->getContent();
 
 $pdfBuilder = InvoiceSuitePdfDocumentBuilder::createFromDocumentContentAndPdfFile(
-    $xmlContent,
+    $documentContent,
     __DIR__ . '/invoice-layout.pdf'
 );
 
 $pdfBuilder->generatePdfDocumentAndSaveToFile(__DIR__ . '/invoice-with-xml.pdf');
 ```
 
-If both the XML and the PDF are already in memory as strings, you can use:
+If both the invoice document and the PDF are already in memory as strings, you can use:
 
 ```php
 $pdfBuilder = InvoiceSuitePdfDocumentBuilder::createFromDocumentContentAndPdfContent(
-    $xmlContent,
+    $documentContent,
     $pdfContent
 );
 ```
@@ -226,7 +226,7 @@ That is especially useful in service-oriented applications, queues, or HTTP APIs
 A reliable hybrid-PDF workflow usually follows this order:
 
 1. create and fill the `InvoiceSuiteDocumentBuilder`
-2. create the `InvoiceSuitePdfDocumentBuilder` from invoice XML and an existing PDF
+2. create the `InvoiceSuitePdfDocumentBuilder` from invoice document content and an existing PDF
 3. configure PDF-specific options such as creator metadata, invoice attachment relationship type, PDF/A conformance level, deterministic mode, additional attachments, or attachment pane visibility
 4. call `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`
 
@@ -243,13 +243,13 @@ The public factory methods are:
 
 These methods let you choose between two axes:
 
-- invoice source as a builder object or as XML content
+- invoice source as a builder object or as serialized document content
 - PDF source as a file path or as raw PDF content
 
 A practical rule is:
 
 - use the `DocumentBuilder` variants when you are still working with the builder object
-- use the `DocumentContent` variants when the XML has already been generated
+- use the `DocumentContent` variants when the serialized invoice document has already been generated
 - use the `PdfFile` variants for disk-based workflows
 - use the `PdfContent` variants for in-memory workflows
 
@@ -278,9 +278,9 @@ This is helpful when the final PDF was assembled by your own application and you
 $pdfBuilder->setAdditionalCreatorTool('My ERP System');
 ```
 
-## Relationship methods for the invoice XML attachment
+## Relationship methods for the invoice document attachment
 
-These methods apply **only to the embedded invoice XML itself**:
+These methods apply **only to the embedded invoice document itself**:
 
 - `getDocumentRelationshipType()`
 - `setDocumentRelationshipType(string $newDocumentRelationshipType)`
@@ -288,9 +288,9 @@ These methods apply **only to the embedded invoice XML itself**:
 - `setDocumentRelationshipTypeToAlternative()`
 - `setDocumentRelationshipTypeToSource()`
 
-They define how the invoice XML is related to the visible PDF.
+They define how the invoice document is related to the visible PDF.
 
-In most hybrid-invoice scenarios, `Alternative` is a good semantic fit because the visible PDF and the XML invoice represent the same business document in two forms.
+In most hybrid-invoice scenarios, `Alternative` is a good semantic fit because the visible PDF and the structured invoice document represent the same business document in two forms.
 
 Example:
 
@@ -332,11 +332,11 @@ $pdfBuilder->setPdfAConformanceLevel('U');
 
 Call these methods before the final output method, either `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`. The PDF/A conformance level is applied while the final PDF is generated.
 
-This setting affects the PDF/A conformance metadata of the generated PDF. It does not change the embedded invoice XML, the invoice attachment relationship type, or the list of additional attachments.
+This setting affects the PDF/A conformance metadata of the generated PDF. It does not change the embedded invoice document, the invoice attachment relationship type, or the list of additional attachments.
 
 ## Methods for additional attachments
 
-These methods are for optional files that you want to embed **in addition to** the invoice XML:
+These methods are for optional files that you want to embed **in addition to** the invoice document:
 
 - `getaddAdditionalDocument()`
 - `addAdditionalDocumentByRealFile(...)`
@@ -401,15 +401,15 @@ Example:
 $pdfBuilder->setAttachmentPaneVisibility(true);
 ```
 
-This does not change the invoice XML itself. It only affects the viewer presentation behavior.
+This does not change the invoice document itself. It only affects the viewer presentation behavior.
 
-# Invoice XML attachment versus additional attachments
+# Invoice document attachment versus additional attachments
 
 This distinction is very important.
 
-## The embedded invoice XML attachment
+## The embedded invoice document attachment
 
-The **invoice XML attachment** is the actual electronic invoice document. It is generated by `InvoiceSuiteDocumentBuilder` or passed in as XML content, and it is subject to provider-specific rules.
+The **invoice document attachment** is the actual electronic invoice document. It is generated by `InvoiceSuiteDocumentBuilder` or passed in as serialized document content, and it is subject to provider-specific rules. For the currently PDF-capable providers, this attachment is XML-based.
 
 Those rules include:
 
@@ -418,11 +418,11 @@ Those rules include:
 - which default attachment filename is used
 - which PDF constructor class is responsible for the final PDF assembly
 
-The relationship-type methods `setDocumentRelationshipType...()` apply only to this invoice XML attachment.
+The relationship-type methods `setDocumentRelationshipType...()` apply only to this invoice document attachment.
 
 ## Additional attachments in the same PDF
 
-**Additional attachments** are optional supporting files embedded into the same PDF alongside the invoice XML. They are not the invoice itself and they are not governed by the provider's invoice XML filename restrictions.
+**Additional attachments** are optional supporting files embedded into the same PDF alongside the invoice document. They are not the invoice itself and they are not governed by the provider's invoice attachment filename restrictions.
 
 Typical examples are:
 
@@ -441,7 +441,7 @@ When you add additional attachments, InvoiceSuite determines the MIME type from 
 
 This is an important semantic difference:
 
-- **invoice XML attachment** = the machine-readable invoice itself
+- **invoice document attachment** = the machine-readable invoice itself
 - **additional attachments** = supporting files carried by the same PDF package
 
 # Reading an embedded invoice back from a PDF
@@ -451,7 +451,7 @@ InvoiceSuite also provides `InvoiceSuitePdfDocumentReader` for the reverse direc
 That reader can be used to:
 
 - inspect a PDF for embedded invoice data
-- extract the XML invoice attachment
+- extract the invoice document attachment
 - detect the provider of the extracted invoice
 - access additional embedded documents
 
@@ -462,9 +462,9 @@ So the hybrid-PDF support in InvoiceSuite is not limited to writing. The library
 A few rules help a lot in real projects.
 
 - Choose a provider with PDF support from the beginning.
-- Treat the visible PDF and the invoice XML as two separate assets that are combined later.
-- Do not confuse the invoice XML attachment with optional additional attachments.
-- Use `Alternative` for the invoice relationship type when the PDF and XML are two representations of the same invoice.
+- Treat the visible PDF and the machine-readable invoice document as two separate assets that are combined later.
+- Do not confuse the invoice document attachment with optional additional attachments.
+- Use `Alternative` for the invoice relationship type when the PDF and the structured invoice document are two representations of the same invoice.
 - Use additional attachments deliberately and give them meaningful display names.
 - Prefer the `...Content...` factory methods in service and API workflows.
 - Use deterministic mode in tests when reproducibility matters.

@@ -57,7 +57,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Get the content as XML string_
+_Get the serialized document content as string_
 
 #### Signature
 
@@ -76,7 +76,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Save the XML content to a file_
+_Save the serialized document content to a file_
 
 #### Signature
 

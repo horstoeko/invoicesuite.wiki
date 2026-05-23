@@ -7,8 +7,8 @@
 
 ### Workflows
 
-- [Create XML invoice](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document)
-- [Read XML invoice](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document)
+- [Create invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document)
+- [Read invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document)
 - [Create PDF invoice](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document)
 - [Read PDF invoice](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document)
 - [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation)

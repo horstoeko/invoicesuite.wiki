@@ -116,7 +116,7 @@ Without `--output-json`, the command prints a table with these columns:
 | `Provider` | Provider unique ID. |
 | `Description` | Short provider description. |
 | `Version` | Provider version. |
-| `Content-Type` | Provider content type, for example XML. |
+| `Content-Type` | Provider content type, for example XML or JSON. |
 | `PDF` | Indicates whether PDF embedding support is available. |
 | `XSD` | Indicates whether XSD validation support is available. |
 
@@ -284,7 +284,7 @@ For PDF files, the JSON output additionally contains `documentAttachmentName`, `
 
 ## Examples
 
-Detect an XML invoice document:
+Detect a structured invoice document (XML example):
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:detect invoice.xml
@@ -753,7 +753,7 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:providers:list` helps inspect provider availability.
 - `invoicesuite:providers:make` creates the required provider, reader, and builder class scaffold for custom formats.
 - `invoicesuite:detect` checks which provider can read an XML, JSON, or PDF invoice document.
-- `invoicesuite:merge` creates a hybrid PDF invoice document from XML and a base PDF.
+- `invoicesuite:merge` creates a hybrid PDF invoice document from XML or JSON and a base PDF.
 - `invoicesuite:pdfattachmentsexport` exports invoice and additional attachments from a hybrid PDF invoice document.
 - `invoicesuite:validate` runs XSD and/or KoSIT validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
