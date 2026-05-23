@@ -60,6 +60,8 @@ $reader = InvoiceSuiteDocumentReader::createFromContent($documentContent);
 
 Both methods end up at the same internal workflow. The difference is only where the serialized document content comes from.
 
+The examples use `.xml` files because the bundled European examples are mainly XML-based. For a JSON-capable provider, the same entry points can be used with JSON serialized content.
+
 In practice, `createFromFile()` is convenient for scripts, batch jobs, and tests. `createFromContent()` is usually the better choice in applications that already exchange structured invoice content through APIs, queues, database storage, or memory buffers.
 
 Once the reader exists, you can inspect the detected provider if you need to:
@@ -433,7 +435,7 @@ The reader can also be copied back into a builder of the same provider:
 
 ```php
 $builder = $reader->copyToBuilder();
-$xmlContent = $builder->getContent();
+$documentContent = $builder->getContent();
 ```
 
 This is very practical when you want to:

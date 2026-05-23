@@ -218,7 +218,7 @@ A minimal example looks like this:
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
-$reader = InvoiceSuiteDocumentReader::createFromContent($xmlContent);
+$reader = InvoiceSuiteDocumentReader::createFromContent($serializedInvoiceContent);
 ```
 
 Internally, the library performs these steps:
@@ -229,7 +229,7 @@ Internally, the library performs these steps:
 4. create the concrete reader class for that provider
 5. deserialize the content into the provider-specific root object
 
-The caller does not need to know in advance whether the content is CII, UBL, ZUGFeRD / Factur-X, Peppol, or FatturaPA.
+The caller does not need to know in advance whether the serialized content is CII, UBL, ZUGFeRD / Factur-X, Peppol, FatturaPA, or another supported provider format.
 
 ## Building a document
 
@@ -309,7 +309,7 @@ Reading into a DTO can look like this:
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
-$reader = InvoiceSuiteDocumentReader::createFromContent($xmlContent);
+$reader = InvoiceSuiteDocumentReader::createFromContent($serializedInvoiceContent);
 
 $dto = null;
 $reader->convertToDTO($dto);

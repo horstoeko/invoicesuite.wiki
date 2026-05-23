@@ -120,9 +120,9 @@ if ($validator->hasErrorMessagesInMessageBag()) {
 }
 ```
 
-## Validators work on XML, not on PDF as such
+## Validators work on XML content, not on PDF containers
 
-Both validators check XML content. If you work with a hybrid PDF invoice, extract the invoice XML first and validate that XML.
+Both validators check XML content. They are intentionally not generic validators for every possible structured invoice content type. If you work with a hybrid PDF invoice, extract the invoice XML first and validate that XML.
 
 A practical pattern looks like this:
 

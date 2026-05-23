@@ -132,6 +132,8 @@ Use this table when you need to choose a provider by capability rather than by f
 
 `Document create/read` means support through `InvoiceSuiteDocumentBuilder` and `InvoiceSuiteDocumentReader`. `PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read structured invoice content even when it does not support PDF integration.
 
+Keep the layers separate when reading this table: CII, UBL, FatturaPA XML, and JSON are structured invoice content formats. PDF support is an additional container workflow on top of that content and is currently only available for the listed PDF-capable providers.
+
 # Choosing the right provider
 
 A good selection process is:

@@ -53,6 +53,8 @@ $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
 $reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
 ```
 
+The example filename is XML because the bundled European examples mainly use XML-based providers. The same document-reader entry point can also be used with JSON-based providers when the selected or detected provider supports JSON.
+
 For hybrid PDF invoices, the corresponding entry points are:
 
 ```php

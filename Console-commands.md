@@ -279,7 +279,7 @@ For PDF input, additional information is shown:
 | `Attachment name` | Filename of an additional attachment. |
 | `Attachment type` | MIME type of an additional attachment. |
 
-With `--output-json`, the XML and JSON result contains `id`, `description`, and `error`.
+With `--output-json`, the JSON output for structured invoice content contains `id`, `description`, and `error`.
 
 For PDF files, the JSON output additionally contains `documentAttachmentName`, `documentAttachmentMimeType`, `noOfAdditionalAttachments`, and `additionalAttachments`.
 
@@ -335,7 +335,7 @@ The target file must not already exist unless `--force` is used.
 
 ## Examples
 
-Embed an XML or JSON invoice document into a base PDF:
+Embed a structured invoice document into a base PDF:
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:merge invoice.xml invoice-base.pdf invoice-final.pdf
@@ -755,8 +755,8 @@ The console commands are thin command-line entry points around the same core API
 
 - `invoicesuite:providers:list` helps inspect provider availability.
 - `invoicesuite:providers:make` creates the required provider, reader, and builder class scaffold for custom formats.
-- `invoicesuite:detect` checks which provider can read an XML, JSON, or PDF invoice document.
-- `invoicesuite:merge` creates a hybrid PDF invoice document from XML or JSON and a base PDF.
+- `invoicesuite:detect` checks which provider can read a structured invoice document or hybrid PDF invoice document.
+- `invoicesuite:merge` creates a hybrid PDF invoice document from structured invoice content and a base PDF.
 - `invoicesuite:pdfattachmentsexport` exports invoice and additional attachments from a hybrid PDF invoice document.
 - `invoicesuite:validate` runs XSD and/or KoSIT validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.

@@ -87,7 +87,7 @@ That is why configuration should always be understood in two layers:
 - `getPercentDecimals()` / `setPercentDecimals(int $decimals)`
 - `getMeasureDecimals()` / `setMeasureDecimals(int $decimals)`
 
-These methods are used to control the decimal precision for different kinds of numeric values when supported providers generate XML.
+These methods are used to control the decimal precision for different kinds of numeric values when supported providers serialize structured invoice content.
 
 A typical setup looks like this:
 
@@ -141,7 +141,7 @@ That avoids localized formatting such as `1.234,56`, which would be inappropriat
 
 ## Special decimal-place mappings
 
-Some serialized fields need a different precision than the general amount precision. For XML-based providers, these mappings are usually expressed as node paths. This is why `InvoiceSuiteSettings` supports path-specific mappings:
+Some serialized fields need a different precision than the general amount precision. For XML-based providers, these mappings are usually expressed as node paths. For JSON-based custom providers, the exact meaning depends on the serializer setup used by that provider. This is why `InvoiceSuiteSettings` supports path-specific mappings:
 
 - `getSpecialDecimalPlacesMaps()`
 - `getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces)`

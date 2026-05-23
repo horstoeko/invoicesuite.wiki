@@ -17,6 +17,8 @@ This page collects common problems that can occur when creating, reading, valida
 
 Use it as a practical first stop when an example works differently than expected or when a document cannot be created, detected, embedded, extracted, or validated.
 
+In this page, **structured invoice content** means the machine-readable invoice payload, for example XML or JSON. A **PDF invoice document** means a PDF container that may embed such structured invoice content as an attachment.
+
 # Provider selection and detection
 
 When creating an invoice, provider selection is explicit. Use a provider constant from `InvoiceSuiteBuiltInProviders` or a known provider unique ID such as `zffxcomfort`, `xrechnungcii`, or `xrechnungublinvoice`.
