@@ -3,6 +3,7 @@
 
 - [Overview](#overview)
 - [Start with these pages](#start-with-these-pages)
+- [How to read generated class pages](#how-to-read-generated-class-pages)
 - [Format provider classes](#format-provider-classes)
   - [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
   - [XRechnung providers](#xrechnung-providers)
@@ -30,6 +31,13 @@ These are the most important public entry classes for day-to-day work:
 - [InvoiceSuiteDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteDocumentReader)
 - [InvoiceSuitePdfDocumentBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentBuilder)
 - [InvoiceSuitePdfDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentReader)
+
+
+# How to read generated class pages
+
+The class reference pages are generated from the public API. They are useful when you need method names, parameters, return types, or a quick summary.
+
+Some provider-specific builder and reader classes are intentionally thin adapter classes. If such a class page lists no own public methods, normal application code should still use the central `InvoiceSuiteDocumentBuilder` or `InvoiceSuiteDocumentReader` entry point and select the required provider by unique ID. The actual behavior is inherited from the shared implementation path for the corresponding syntax family.
 
 # Format provider classes
 

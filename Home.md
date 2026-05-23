@@ -5,6 +5,7 @@
 - [Start here](#start-here)
 - [Core concepts](#core-concepts)
 - [Common workflows](#common-workflows)
+- [Troubleshooting](#troubleshooting)
 - [Reference pages](#reference-pages)
 - [Advanced topics](#advanced-topics)
 
@@ -68,6 +69,10 @@ Use these pages when you want to solve a concrete task:
 - [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation)
 - [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization)
 - [Configuration](https://github.com/horstoeko/invoicesuite/wiki/Configuration)
+
+# Troubleshooting
+
+Use the [Troubleshooting](https://github.com/horstoeko/invoicesuite/wiki/Troubleshooting) page when provider detection, PDF embedding, PDF extraction, validation, configuration, or migration behaves differently than expected.
 
 # Reference pages
 

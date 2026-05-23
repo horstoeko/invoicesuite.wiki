@@ -11,6 +11,7 @@
   - [Combine both parts with `InvoiceSuitePdfDocumentBuilder`](#combine-both-parts-with-invoicesuitepdfdocumentbuilder)
   - [Create the PDF directly from XML content](#create-the-pdf-directly-from-xml-content)
 - [Working with `InvoiceSuitePdfDocumentBuilder`](#working-with-invoicesuitepdfdocumentbuilder)
+  - [Call order](#call-order)
   - [Factory methods](#factory-methods)
   - [Output methods](#output-methods)
   - [Creator metadata methods](#creator-metadata-methods)
@@ -219,6 +220,17 @@ $pdfBuilder = InvoiceSuitePdfDocumentBuilder::createFromDocumentContentAndPdfCon
 That is especially useful in service-oriented applications, queues, or HTTP APIs where documents are not primarily handled as files on disk.
 
 # Working with `InvoiceSuitePdfDocumentBuilder`
+
+## Call order
+
+A reliable hybrid-PDF workflow usually follows this order:
+
+1. create and fill the `InvoiceSuiteDocumentBuilder`
+2. create the `InvoiceSuitePdfDocumentBuilder` from invoice XML and an existing PDF
+3. configure PDF-specific options such as creator metadata, invoice attachment relationship type, PDF/A conformance level, deterministic mode, additional attachments, or attachment pane visibility
+4. call `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`
+
+All PDF-specific configuration methods must be called before one of the final output methods. The builder writes these values while the final PDF is generated.
 
 ## Factory methods
 

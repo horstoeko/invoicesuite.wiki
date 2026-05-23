@@ -8,6 +8,7 @@
   - [XRechnung providers](#xrechnung-providers)
   - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
   - [FatturaPA provider](#fatturapa-provider)
+- [Capability overview](#capability-overview)
 - [Choosing the right provider](#choosing-the-right-provider)
 - [Related examples](#related-examples)
 
@@ -107,6 +108,26 @@ The bundled FatturaPA provider is represented by this unique ID:
 | `InvoiceSuiteBuiltInProviders::FATTURA_PA` | `fatturapa` | FatturaPA XML | Invoice | `0.1.0-alpha` | no | yes |
 
 This provider has its own XML structure and should not be treated as a ZUGFeRD, XRechnung, or Peppol variant.
+
+# Capability overview
+
+Use this table when you need to choose a provider by capability rather than by format name.
+
+| Provider unique ID | Format family | Syntax | Document type | XML create/read | PDF create/read | XSD validation | Typical validation path |
+|:--|:--|:--|:--|:--:|:--:|:--:|:--|
+| `zffxminimum` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
+| `zffxbasicwl` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
+| `zffxbasic` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
+| `zffxcomfort` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
+| `zffxextended` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
+| `xrechnungcii` | XRechnung | CII | Invoice | yes | yes | yes | XSD plus KoSIT for XRechnung scenarios |
+| `xrechnungublinvoice` | XRechnung | UBL | Invoice | yes | no | yes | XSD plus KoSIT for XRechnung scenarios |
+| `xrechnungublcreditnote` | XRechnung | UBL | Credit note | yes | no | yes | XSD plus KoSIT for XRechnung scenarios |
+| `peppol30invoice` | Peppol BIS Billing 3.0 | UBL | Invoice | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `peppol30creditnote` | Peppol BIS Billing 3.0 | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `fatturapa` | FatturaPA | FatturaPA XML | Invoice | yes | no | yes | XSD and target-platform checks |
+
+`PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read XML even when it does not support PDF integration.
 
 # Choosing the right provider
 

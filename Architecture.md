@@ -19,7 +19,7 @@
 - [Current format families](#current-format-families)
 - [Supporting layers](#supporting-layers)
 - [Why the architecture is structured this way](#why-the-architecture-is-structured-this-way)
-- [Class Diagramm](#class-diagramm)
+- [Class diagram](#class-diagram)
 
 # Overview
 
@@ -409,6 +409,6 @@ The provider-based design makes that possible.
 
 In short, InvoiceSuite is not just a collection of invoice models. It is a deliberately structured processing platform for multiple electronic invoice syntaxes and profiles.
 
-# Class Diagramm
+# Class diagram
 
-![Class Diagramm](ClassDependencies.png)
+![Class diagram](ClassDependencies.png)

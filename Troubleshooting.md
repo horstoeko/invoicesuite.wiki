@@ -1,0 +1,117 @@
+<!-- omit in toc -->
+# Table of Contents
+
+- [Overview](#overview)
+- [Provider selection and detection](#provider-selection-and-detection)
+- [PDF creation](#pdf-creation)
+- [PDF reading](#pdf-reading)
+- [Validation](#validation)
+- [Configuration and serialization](#configuration-and-serialization)
+- [Legacy migration](#legacy-migration)
+- [Debugging checklist](#debugging-checklist)
+
+# Overview
+
+This page collects common problems that can occur when creating, reading, validating, or migrating electronic invoice workflows with InvoiceSuite.
+
+Use it as a practical first stop when an example works differently than expected or when a document cannot be created, detected, embedded, extracted, or validated.
+
+# Provider selection and detection
+
+When creating an invoice, provider selection is explicit. Use a provider constant from `InvoiceSuiteBuiltInProviders` or a known provider unique ID such as `zffxcomfort`, `xrechnungcii`, or `xrechnungublinvoice`.
+
+When reading an invoice, provider detection is content-based. If detection fails, check these points first:
+
+- Is the input really the XML invoice content and not a PDF container?
+- Is the XML complete and not truncated?
+- Does the XML syntax match one of the supported provider families?
+- Are you using the XML reader for XML content and the PDF reader for hybrid PDF content?
+
+For XML files, use `InvoiceSuiteDocumentReader`. For hybrid PDFs with embedded invoice XML, use `InvoiceSuitePdfDocumentReader`.
+
+# PDF creation
+
+Hybrid PDF creation requires two separate assets:
+
+- the electronic invoice XML, usually created by `InvoiceSuiteDocumentBuilder`
+- an existing human-readable PDF layout
+
+The PDF builder does not design the visible invoice layout. It embeds the machine-readable XML invoice into an existing PDF.
+
+If PDF creation fails or the output does not contain the expected invoice attachment, check these points:
+
+- Did you choose a provider with PDF support?
+- Did you pass a valid PDF file or valid PDF content?
+- Did you create or pass valid invoice XML before creating the PDF builder?
+- Did you call relationship, PDF/A, metadata, deterministic-mode, and attachment methods before `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`?
+- Are additional attachments being confused with the invoice XML attachment?
+
+The invoice XML attachment is the electronic invoice itself. Additional attachments are only supporting documents carried by the same PDF.
+
+# PDF reading
+
+PDF reading is provider-dependent. A PDF may contain attachments, but InvoiceSuite can only treat one of them as the invoice document when the matching provider supports PDF integration.
+
+If a hybrid PDF cannot be read, check these points:
+
+- Does the PDF actually contain an embedded XML invoice attachment?
+- Does the attachment filename match a filename accepted by the provider?
+- Is the embedded XML compatible with a supported provider?
+- Are you trying to read a UBL provider from a PDF even though only the CII-based PDF providers currently support PDF integration?
+
+After creating an `InvoiceSuitePdfDocumentReader`, continue with the underlying `InvoiceSuiteDocumentReader` returned by `getDocumentReader()`.
+
+# Validation
+
+InvoiceSuite validation operates on XML invoice content. It does not validate the visual PDF layer itself. For a hybrid PDF, extract or read the embedded XML first and validate that XML.
+
+For XSD validation, check that the provider exposes schema support and that the XML belongs to the expected syntax family.
+
+For local KoSIT validation, check these points:
+
+- Java is installed and executable from the PHP process.
+- The configured base directory is writable.
+- Downloaded KoSIT artifacts are available locally.
+- The selected validation scenario matches the document type and syntax.
+
+For remote KoSIT validation, check host, port, URL path, TLS setup, firewall rules, and whether the remote service is reachable from the PHP runtime.
+
+# Configuration and serialization
+
+`InvoiceSuiteSettings` affects serialization, numeric formatting, and related behavior where the selected provider uses these settings. Not every setting has visible effects in every workflow.
+
+If a setting appears to have no effect, check these points:
+
+- Is the setting applied before the document is generated?
+- Does the selected provider use this setting?
+- Are you inspecting newly generated output rather than an old file?
+- Is serializer cache data involved in the current runtime environment?
+
+When in doubt, create a small isolated example that generates fresh XML into a new file and compare only that output.
+
+# Legacy migration
+
+The legacy compatibility layer helps projects move from `horstoeko/zugferd` to `horstoeko/invoicesuite`, but both packages should not be treated as two independent stacks inside the same project.
+
+If migration fails, check these points:
+
+- Is `horstoeko/invoicesuite` installed instead of the old package?
+- Does Composer report a package conflict with `horstoeko/zugferd`?
+- Are old class names used intentionally through the compatibility layer?
+- Is new code already using the native InvoiceSuite entry points where possible?
+
+A good migration path is to keep old code working first, then gradually move new or changed parts to the native InvoiceSuite APIs.
+
+# Debugging checklist
+
+For support cases, collect these details before digging deeper:
+
+- provider unique ID
+- XML or PDF workflow
+- create or read direction
+- exact exception message
+- whether validation is XSD, local KoSIT, or remote KoSIT
+- PHP version and enabled extensions
+- whether the failing file is freshly generated or comes from an external system
+
+A small reproducible script based on one of the examples is usually the fastest way to isolate the problem.

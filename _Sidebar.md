@@ -14,6 +14,7 @@
 - [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation)
 - [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization)
 - [Configuration](https://github.com/horstoeko/invoicesuite/wiki/Configuration)
+- [Troubleshooting](https://github.com/horstoeko/invoicesuite/wiki/Troubleshooting)
 
 ### Reference
 
