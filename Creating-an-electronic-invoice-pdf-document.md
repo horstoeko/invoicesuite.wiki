@@ -286,6 +286,8 @@ Example:
 $pdfBuilder->setDocumentRelationshipTypeToAlternative();
 ```
 
+Call these methods before the final output method, either `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`. The relationship type is written while the final PDF is generated.
+
 ## PDF/A conformance-level methods
 
 These methods control the PDF/A conformance level written to the final PDF metadata:
@@ -315,6 +317,8 @@ When the value is already known dynamically, you can set it directly:
 ```php
 $pdfBuilder->setPdfAConformanceLevel('U');
 ```
+
+Call these methods before the final output method, either `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`. The PDF/A conformance level is applied while the final PDF is generated.
 
 This setting affects the PDF/A conformance metadata of the generated PDF. It does not change the embedded invoice XML, the invoice attachment relationship type, or the list of additional attachments.
 
