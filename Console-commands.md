@@ -15,6 +15,7 @@
 - [`invoicesuite:cache:clear`](#invoicesuitecacheclear)
 - [`invoicesuite:cache:rebuild`](#invoicesuitecacherebuild)
 - [Summary](#summary)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -761,3 +762,10 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:cache:rebuild` clears and rebuilds InvoiceSuite class finder cache files.
 
 For application code, the PHP API remains the primary integration point. The console commands are useful for manual checks, automation, CI jobs, and development workflows around the supported providers and document formats.
+
+# Related documentation
+
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) explains the provider IDs listed by `invoicesuite:providers:list`.
+- [Implementing a custom provider](https://github.com/horstoeko/invoicesuite/wiki/Implementing-a-custom-provider) expands on `invoicesuite:providers:make` and class-finder cache behavior.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains the validator concepts behind `invoicesuite:validate`.
+- [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization) explains the rendering concepts behind `invoicesuite:visualize`.

@@ -12,6 +12,7 @@
 - [Optional XSD validation support](#optional-xsd-validation-support)
 - [Optional PDF embedding support](#optional-pdf-embedding-support)
 - [Summary](#summary)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -582,3 +583,10 @@ Once discovery works, the provider defines the rest:
 - whether PDF embedding is available
 
 If you want a practical blueprint, `InvoiceSuiteZfFxComfortProvider` and its related reader and builder classes are a very good place to start. They show the expected structure clearly and demonstrate how InvoiceSuite wires format detection, document reading, document building, optional XSD validation, and optional PDF embedding together.
+
+# Related documentation
+
+- [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture) explains the provider, reader, and builder model behind custom formats.
+- [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands) documents the `invoicesuite:providers:make`, cache, and detection commands used while developing providers.
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) is useful when comparing custom provider capabilities with built-in providers.
+- [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview) links to generated references for existing providers, readers, and builders.

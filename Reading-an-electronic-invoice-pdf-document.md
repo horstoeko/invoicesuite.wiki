@@ -10,6 +10,7 @@
 - [Accessing additional PDF attachments](#accessing-additional-pdf-attachments)
 - [Converting the embedded invoice for further processing](#converting-the-embedded-invoice-for-further-processing)
 - [Practical advice](#practical-advice)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -332,3 +333,10 @@ Do not ignore the additional attachments. In many business scenarios they contai
 Store the raw invoice attachment if auditability matters. Even if you also convert the invoice into DTOs or internal entities, keeping the original attachment content is often useful.
 
 Use the same reading helpers for direct document and PDF workflows. Once you have `$documentReader = $pdfReader->getDocumentReader()`, you can reuse the same header, party, tax, and line-reading code that you use for `InvoiceSuiteDocumentReader`.
+
+# Related documentation
+
+- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) explains how hybrid PDF invoices are created.
+- [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) explains the document reader that is used after extracting the embedded invoice.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains how to validate extracted invoice content.
+- [Class-InvoiceSuitePdfDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentReader) contains the generated method reference for the PDF reader.

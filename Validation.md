@@ -8,6 +8,7 @@
 - [Working with validation results](#working-with-validation-results)
 - [Practical examples](#practical-examples)
 - [Recommendations](#recommendations)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -617,3 +618,10 @@ Especially with KoSIT validation, `disableCleanup()` is extremely helpful while 
 ## Remember that validator support depends on the input and, in the XSD case, on provider support
 
 The XSD validator only works meaningfully when a provider can supply a valid XSD file. The KoSIT validator works on XML input and uses its configured validation toolchain and scenarios, which in the default setup are aimed at XRechnung.
+
+# Related documentation
+
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) shows where validation usually fits after document generation.
+- [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) shows where validation usually fits in import workflows.
+- [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explains how to extract the embedded invoice before XML-focused validation.
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) summarizes provider-level validation support.

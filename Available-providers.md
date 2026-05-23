@@ -11,6 +11,7 @@
 - [Capability overview](#capability-overview)
 - [Choosing the right provider](#choosing-the-right-provider)
 - [Related examples](#related-examples)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -158,3 +159,10 @@ The following examples show provider selection in practice:
 - [`12_BuildXRechnungUblInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/12_BuildXRechnungUblInvoice.php) for XRechnung UBL Invoice
 - [`13_BuildXRechnungUblCreditNote.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/13_BuildXRechnungUblCreditNote.php) for XRechnung UBL CreditNote
 - [`16_ListProviders.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/16_ListProviders.php) for listing the registered providers and selected capabilities
+
+# Related documentation
+
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) shows how provider IDs are used when building invoices.
+- [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) explains provider detection while importing invoice content.
+- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) and [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explain provider-dependent PDF support.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains provider-dependent XSD and KoSIT validation behavior.

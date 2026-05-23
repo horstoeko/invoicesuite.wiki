@@ -21,6 +21,7 @@
   - [Example for unit prices with more decimals](#example-for-unit-prices-with-more-decimals)
   - [Example for serializer cache configuration](#example-for-serializer-cache-configuration)
 - [What `InvoiceSuiteSettings` does not do](#what-invoicesuitesettings-does-not-do)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -378,3 +379,9 @@ A few expectations should be avoided.
 - replace provider-specific business rules or validation rules
 
 It is best understood as a **central settings class for selected technical behaviors**, not as a universal policy engine for the whole library.
+
+# Related documentation
+
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) shows where settings should be applied before document generation.
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) helps you check whether a provider supports the workflow you are configuring.
+- [Troubleshooting](https://github.com/horstoeko/invoicesuite/wiki/Troubleshooting) contains checks for settings that appear to have no effect.

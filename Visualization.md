@@ -24,6 +24,7 @@
   - [Example 4: render in Laravel with a Blade view](#example-4-render-in-laravel-with-a-blade-view)
 - [When to use visualization and when not to](#when-to-use-visualization-and-when-not-to)
 - [Summary](#summary)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -584,7 +585,7 @@ If your goal is:
 - provider-specific PDF attachment rules
 - additional attached files inside the PDF
 
-then the correct entry point is `InvoiceSuitePdfDocumentBuilder`, not `InvoiceSuiteVisualizer`.
+then the correct entry point is `InvoiceSuitePdfDocumentBuilder`, not `InvoiceSuiteVisualizer`; see [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document).
 
 # Summary
 
@@ -599,3 +600,9 @@ The central ideas are:
 - output can be generated as HTML or as PDF via mPDF
 
 For simple use cases, the built-in default template is enough to get started quickly. For real applications, the most common next step is to create a custom file-based or framework-based template and keep using the same reader API inside that template.
+
+# Related documentation
+
+- [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) explains the reader API used internally by the visualizer.
+- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) explains hybrid PDF creation, which is separate from visual rendering.
+- [Examples](https://github.com/horstoeko/invoicesuite/wiki/Examples) lists visualizer examples, including default and custom-template rendering.

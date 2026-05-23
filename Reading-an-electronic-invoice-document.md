@@ -12,12 +12,13 @@
 - [Converting the document to a DTO or builder](#converting-the-document-to-a-dto-or-builder)
 - [Working with the message bag](#working-with-the-message-bag)
 - [Practical advice](#practical-advice)
+- [Related documentation](#related-documentation)
 
 # Overview
 
 `InvoiceSuiteDocumentReader` is the main entry point for reading an electronic invoice from structured invoice content such as XML or JSON.
 
-It gives you a uniform API for documents that may internally belong to different provider families such as:
+It gives you a uniform API for documents that may internally belong to different provider families such as those listed on [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers):
 
 - ZUGFeRD / Factur-X
 - XRechnung CII
@@ -495,3 +496,10 @@ Convert to DTO when you want a format-neutral business model. Stay with the dire
 Check the message bag in automated imports. It helps you detect non-fatal issues without losing the whole document.
 
 Finally, keep your own helper methods small and focused. For example, one method can read the header, one can read the seller, one can read the buyer, and one can iterate invoice lines. That gives you clean code while still taking full advantage of the rich reader API.
+
+# Related documentation
+
+- [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explains the PDF container workflow before handing embedded content to `InvoiceSuiteDocumentReader`.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) shows how to validate document content after reading or before import.
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) explains the matching builder workflow.
+- [Class-InvoiceSuiteDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteDocumentReader) contains the generated method reference for the document reader.

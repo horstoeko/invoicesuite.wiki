@@ -17,6 +17,7 @@
 - [How to read the BT annotations in the Factur-X / ZUGFeRD builder](#how-to-read-the-bt-annotations-in-the-factur-x--zugferd-builder)
 - [Which workflow should you use](#which-workflow-should-you-use)
 - [Practical recommendations](#practical-recommendations)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -67,7 +68,7 @@ In the provided example, this means:
 - syntax family: **Factur-X / ZUGFeRD**
 - profile: **COMFORT**
 
-Other providers are selected in the same way:
+Other providers are selected in the same way. The [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) page lists the built-in provider IDs and their capabilities:
 
 ```php
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
@@ -106,7 +107,7 @@ The example follows the usual header order:
 - document currency
 - optional tax currency
 
-For Factur-X / ZUGFeRD, the builder docblocks expose the corresponding BT references. The most important ones here are:
+For Factur-X / ZUGFeRD, the builder docblocks expose the corresponding BT references. The broader mapping is collected in the [BT rule overview](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview). The most important ones here are:
 
 - `setDocumentNo()` → **BT-1**
 - `setDocumentType()` → **BT-3**
@@ -525,4 +526,11 @@ A few practical habits make invoice creation easier.
 - Treat the document summation as a critical consistency block.
 - For Factur-X / ZUGFeRD, use the BT annotations in the builder docblocks as your semantic guide.
 - Prefer the DTO approach when your application already works with structured business objects.
-- Save and validate the generated document in development so profile or consistency issues become visible early.
+- Save and [validate](https://github.com/horstoeko/invoicesuite/wiki/Validation) the generated document in development so profile or consistency issues become visible early.
+
+# Related documentation
+
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) helps you choose the right provider before building a document.
+- [BT rule overview](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview) maps business terms to builder methods for Factur-X / ZUGFeRD-oriented workflows.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains how to check generated document content.
+- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) continues from structured invoice content to a hybrid PDF invoice.

@@ -28,6 +28,7 @@
   - [Strategy 3: full migration to native InvoiceSuite APIs](#strategy-3-full-migration-to-native-invoicesuite-apis)
 - [Important limitations](#important-limitations)
 - [Summary](#summary)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -688,3 +689,9 @@ The key facts are:
 So the recommended mental model is simple:
 
 **Use the legacy layer when you need compatibility. Use the native InvoiceSuite API when you want the full new architecture.**
+
+# Related documentation
+
+- [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture) explains the native InvoiceSuite model that the legacy layer delegates to.
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document), [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document), and [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) are the main native workflows to migrate toward.
+- [Troubleshooting](https://github.com/horstoeko/invoicesuite/wiki/Troubleshooting) includes migration checks for projects moving away from `horstoeko/zugferd`.

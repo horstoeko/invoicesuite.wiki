@@ -25,6 +25,7 @@
   - [Additional attachments in the same PDF](#additional-attachments-in-the-same-pdf)
 - [Reading an embedded invoice back from a PDF](#reading-an-embedded-invoice-back-from-a-pdf)
 - [Practical recommendations](#practical-recommendations)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -468,3 +469,10 @@ A few rules help a lot in real projects.
 - Use additional attachments deliberately and give them meaningful display names.
 - Prefer the `...Content...` factory methods in service and API workflows.
 - Use deterministic mode in tests when reproducibility matters.
+
+# Related documentation
+
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) explains the builder workflow that produces the embedded invoice document.
+- [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) covers the reverse workflow for extracting and reading embedded invoice data.
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) shows which providers support PDF creation and PDF reading.
+- [Class-InvoiceSuitePdfDocumentBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentBuilder) contains the generated method reference for the PDF builder.

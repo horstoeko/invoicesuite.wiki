@@ -9,6 +9,7 @@
 - [Configuration and serialization](#configuration-and-serialization)
 - [Legacy migration](#legacy-migration)
 - [Debugging checklist](#debugging-checklist)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -115,3 +116,10 @@ For support cases, collect these details before digging deeper:
 - whether the failing file is freshly generated or comes from an external system
 
 A small reproducible script based on one of the examples is usually the fastest way to isolate the problem.
+
+# Related documentation
+
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) is the first place to check provider IDs and capabilities.
+- [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) and [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explain the PDF-specific workflows referenced here.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains XSD and KoSIT behavior in more detail.
+- [Legacy support](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support) gives migration context for projects coming from `horstoeko/zugferd`.

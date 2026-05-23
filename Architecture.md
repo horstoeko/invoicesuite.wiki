@@ -20,6 +20,7 @@
 - [Supporting layers](#supporting-layers)
 - [Why the architecture is structured this way](#why-the-architecture-is-structured-this-way)
 - [Class diagram](#class-diagram)
+- [Related documentation](#related-documentation)
 
 # Overview
 
@@ -377,21 +378,24 @@ One important architectural insight is that XRechnung is represented in two tech
 On top of the core provider-reader-builder architecture, the library contains several supporting layers.
 
 - **PDF layer**
-  - `InvoiceSuitePdfDocumentBuilder`
-  - `InvoiceSuitePdfDocumentReader`
-  - used for hybrid PDF invoices with embedded invoice document attachments, usually XML for the currently PDF-capable providers
+  - [`InvoiceSuitePdfDocumentBuilder`](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentBuilder)
+  - [`InvoiceSuitePdfDocumentReader`](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentReader)
+  - used for [hybrid PDF invoices](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) with embedded invoice document attachments, usually XML for the currently PDF-capable providers
 
 - **Validation layer**
   - schema validation through XSD-based validators
   - rule-based validation through the KoSIT validator
+  - explained in the [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) guide
 
 - **Visualization layer**
   - `InvoiceSuiteVisualizer`
   - renders human-readable output such as HTML or PDF views
+  - explained in the [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization) guide
 
 - **Legacy compatibility layer**
   - especially under `src/compat/zugferd`
   - helps migrate older code to the newer architecture
+  - explained in the [Legacy support](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support) guide
 
 These layers are intentionally built around the same provider concept instead of bypassing it.
 
@@ -412,3 +416,10 @@ In short, InvoiceSuite is not just a collection of invoice models. It is a delib
 # Class diagram
 
 ![Class diagram](ClassDependencies.png)
+
+# Related documentation
+
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) explains the built-in provider IDs and their capabilities.
+- [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview) links the architecture to the generated class reference.
+- [Implementing a custom provider](https://github.com/horstoeko/invoicesuite/wiki/Implementing-a-custom-provider) shows how the provider concept is extended in your own code.
+- [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) and [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) show the main builder and reader workflows.
