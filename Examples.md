@@ -14,9 +14,9 @@ The `examples` directory contains small, executable PHP scripts that show the mo
 
 The examples are intentionally focused on real entry points of the library:
 
-- `InvoiceSuiteDocumentBuilder` for creating electronic invoice XML documents
-- `InvoiceSuiteDocumentReader` for reading electronic invoice XML documents
-- `InvoiceSuitePdfDocumentBuilder` for creating hybrid PDF invoices with embedded XML
+- `InvoiceSuiteDocumentBuilder` for creating structured electronic invoice documents
+- `InvoiceSuiteDocumentReader` for reading structured electronic invoice documents
+- `InvoiceSuitePdfDocumentBuilder` for creating hybrid PDF invoices with an embedded invoice document
 - `InvoiceSuitePdfDocumentReader` for reading hybrid PDF invoices and their attachments
 - `InvoiceSuiteVisualizer` for rendering invoice data as HTML or PDF
 - `InvoiceSuiteXsdDocumentValidator` and `InvoiceSuiteKositDocumentValidator` for validation
@@ -28,7 +28,7 @@ Several examples reuse source files from `tests/assets`. This keeps the scripts 
 
 A practical learning order is:
 
-1. Start with [`01_BuildInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/01_BuildInvoice.php) to see basic XML generation.
+1. Start with [`01_BuildInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/01_BuildInvoice.php) to see basic invoice document generation. This example writes XML because it uses a Factur-X / ZUGFeRD provider.
 2. Continue with [`02_ReadInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/02_ReadInvoice.php) to understand the reader API.
 3. Look at [`03_BuildPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/03_BuildPdfInvoice.php) if you need hybrid PDF invoices.
 4. Use [`06_ValidatorXsd.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/06_ValidatorXsd.php) and the KoSIT examples when validation becomes relevant.
@@ -60,7 +60,7 @@ php examples/06_ValidatorXsd.php
 
 A few examples require additional runtime capabilities:
 
-- XML-related examples require the PHP DOM/libxml extension.
+- XML-based examples and validation examples require the PHP DOM/libxml extension.
 - PDF-related examples require the dependencies used by the PDF builder, reader, or visualizer.
 - Local KoSIT validation requires Java and downloads the KoSIT validator artifacts into the configured base directory.
 - Remote KoSIT validation requires a running KoSIT validator service.
@@ -72,15 +72,15 @@ A few examples require additional runtime capabilities:
 | [`00_ExampleHelpers.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/00_ExampleHelpers.php) | Shared helper functions used by other example files. This file is not meant as a standalone workflow example. | Console output helpers and shared rendering/validation helper functions. |
 | [`01_BuildInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/01_BuildInvoice.php) | Creates a Factur-X / ZUGFeRD COMFORT invoice by calling the builder methods directly. | `examples/01_SimpleInvoice.xml` |
 | [`01_BuildInvoiceFromDTO.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/01_BuildInvoiceFromDTO.php) | Creates a Factur-X / ZUGFeRD COMFORT invoice from a DTO graph. | `examples/01_SimpleInvoice_2.xml` |
-| [`02_ReadInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/02_ReadInvoice.php) | Reads an existing XML invoice document with `InvoiceSuiteDocumentReader`. | Console output with the read invoice data. |
-| [`03_BuildPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/03_BuildPdfInvoice.php) | Creates a hybrid PDF invoice by embedding an electronic invoice XML document into an existing PDF file. | `examples/03_Invoice.pdf` |
-| [`04_ReadPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/04_ReadPdfInvoice.php) | Reads a hybrid PDF invoice and accesses the embedded electronic invoice document through the reader API. | Console output with the invoice data read from the embedded XML. |
-| [`05_Visualizer.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/05_Visualizer.php) | Renders an electronic invoice XML document with the built-in default visualizer template. | `examples/05_Invoice.html`, `examples/05_Invoice.pdf` |
+| [`02_ReadInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/02_ReadInvoice.php) | Reads an existing structured invoice document with `InvoiceSuiteDocumentReader`. The bundled input file is XML. | Console output with the read invoice data. |
+| [`03_BuildPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/03_BuildPdfInvoice.php) | Creates a hybrid PDF invoice by embedding an electronic invoice document into an existing PDF file. | `examples/03_Invoice.pdf` |
+| [`04_ReadPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/04_ReadPdfInvoice.php) | Reads a hybrid PDF invoice and accesses the embedded electronic invoice document through the reader API. | Console output with the invoice data read from the embedded invoice document. |
+| [`05_Visualizer.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/05_Visualizer.php) | Renders an electronic invoice document with the built-in default visualizer template. | `examples/05_Invoice.html`, `examples/05_Invoice.pdf` |
 | [`06_ValidatorXsd.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/06_ValidatorXsd.php) | Validates an electronic invoice XML document against the XSD schema configured by the detected provider. | Console output with provider, XSD file, status, and validation messages. |
 | [`07_ValidationKosit_Local.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/07_ValidationKosit_Local.php) | Validates an electronic invoice XML document with the KoSIT validator in local mode. | Console output with KoSIT validation result and message bag entries. |
 | [`07_ValidationKosit_Remote.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/07_ValidationKosit_Remote.php) | Validates an electronic invoice XML document through a KoSIT validator running in remote daemon mode. | Console output with remote URL, validation result, and message bag entries. |
-| [`08_ReadPdfInvoiceAttachments.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/08_ReadPdfInvoiceAttachments.php) | Reads the invoice XML attachment and additional attachments from a hybrid PDF invoice. | `examples/08_factur-x.xml`, `examples/08_Attachment_*.*` |
-| [`09_ReadModifyBuildInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/09_ReadModifyBuildInvoice.php) | Reads an XML invoice, copies it to a builder, changes selected values, and writes it again. | `examples/09_ModifiedInvoice.xml` |
+| [`08_ReadPdfInvoiceAttachments.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/08_ReadPdfInvoiceAttachments.php) | Reads the embedded invoice document attachment and additional attachments from a hybrid PDF invoice. | `examples/08_factur-x.xml`, `examples/08_Attachment_*.*` |
+| [`09_ReadModifyBuildInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/09_ReadModifyBuildInvoice.php) | Reads an invoice document, copies it to a builder, changes selected values, and writes it again. The bundled example uses XML. | `examples/09_ModifiedInvoice.xml` |
 | [`10_BuildAndReadInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/10_BuildAndReadInvoice.php) | Builds an invoice and immediately reads the generated content again through `copyToReader()`. | `examples/10_BuiltInvoice.xml` and console output from the generated reader. |
 | [`11_BuildXRechnungCiiInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/11_BuildXRechnungCiiInvoice.php) | Creates an XRechnung invoice in CII syntax by selecting the XRechnung CII provider explicitly. | `examples/11_XRechnungCiiInvoice.xml` |
 | [`12_BuildXRechnungUblInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/12_BuildXRechnungUblInvoice.php) | Creates an XRechnung invoice in UBL Invoice syntax by selecting the UBL invoice provider explicitly. | `examples/12_XRechnungUblInvoice.xml` |
@@ -89,7 +89,7 @@ A few examples require additional runtime capabilities:
 | [`15_VisualizerCustomTemplate.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/15_VisualizerCustomTemplate.php) | Renders an invoice with a small custom visualizer template file. | `examples/15_CustomTemplate.tmpl`, `examples/15_CustomTemplateInvoice.html`, `examples/15_CustomTemplateInvoice.pdf` |
 | [`16_ListProviders.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/16_ListProviders.php) | Lists the registered document format providers and selected provider capabilities. | Console output with provider IDs, descriptions, PDF support, and XSD support. |
 | [`17_Settings.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/17_Settings.php) | Configures global `InvoiceSuiteSettings` before creating an invoice document. | `examples/17_SettingsInvoice.xml` and console output with active settings. |
-| [`18_BuildVisualizedPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/18_BuildVisualizedPdfInvoice.php) | Builds an electronic invoice document, renders it as a visual PDF, and embeds the invoice XML into that PDF. | `examples/18_Invoice.xml`, `examples/18_VisualInvoice.pdf`, `examples/18_HybridInvoice.pdf`, and console output |
+| [`18_BuildVisualizedPdfInvoice.php`](https://github.com/horstoeko/invoicesuite/blob/master/examples/18_BuildVisualizedPdfInvoice.php) | Builds an electronic invoice document, renders it as a visual PDF, and embeds the structured invoice document into that PDF. | `examples/18_Invoice.xml`, `examples/18_VisualInvoice.pdf`, `examples/18_HybridInvoice.pdf`, and console output |
 
 # Generated and local working files
 

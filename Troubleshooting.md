@@ -66,7 +66,7 @@ After creating an `InvoiceSuitePdfDocumentReader`, continue with the underlying 
 
 InvoiceSuite validation operates on structured invoice content. It does not validate the visual PDF layer itself. For a hybrid PDF, extract or read the embedded invoice document first and validate that structured content.
 
-For XSD validation, check that the provider exposes schema support and that the document belongs to the expected syntax family.
+For XSD validation, check that the provider exposes schema support and that the document belongs to the expected syntax family. XSD and KoSIT are XML-oriented checks; JSON-based formats need their own validation strategy.
 
 For local KoSIT validation, check these points:
 
@@ -108,6 +108,7 @@ A good migration path is to keep old code working first, then gradually move new
 For support cases, collect these details before digging deeper:
 
 - provider unique ID
+- content type of the failing input, for example XML, JSON, or PDF
 - document or PDF workflow
 - create or read direction
 - exact exception message

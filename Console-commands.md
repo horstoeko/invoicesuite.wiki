@@ -458,6 +458,8 @@ vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attach
 
 Validates an XML invoice document with XSD validation, KoSIT validation, or both.
 
+This command is intentionally XML-focused because XSD and KoSIT validation operate on XML documents. For JSON-based custom formats, use a format-specific validation path outside this command unless the provider exposes a compatible XML validation workflow.
+
 The command returns a successful exit code only when all selected validators finish without error messages. If at least one selected validator reports errors, the command returns a failure exit code.
 
 ## Usage
