@@ -15,6 +15,7 @@
   - [Output methods](#output-methods)
   - [Creator metadata methods](#creator-metadata-methods)
   - [Relationship methods for the invoice XML attachment](#relationship-methods-for-the-invoice-xml-attachment)
+  - [PDF/A conformance-level methods](#pdfa-conformance-level-methods)
   - [Methods for additional attachments](#methods-for-additional-attachments)
   - [Deterministic mode and metadata templates](#deterministic-mode-and-metadata-templates)
   - [Attachment pane visibility](#attachment-pane-visibility)
@@ -284,6 +285,38 @@ Example:
 ```php
 $pdfBuilder->setDocumentRelationshipTypeToAlternative();
 ```
+
+## PDF/A conformance-level methods
+
+These methods control the PDF/A conformance level written to the final PDF metadata:
+
+- `getPdfAConformanceLevel()`
+- `setPdfAConformanceLevel(string $newPdfAConformanceLevel)`
+- `setPdfAConformanceLevelToAccessible()`
+- `setPdfAConformanceLevelToBasic()`
+- `setPdfAConformanceLevelToUnicode()`
+
+The supported values are:
+
+- `A` for Accessible
+- `B` for Basic
+- `U` for Unicode
+
+By default, the PDF/A conformance level is `B`. If an unsupported value is passed to `setPdfAConformanceLevel(...)`, the implementation normalizes it back to `B`.
+
+For most applications, the named convenience methods are the clearest option:
+
+```php
+$pdfBuilder->setPdfAConformanceLevelToBasic();
+```
+
+When the value is already known dynamically, you can set it directly:
+
+```php
+$pdfBuilder->setPdfAConformanceLevel('U');
+```
+
+This setting affects the PDF/A conformance metadata of the generated PDF. It does not change the embedded invoice XML, the invoice attachment relationship type, or the list of additional attachments.
 
 ## Methods for additional attachments
 
