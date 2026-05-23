@@ -22,31 +22,31 @@ When creating an invoice, provider selection is explicit. Use a provider constan
 
 When reading an invoice, provider detection is content-based. If detection fails, check these points first:
 
-- Is the input really the XML invoice content and not a PDF container?
-- Is the XML complete and not truncated?
-- Does the XML syntax match one of the supported provider families?
-- Are you using the XML reader for XML content and the PDF reader for hybrid PDF content?
+- Is the input really the structured invoice content and not a PDF container?
+- Is the structured invoice content complete and not truncated?
+- Does the document syntax match one of the supported provider families?
+- Are you using the document reader for structured invoice content and the PDF reader for hybrid PDF content?
 
-For XML files, use `InvoiceSuiteDocumentReader`. For hybrid PDFs with embedded invoice XML, use `InvoiceSuitePdfDocumentReader`.
+For standalone structured invoice files, use `InvoiceSuiteDocumentReader`. For hybrid PDFs with an embedded structured invoice document, use `InvoiceSuitePdfDocumentReader`.
 
 # PDF creation
 
 Hybrid PDF creation requires two separate assets:
 
-- the electronic invoice XML, usually created by `InvoiceSuiteDocumentBuilder`
+- the structured invoice document, usually created by `InvoiceSuiteDocumentBuilder`
 - an existing human-readable PDF layout
 
-The PDF builder does not design the visible invoice layout. It embeds the machine-readable XML invoice into an existing PDF.
+The PDF builder does not design the visible invoice layout. It embeds the machine-readable invoice content into an existing PDF.
 
 If PDF creation fails or the output does not contain the expected invoice attachment, check these points:
 
 - Did you choose a provider with PDF support?
 - Did you pass a valid PDF file or valid PDF content?
-- Did you create or pass valid invoice XML before creating the PDF builder?
+- Did you create or pass valid structured invoice content before creating the PDF builder?
 - Did you call relationship, PDF/A, metadata, deterministic-mode, and attachment methods before `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`?
-- Are additional attachments being confused with the invoice XML attachment?
+- Are additional attachments being confused with the structured invoice attachment?
 
-The invoice XML attachment is the electronic invoice itself. Additional attachments are only supporting documents carried by the same PDF.
+The structured invoice attachment is the electronic invoice itself. Additional attachments are only supporting documents carried by the same PDF.
 
 # PDF reading
 
@@ -54,18 +54,18 @@ PDF reading is provider-dependent. A PDF may contain attachments, but InvoiceSui
 
 If a hybrid PDF cannot be read, check these points:
 
-- Does the PDF actually contain an embedded XML invoice attachment?
+- Does the PDF actually contain an embedded structured invoice attachment?
 - Does the attachment filename match a filename accepted by the provider?
-- Is the embedded XML compatible with a supported provider?
+- Is the embedded invoice content compatible with a supported provider?
 - Are you trying to read a UBL provider from a PDF even though only the CII-based PDF providers currently support PDF integration?
 
 After creating an `InvoiceSuitePdfDocumentReader`, continue with the underlying `InvoiceSuiteDocumentReader` returned by `getDocumentReader()`.
 
 # Validation
 
-InvoiceSuite validation operates on XML invoice content. It does not validate the visual PDF layer itself. For a hybrid PDF, extract or read the embedded XML first and validate that XML.
+InvoiceSuite validation operates on structured invoice content. It does not validate the visual PDF layer itself. For a hybrid PDF, extract or read the embedded invoice document first and validate that structured content.
 
-For XSD validation, check that the provider exposes schema support and that the XML belongs to the expected syntax family.
+For XSD validation, check that the provider exposes schema support and that the document belongs to the expected syntax family.
 
 For local KoSIT validation, check these points:
 
@@ -87,7 +87,7 @@ If a setting appears to have no effect, check these points:
 - Are you inspecting newly generated output rather than an old file?
 - Is serializer cache data involved in the current runtime environment?
 
-When in doubt, create a small isolated example that generates fresh XML into a new file and compare only that output.
+When in doubt, create a small isolated example that generates fresh structured invoice content into a new file and compare only that output.
 
 # Legacy migration
 
@@ -107,7 +107,7 @@ A good migration path is to keep old code working first, then gradually move new
 For support cases, collect these details before digging deeper:
 
 - provider unique ID
-- XML or PDF workflow
+- document or PDF workflow
 - create or read direction
 - exact exception message
 - whether validation is XSD, local KoSIT, or remote KoSIT
