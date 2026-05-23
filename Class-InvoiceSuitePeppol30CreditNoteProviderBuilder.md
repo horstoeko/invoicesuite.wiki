@@ -11,11 +11,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function initDocumentRootObject(): void
+public function initDocumentRootObject(): static
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __static__
 
 ### setContextParameter
 

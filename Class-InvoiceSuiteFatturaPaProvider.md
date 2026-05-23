@@ -68,11 +68,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getVersion(): void
+public function getVersion(): z4kn4fein\SemVer\Version
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __z4kn4fein\SemVer\Version__
 
 ### getParameters
 

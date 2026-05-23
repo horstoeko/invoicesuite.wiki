@@ -11,11 +11,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getUniqueId(): void
+public function getUniqueId(): string
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getContentType
 
@@ -26,11 +30,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getContentType(): void
+public function getContentType(): horstoeko\invoicesuite\utils\InvoiceSuiteContentType
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __horstoeko\invoicesuite\utils\InvoiceSuiteContentType__
 
 ### getDescription
 
@@ -41,11 +49,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getDescription(): void
+public function getDescription(): string
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getVersion
 
@@ -56,11 +68,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getVersion(): void
+public function getVersion(): z4kn4fein\SemVer\Version
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __z4kn4fein\SemVer\Version__
 
 ### getParameters
 
@@ -71,11 +87,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getParameters(): void
+public function getParameters(): array
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getSerializerMetadataDirectories
 
@@ -86,11 +106,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getSerializerMetadataDirectories(): void
+public function getSerializerMetadataDirectories(): array
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getSerializerHandlers
 
@@ -101,11 +125,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getSerializerHandlers(): void
+public function getSerializerHandlers(): array
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getSerializerListeners
 
@@ -116,11 +144,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getSerializerListeners(): void
+public function getSerializerListeners(): array
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getSerializerSubscribers
 
@@ -131,11 +163,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getSerializerSubscribers(): void
+public function getSerializerSubscribers(): array
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getSerializerGroups
 
@@ -146,11 +182,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getSerializerGroups(): void
+public function getSerializerGroups(): array
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __array__
 
 ### getSerializedContentMatchesScheme
 
@@ -161,7 +201,7 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getSerializedContentMatchesScheme(string $serializedContent): void
+public function getSerializedContentMatchesScheme(string $serializedContent): bool
 {
 }
 
@@ -172,6 +212,10 @@ public function getSerializedContentMatchesScheme(string $serializedContent): vo
 | :------ | :------ | :-----: | :------
 | serializedContent | string | :x: |
 
+#### Returns
+
+Returns a value of type __bool__
+
 ### getRootClassName
 
 #### Summary
@@ -181,11 +225,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getRootClassName(): void
+public function getRootClassName(): string
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getReaderClassName
 
@@ -196,11 +244,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getReaderClassName(): void
+public function getReaderClassName(): string
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getBuilderClassName
 
@@ -211,11 +263,15 @@ _{@inheritDoc}_
 #### Signature
 
 ```php
-public function getBuilderClassName(): void
+public function getBuilderClassName(): string
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __string__
 
 ### getPdfAllowedAttachmentFilenames
 

@@ -116,6 +116,56 @@ public static function createFromDocumentContentAndPdfContent(
 
 Returns a value of type __static__
 
+### createFromDocumentFileAndPdfFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Create the PDF builder from a document file and a PDF file_
+
+#### Signature
+
+```php
+public static function createFromDocumentFileAndPdfFile(string $fromDocumentFile, string $fromPdfFile): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| fromDocumentFile | string | :x: |
+| fromPdfFile | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### createFromDocumentFileAndPdfContent <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Create the PDF builder from a document file and a PDF content_
+
+#### Signature
+
+```php
+public static function createFromDocumentFileAndPdfContent(string $fromDocumentFile, string $fromPdfContent): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| fromDocumentFile | string | :x: |
+| fromPdfContent | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
 ### generatePdfDocumentAndGetContent
 
 #### Summary
@@ -312,6 +362,106 @@ _Set the type of relationship for the XML attachment to "Source"_
 
 ```php
 public function setDocumentRelationshipTypeToSource(): static
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __static__
+
+### getPdfAConformanceLevel
+
+#### Summary
+
+_Returns the PDF/A Conformance Level. This will return "A", "B" or "U"_
+
+#### Signature
+
+```php
+public function getPdfAConformanceLevel(): string
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __string__
+
+### setPdfAConformanceLevel
+
+#### Summary
+
+_Set the PDF/A Conformance Level. Valid values are "A", "B" and "U"._
+
+#### Signature
+
+```php
+public function setPdfAConformanceLevel(string $newPdfAConformanceLevel): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPdfAConformanceLevel | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setPdfAConformanceLevelToAccessible
+
+#### Summary
+
+_Set the PDF/A Conformane Level to "Accessible" (A)_
+
+#### Signature
+
+```php
+public function setPdfAConformanceLevelToAccessible(): static
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __static__
+
+### setPdfAConformanceLevelToBasic
+
+#### Summary
+
+_Set the PDF/A Conformane Level to "Basic" (B)_
+
+#### Signature
+
+```php
+public function setPdfAConformanceLevelToBasic(): static
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __static__
+
+### setPdfAConformanceLevelToUnicode
+
+#### Summary
+
+_Set the PDF/A Conformane Level to "Unicode" (U)_
+
+#### Signature
+
+```php
+public function setPdfAConformanceLevelToUnicode(): static
 {
 }
 
