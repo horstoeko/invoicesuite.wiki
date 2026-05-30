@@ -2,59 +2,109 @@
 # Table of Contents
 
 - [Overview](#overview)
-- [What a custom format must provide](#what-a-custom-format-must-provide)
-- [How InvoiceSuite finds a custom provider](#how-invoicesuite-finds-a-custom-provider)
-- [The InvoiceSuiteClassFinder cache](#the-invoicesuiteclassfinder-cache)
-- [Step 1: Decide what the format is responsible for](#step-1-decide-what-the-format-is-responsible-for)
-- [Step 2: Create a provider scaffold](#step-2-create-a-provider-scaffold)
-- [Step 3: Implement the provider class](#step-3-implement-the-provider-class)
-- [Step 4: Implement the root model and serializer setup](#step-4-implement-the-root-model-and-serializer-setup)
-- [Step 5: Implement the reader](#step-5-implement-the-reader)
-- [Step 6: Implement the builder](#step-6-implement-the-builder)
-- [Step 7: Use method tracing consistently](#step-7-use-method-tracing-consistently)
-- [Step 8: Use the MessageBag correctly](#step-8-use-the-messagebag-correctly)
-- [Step 9: Understand the traits used by custom formats](#step-9-understand-the-traits-used-by-custom-formats)
-- [Step 10: Add optional XSD validation support](#step-10-add-optional-xsd-validation-support)
-- [Step 11: Add optional PDF embedding support](#step-11-add-optional-pdf-embedding-support)
-- [Step 12: Rebuild discovery and verify the provider](#step-12-rebuild-discovery-and-verify-the-provider)
-- [Implementation checklist](#implementation-checklist)
-- [Summary](#summary)
+- [The mental model](#the-mental-model)
+- [What belongs where](#what-belongs-where)
+- [Before writing code](#before-writing-code)
+- [A practical folder layout](#a-practical-folder-layout)
+- [Step 1: Make the classes autoloadable](#step-1-make-the-classes-autoloadable)
+- [Step 2: Start with the provider scaffold](#step-2-start-with-the-provider-scaffold)
+- [Step 3: Implement the provider deliberately](#step-3-implement-the-provider-deliberately)
+- [Step 4: Design the model tree and serializer setup together](#step-4-design-the-model-tree-and-serializer-setup-together)
+- [Step 5: Implement the reader as a stable read API](#step-5-implement-the-reader-as-a-stable-read-api)
+- [Step 6: Implement the builder as a stable write API](#step-6-implement-the-builder-as-a-stable-write-api)
+- [Step 7: Use tracing where it helps](#step-7-use-tracing-where-it-helps)
+- [Step 8: Use the MessageBag for diagnostics, not for control flow](#step-8-use-the-messagebag-for-diagnostics-not-for-control-flow)
+- [Step 9: Use traits with restraint](#step-9-use-traits-with-restraint)
+- [Step 10: Add XSD support only when the provider really has a schema](#step-10-add-xsd-support-only-when-the-provider-really-has-a-schema)
+- [Step 11: Add PDF support only when the provider can build a valid hybrid PDF](#step-11-add-pdf-support-only-when-the-provider-can-build-a-valid-hybrid-pdf)
+- [Step 12: Rebuild discovery and test the provider from the outside](#step-12-rebuild-discovery-and-test-the-provider-from-the-outside)
+- [A realistic implementation order](#a-realistic-implementation-order)
+- [Review checklist](#review-checklist)
 - [Related documentation](#related-documentation)
 
 # Overview
 
-This guide explains how to implement a custom document format for InvoiceSuite.
+This guide explains how to add a new document format to InvoiceSuite.
 
-A custom format is not just a single class. It is a small set of classes that work together:
+A custom format is not implemented by one large class. It is a small format package built around three central classes:
 
 - a provider derived from `InvoiceSuiteAbstractDocumentFormatProvider`
 - a reader derived from `InvoiceSuiteAbstractDocumentFormatReader`
 - a builder derived from `InvoiceSuiteAbstractDocumentFormatBuilder`
-- a root model and related model classes
-- serializer configuration for the format-specific object tree
-- optionally XSD validation support
-- optionally hybrid PDF support
 
-The provider is the central entry point. It defines the format, the reader, the builder, the serializer setup, detection rules, validation support, and PDF support.
+Around those three classes you normally also need a root model, child model classes, serializer metadata or annotations, and sometimes a serializer handler. XSD validation and PDF embedding are optional. They should only be declared when the format really supports them.
 
-The reader and builder then work with the format-specific root model:
+The most important rule is simple: keep the provider boring and precise. It should describe the format. The reader should read. The builder should write. The model should represent the serialized structure. When those boundaries stay clean, the format remains maintainable.
 
-- the reader turns serialized content into a root object and exposes read methods
-- the builder creates a root object, fills it, and serializes it back to XML or another supported content type
+# The mental model
 
-The built-in `InvoiceSuiteZfFxComfortProvider`, `InvoiceSuiteZfFxProviderReader`, and `InvoiceSuiteZfFxProviderBuilder` are good reference implementations because they show the expected structure clearly.
+InvoiceSuite works with a provider-based architecture.
 
-# What a custom format must provide
+The public classes such as `InvoiceSuiteDocumentReader` and `InvoiceSuiteDocumentBuilder` are facade classes. They do not know every invoice syntax in detail. Instead, they resolve a provider and forward the actual format-specific work to the reader or builder owned by that provider.
 
-A minimal custom format needs these three classes:
+The flow for reading looks like this:
 
-```text
-InvoiceSuiteMyFormatProvider.php
-InvoiceSuiteMyFormatProviderReader.php
-InvoiceSuiteMyFormatProviderBuilder.php
-```
+1. Application code passes serialized content to `InvoiceSuiteDocumentReader::createFromContent()`.
+2. InvoiceSuite resolves all available providers.
+3. Each provider is asked whether the content can belong to it.
+4. The matching provider creates its format-specific reader.
+5. The reader deserializes the content into the provider's root model.
+6. Application code calls neutral read methods such as `getDocumentNo()`.
 
-A practical folder layout can look like this:
+The flow for building is similar, but starts with the provider ID:
+
+1. Application code calls `InvoiceSuiteDocumentBuilder::createByProviderUniqueId()`.
+2. InvoiceSuite resolves the provider with this unique ID.
+3. The provider creates its format-specific builder.
+4. The builder creates and initializes the provider's root model.
+5. Application code calls neutral write methods such as `setDocumentNo()`.
+6. `getContent()` serializes the root model with the serializer setup defined by the provider.
+
+That is why a provider is more than a label. It is the contract between the public API and the format-specific implementation.
+
+# What belongs where
+
+A custom implementation becomes much easier to review when every part has a narrow job.
+
+| Part | Responsibility | Should not do |
+| --- | --- | --- |
+| Provider | Format identity, content type, detection, root class, reader class, builder class, serializer setup, parameters, optional XSD/PDF capability. | Business-level reading or writing. |
+| Reader | Read values from the deserialized root object and expose them through the neutral reader API. | Guess the provider, rebuild serializer setup, change format rules. |
+| Builder | Fill the root object and serialize it through the base class. | Detect incoming content, validate whole documents as a side effect. |
+| Root model and child models | Represent the serialized document structure. | Hide business logic in model setters. |
+| Serializer handler | Bridge format-specific scalar or value-object serialization that cannot be mapped cleanly with normal annotations. | Become a place for general reader or builder logic. |
+| MessageBag | Collect diagnostics, trace entries and non-fatal findings. | Replace exceptions or the document model. |
+| Traits | Share focused, reusable behavior. | Become a dumping ground for unrelated helper methods. |
+
+A good sign is that a new developer can open the provider and understand the format's identity without reading hundreds of builder methods.
+
+# Before writing code
+
+Before touching PHP files, decide what the new format actually is. This sounds obvious, but it prevents most later cleanup work.
+
+Answer these questions first:
+
+- Is the serialized document XML or JSON?
+- What is the stable root element or root structure?
+- Which value identifies the profile or variant?
+- Does the format have one profile or several profiles?
+- Can several provider classes share one reader and one builder?
+- Which values are fixed provider parameters?
+- Which values must be supplied by application code through builder methods?
+- Which read methods are expected by the neutral reader API?
+- Can the format be validated by XSD?
+- Can the format be embedded into a PDF document?
+- Are serializer annotations enough, or is a custom handler needed?
+
+For formats with several closely related profiles, prefer several small provider classes that share the same reader and builder when the XML structure is the same. ZUGFeRD / Factur-X providers are a useful reference for that pattern: the provider changes profile parameters, while the reader and builder can stay shared.
+
+Do not create separate reader and builder classes just because there are several profile names. Create separate reader and builder classes only when the structure or behavior really differs.
+
+# A practical folder layout
+
+A custom format can live in the library itself or in a separate Composer package. The important part is that Composer can autoload the provider class.
+
+A practical layout looks like this:
 
 ```text
 src/
@@ -65,78 +115,64 @@ src/
         InvoiceSuiteMyFormatProviderReader.php
         InvoiceSuiteMyFormatProviderBuilder.php
         InvoiceSuiteMyFormatSerializerHandler.php
+        InvoiceSuiteMyFormatChecksProfiles.php
         models/
-          MyFormatDocument.php
-          ...
-        metadata/
-          ...
+          main/
+            MyFormatInvoice.php
+            MyFormatInvoiceType.php
+          basic/
+            AmountType.php
+            IdentifierType.php
+            TextType.php
         xsd/
           myformat.xsd
 ```
 
-The exact model and metadata layout depends on the format. The important point is that the provider, reader, builder, model tree, and serializer setup must describe the same document structure.
+This is only an example. The exact layout depends on the format. Keep related classes close together, but do not force everything into one directory if the format has many model classes.
 
-Do not duplicate responsibilities:
+A naming convention that works well in InvoiceSuite is:
 
-- format identity belongs into the provider
-- content detection belongs into the provider
-- serializer wiring belongs into the provider
-- root-object initialization belongs into the builder
-- read access belongs into the reader
-- write access belongs into the builder
-- non-fatal diagnostics belong into the MessageBag
-- tracing belongs around reader and builder methods, not into the model classes
+- `InvoiceSuiteMyFormatProvider` for the provider
+- `InvoiceSuiteMyFormatProviderReader` for the reader
+- `InvoiceSuiteMyFormatProviderBuilder` for the builder
+- `InvoiceSuiteMyFormatSerializerHandler` for serializer-specific value conversion
+- `InvoiceSuiteMyFormatChecksProfiles` for profile checks that are shared by reader and builder
 
-# How InvoiceSuite finds a custom provider
+The names should explain the purpose. Avoid names such as `Helper`, `Manager`, or `Processor` unless the class really has a narrow and obvious job.
 
-InvoiceSuite uses `InvoiceSuiteClassFinder` to search for classes that extend `InvoiceSuiteAbstractDocumentFormatProvider`.
+# Step 1: Make the classes autoloadable
 
-The discovery process is conceptually simple:
+InvoiceSuite discovers providers through Composer's registered class maps. `InvoiceSuiteClassFinder` looks for classes that are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
 
-1. Composer must know the class through autoloading.
-2. `InvoiceSuiteClassFinder` reads the registered Composer class maps.
-3. It checks which classes are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
-4. These provider classes become available to the reader and builder facade classes.
+That has two practical consequences:
 
-A custom provider must therefore satisfy all of these points:
+1. The provider must be autoloadable.
+2. The provider must be instantiable without constructor arguments.
 
-- the provider class must be autoloadable through Composer
-- the provider class must extend `InvoiceSuiteAbstractDocumentFormatProvider`
-- the provider must return a reader class derived from `InvoiceSuiteAbstractDocumentFormatReader`
-- the provider must return a builder class derived from `InvoiceSuiteAbstractDocumentFormatBuilder`
+The discovery code creates providers with `new $className()`. A provider constructor with required parameters will therefore break discovery. Put stable configuration into `getParameters()` instead of constructor arguments.
 
-Strictly speaking, provider auto-detection looks for subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`. In practice, the provider is only usable if the referenced reader and builder classes also derive from the correct abstract base classes. Otherwise discovery may succeed, but actual reading or building will fail when InvoiceSuite tries to instantiate the reader or builder.
-
-## Why `composer dump-autoload` matters
-
-`InvoiceSuiteClassFinder` can only find classes that Composer already knows about.
-
-After adding a provider, reader, builder, model class, serializer handler, or changing PSR-4 mappings, refresh Composer autoloading:
+After adding or renaming classes, run:
 
 ```bash
 composer dump-autoload
 ```
 
-For optimized autoloading, use:
+For optimized class maps, use:
 
 ```bash
 composer dump-autoload -o
 ```
 
-If Composer does not know your class yet, InvoiceSuite cannot discover it.
+If the provider does not appear, first check Composer autoloading. A perfectly written provider cannot be discovered when Composer does not know the class.
 
-This is the most common reason why a new custom provider is not found even though the PHP file already exists in the project.
+`InvoiceSuiteClassFinder` also caches subclass lookups. Clearing the cache after autoload changes avoids confusing old results:
 
-# The InvoiceSuiteClassFinder cache
+```bash
+vendor/bin/invoicesuite invoicesuite:cache:clear
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
 
-`InvoiceSuiteClassFinder` keeps an in-memory cache for subclass lookups and also writes cache files under InvoiceSuite's internal cache directory.
-
-That is useful for performance, but it also means this practical rule matters:
-
-- when you add or rename provider classes, refresh Composer autoloading
-- when autoloading is refreshed, the provider discovery cache should be cleared as well
-
-A project can wire this into `composer.json`:
+A project can also wire cache clearing into Composer:
 
 ```json
 "scripts": {
@@ -146,57 +182,11 @@ A project can wire this into `composer.json`:
 }
 ```
 
-With that hook in place, this command refreshes Composer autoloading and clears the InvoiceSuite class finder cache:
+Then `composer dump-autoload` also clears the InvoiceSuite class finder cache.
 
-```bash
-composer dump-autoload
-```
+# Step 2: Start with the provider scaffold
 
-To rebuild the provider discovery cache explicitly, use:
-
-```bash
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
-```
-
-To check the discovered providers, use:
-
-```bash
-vendor/bin/invoicesuite invoicesuite:providers:list
-```
-
-# Step 1: Decide what the format is responsible for
-
-Before writing code, define the boundaries of the custom format.
-
-Important questions are:
-
-- Is the format XML, JSON, or another supported content type?
-- What is the root model class?
-- How can a document be recognized reliably?
-- Which serializer groups are needed?
-- Are custom JMS serializer handlers needed?
-- Are serializer listeners or subscribers needed?
-- Is there an XSD schema?
-- Can the format be embedded into a PDF document?
-- Which methods should be exposed on the builder?
-- Which methods should be exposed on the reader?
-
-This avoids a common design problem: moving format rules into random reader or builder methods. Stable format rules should usually live in the provider, because the provider describes the format.
-
-Good examples of provider-level rules are:
-
-- a customization ID
-- a profile ID
-- a guideline context parameter
-- default PDF attachment filenames
-- allowed PDF attachment filenames
-- XMP profile values
-- schema file paths
-- serializer groups
-
-# Step 2: Create a provider scaffold
-
-InvoiceSuite contains a console command that can create the first provider, reader, and builder files for a custom format:
+InvoiceSuite provides a command for generating the first provider, reader and builder files:
 
 ```bash
 vendor/bin/invoicesuite invoicesuite:providers:make \
@@ -207,61 +197,25 @@ vendor/bin/invoicesuite invoicesuite:providers:make \
     --description='My custom invoice format'
 ```
 
-The command writes three files into the target directory:
+The command creates:
 
-- `InvoiceSuiteMyFormatProvider.php`
-- `InvoiceSuiteMyFormatProviderReader.php`
-- `InvoiceSuiteMyFormatProviderBuilder.php`
-
-The generated classes are a scaffold only. They already use the correct abstract base classes, but the format-specific parts still have to be completed manually.
-
-That usually includes:
-
-- provider version
-- content type
-- root model class
-- content recognition
-- serializer metadata
-- serializer handlers
-- serializer listeners or subscribers
-- XSD support
-- PDF support
-- reader methods
-- builder methods
-- tests
-
-After generating or editing the classes, refresh discovery in this order:
-
-```bash
-composer dump-autoload
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
-vendor/bin/invoicesuite invoicesuite:providers:list
+```text
+InvoiceSuiteMyFormatProvider.php
+InvoiceSuiteMyFormatProviderReader.php
+InvoiceSuiteMyFormatProviderBuilder.php
 ```
 
-# Step 3: Implement the provider class
+Treat those files as a starting point, not as finished code. The scaffold cannot know your model class, serializer groups, profile identifiers, XSD file or PDF capabilities.
 
-The provider class is the central format definition. It must extend `InvoiceSuiteAbstractDocumentFormatProvider`.
+After generation, go through the provider first. Do not start by filling hundreds of reader or builder methods. If the provider is not correct, reader and builder code will be built on sand.
 
-Its job is to define:
+Also check the content type constant in the generated provider. The actual enum cases are `InvoiceSuiteContentType::XML` and `InvoiceSuiteContentType::JSON`.
 
-- a stable provider ID
-- the content type
-- a short description
-- the provider version
-- format parameters
-- serializer metadata directories
-- serializer handlers
-- serializer listeners
-- serializer subscribers
-- serializer groups
-- the recognition logic for incoming serialized content
-- the root model class
-- the reader class
-- the builder class
-- optional PDF support
-- optional XSD support
+# Step 3: Implement the provider deliberately
 
-A simplified provider skeleton can look like this:
+The provider class is the format definition. It must extend `InvoiceSuiteAbstractDocumentFormatProvider` and implement all abstract methods.
+
+A compact XML provider skeleton can look like this:
 
 ```php
 <?php
@@ -275,7 +229,7 @@ use DOMDocument;
 use DOMXPath;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
-use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\MyFormatDocument;
+use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\main\MyFormatInvoice;
 use z4kn4fein\SemVer\Version;
 
 class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatProvider
@@ -369,8 +323,15 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
             $contentDomXPath = new DOMXPath($contentDomDocument);
             $contentDomXPath->registerNamespace('my', 'urn:example:myformat:invoice:1');
 
-            return false !== $contentDomXPath->query('/my:Invoice')
-                && 1 === $contentDomXPath->query('/my:Invoice')->length;
+            $invoiceNodes = $contentDomXPath->query('/my:Invoice');
+            $customizationIdNodes = $contentDomXPath->query(
+                "/my:Invoice/my:CustomizationId[text()='urn:example:myformat:invoice:1']"
+            );
+
+            return false !== $invoiceNodes
+                && false !== $customizationIdNodes
+                && 1 === $invoiceNodes->length
+                && 1 === $customizationIdNodes->length;
         } finally {
             libxml_clear_errors();
             libxml_use_internal_errors($previousUseInternalErrors);
@@ -379,7 +340,7 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
 
     public function getRootClassName(): string
     {
-        return MyFormatDocument::class;
+        return MyFormatInvoice::class;
     }
 
     public function getReaderClassName(): string
@@ -417,228 +378,471 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
 }
 ```
 
-The example intentionally keeps optional PDF and XSD support empty. That is valid. A provider should only declare optional capabilities that really exist.
+This skeleton does not try to be clever. That is intentional. A provider should be easy to read.
 
-## Recognition logic
+## Provider identity
 
-The recognition method is important:
+`getUniqueId()` is used by `InvoiceSuiteDocumentBuilder::createByProviderUniqueId()`. Keep it stable. Changing it is a breaking change for application code.
 
-```php
-public function getSerializedContentMatchesScheme(string $serializedContent): bool
+Good IDs are short, lowercase and profile-aware when needed:
+
+```text
+myformat
+myformatbasic
+myformatcomfort
+myformatextended
 ```
 
-InvoiceSuite first checks the content type through `getIsSatisfiableBySerializedContent()`. After that, the provider-specific recognition method decides whether the document really belongs to this provider.
+Avoid marketing names or version numbers unless the version is part of the actual provider identity.
 
-For XML formats, prefer `DOMDocument` and `DOMXPath`. Avoid a casual string match for serious format detection. The built-in ZUGFeRD / Factur-X and Peppol providers are good references here.
+`getVersion()` is the provider implementation version. It is not automatically the same as the invoice standard version. Use it to describe the version of this provider implementation.
 
-Good recognition logic should:
+## Content type
 
-- reject invalid XML safely
-- use namespaces correctly
-- check the root element
-- check stable format identifiers such as customization ID, profile ID, or guideline context parameter
-- avoid false positives against similar formats
+`getContentType()` tells InvoiceSuite how the document should be serialized and deserialized. Currently the enum has these cases:
+
+```php
+InvoiceSuiteContentType::XML;
+InvoiceSuiteContentType::JSON;
+```
+
+Most electronic invoice formats in this library are XML-based. Do not use JSON just because some surrounding API transports JSON. The content type describes the invoice document content itself.
 
 ## Provider parameters
 
-`getParameters()` is the right place for stable format-specific values.
+`getParameters()` is the right place for stable format facts.
 
-The builder and reader can access them through the inherited current-provider helpers:
+Good parameter candidates are:
+
+- customization ID
+- profile ID
+- guideline context parameter
+- business process ID
+- XMP profile name and version
+- maximum supported profile
+- default flags that shape generated XML
+
+Reader and builder classes can access provider parameters through inherited helper methods:
 
 ```php
 $customizationId = $this->getCurrentDocumentFormatProviderParameterValue(
     'CustomizationId',
     ''
 );
+
+$strictMode = $this->getCurrentDocumentFormatProviderParameterValueBool(
+    'StrictMode',
+    false
+);
 ```
 
-There are typed helpers for integer and boolean values as well:
+Use provider parameters for values that belong to the format definition. Do not repeat the same string literal throughout the builder.
+
+## Recognition logic
+
+`getSerializedContentMatchesScheme()` decides whether incoming content really belongs to the provider. This method is used after the general content type check.
+
+For XML formats, prefer `DOMDocument` and `DOMXPath`. Do not use casual string matching for serious provider detection. Similar formats often share element names, namespaces and business terms. A loose detection method can easily select the wrong provider.
+
+A good XML recognition method usually checks:
+
+- whether the XML is parseable
+- the root element
+- the namespace
+- one stable profile or customization identifier
+- sometimes document type, if invoice and credit note share large parts of the structure
+
+Keep detection strict enough to avoid false positives, but not so strict that valid documents are rejected because of optional elements.
+
+A common mistake is checking only the root element. That is often not enough. UBL invoices, Peppol invoices and XRechnung UBL invoices can look very similar at root level. The profile or customization value is what usually makes the difference.
+
+## Reader and builder class names
+
+`getReaderClassName()` and `getBuilderClassName()` return the concrete classes used by the provider.
+
+They must point to classes that derive from the correct abstract base classes:
+
+- reader: `InvoiceSuiteAbstractDocumentFormatReader`
+- builder: `InvoiceSuiteAbstractDocumentFormatBuilder`
+
+Provider discovery only proves that the provider was found. It does not mean the reader and builder are usable. A wrong class name here will fail later when InvoiceSuite tries to instantiate or use the class.
+
+## Optional capabilities
+
+The provider also declares optional XSD and PDF support.
+
+Return empty values when the feature is not supported:
 
 ```php
-$maxLineCount = $this->getCurrentDocumentFormatProviderParameterValueInt('MaxLineCount', 0);
-$strictMode = $this->getCurrentDocumentFormatProviderParameterValueBool('StrictMode', false);
-```
-
-Use provider parameters for stable format rules. Do not scatter those values across unrelated builder or reader methods.
-
-# Step 4: Implement the root model and serializer setup
-
-The root model is the object returned by `getRootClassName()`.
-
-For a builder, InvoiceSuite creates this object automatically during construction through `HandlesDocumentRootObject`.
-
-For a reader, InvoiceSuite creates it by deserializing the incoming content through JMS Serializer.
-
-The root model must therefore match the serializer setup:
-
-- the PHP object tree must represent the document structure
-- properties must be serializable and deserializable
-- serializer groups must match the provider's `getSerializerGroups()` result
-- custom scalar handling must be implemented through serializer handlers if needed
-- listeners or subscribers should only be used for real serializer events
-
-The provider controls serializer setup through these methods:
-
-```php
-public function getSerializerMetadataDirectories(): array;
-public function getSerializerHandlers(): array;
-public function getSerializerListeners(): array;
-public function getSerializerSubscribers(): array;
-public function getSerializerGroups(): array;
-```
-
-`HandlesDocumentSerializer` builds the serializer from this provider information. The reader and builder both inherit that behavior from their abstract base classes.
-
-If the model classes use JMS annotations, metadata directories can be empty. If the format uses external metadata files, return the matching metadata directories.
-
-A custom serializer handler is useful when the raw XML representation does not map cleanly to normal PHP scalar types or enums.
-
-# Step 5: Implement the reader
-
-The reader class must extend `InvoiceSuiteAbstractDocumentFormatReader`.
-
-The base class already handles:
-
-- the current format provider
-- serializer initialization
-- deserialization through `deserializeFromContent()`
-- the document root object
-- the MessageBag
-- method tracing
-
-A custom reader should focus on format-specific read access.
-
-A useful pattern is a small typed helper for the root object:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
-
-use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatReader;
-use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\MyFormatDocument;
-
-class InvoiceSuiteMyFormatProviderReader extends InvoiceSuiteAbstractDocumentFormatReader
+public function getValidationXsdFilename(): string
 {
-    protected function getMyFormatRootObject(): MyFormatDocument
-    {
-        return $this->getDocumentRootObject();
-    }
+    return '';
+}
 
-    public function getDocumentNo(?string &$newDocumentNo): static
-    {
-        $this->traceMethodEnter(__METHOD__);
+public function getPdfAllowedAttachmentFilenames(): array
+{
+    return [];
+}
 
-        $newDocumentNo = $this->getMyFormatRootObject()->getId()?->getValue() ?? '';
+public function getPdfDefaultAttachmentFilename(): string
+{
+    return '';
+}
 
-        return $this->traceMethodExit(__METHOD__);
-    }
+public function getPdfConstructorClassName(): string
+{
+    return '';
 }
 ```
 
-The example only shows the pattern. In a real reader, all abstract methods inherited through `InvoiceSuiteAbstractDocumentBaseReader` must be implemented.
+Do not return placeholder paths or placeholder class names. That makes the provider look more capable than it is and leads to confusing runtime errors.
 
-Reader methods should usually:
+# Step 4: Design the model tree and serializer setup together
 
-- call `traceMethodEnter(__METHOD__)` at the beginning
-- read from the typed root object
-- set the by-reference output parameter
-- call `traceMethodExit(__METHOD__)` before returning normally
-- use `traceMethodEarlyExit()` if a guard condition prevents normal processing
-- add MessageBag entries for non-fatal diagnostic information
+The provider's `getRootClassName()` returns the root model used by the serializer.
 
-Keep reader methods business-oriented. Application code should not need to know the internal structure of your model tree.
-
-# Step 6: Implement the builder
-
-The builder class must extend `InvoiceSuiteAbstractDocumentFormatBuilder`.
-
-The base class already handles:
-
-- the current format provider
-- serializer initialization
-- root object creation
-- serialization through `getContent()`
-- saving serialized content through `saveContentToFile()`
-- the MessageBag
-- method tracing
-
-A custom builder should focus on filling the format-specific root object.
-
-Use the same typed-root-object pattern as in the reader:
+For a builder, the base class creates the root object when the builder is constructed:
 
 ```php
-<?php
+$this->createAndInitDocumentRootObjectByFormatProvider();
+```
 
-declare(strict_types=1);
+For a reader, the base class deserializes the content into this root object:
 
-namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
+```php
+$this->documentSerializer->deserialize(
+    $fromContent,
+    $this->getCurrentDocumentFormatProvider()->getRootClassName(),
+    $this->getCurrentDocumentFormatProvider()->getContentType()->value,
+    DeserializationContext::create()->setGroups(
+        $this->getCurrentDocumentFormatProvider()->getSerializerGroups()
+    )
+);
+```
 
-use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatBuilder;
-use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
-use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\MyFormatDocument;
+That means the root class, model annotations and serializer groups must agree. If one of those three pieces is wrong, the reader may deserialize an incomplete object or the builder may serialize empty XML.
 
-class InvoiceSuiteMyFormatProviderBuilder extends InvoiceSuiteAbstractDocumentFormatBuilder
+## Root model
+
+A root XML model usually defines the XML root and namespaces:
+
+```php
+use JMS\Serializer\Annotation as JMS;
+
+/**
+ * @JMS\XmlRoot(name="my:Invoice", namespace="urn:example:myformat:invoice:1")
+ * @JMS\XmlNamespace(uri="urn:example:myformat:invoice:1", prefix="my")
+ */
+class MyFormatInvoice extends MyFormatInvoiceType
 {
-    public function initDocumentRootObject(): static
+}
+```
+
+The concrete structure often lives in a base type class:
+
+```php
+use JMS\Serializer\Annotation as JMS;
+
+class MyFormatInvoiceType
+{
+    /**
+     * @var null|MyFormatIdentifierType
+     * @JMS\Groups({"myformat"})
+     * @JMS\Type("MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\basic\MyFormatIdentifierType")
+     * @JMS\Expose
+     * @JMS\SerializedName("ID")
+     * @JMS\XmlElement(namespace="urn:example:myformat:invoice:1", cdata=false)
+     * @JMS\Accessor(getter="getID", setter="setID")
+     */
+    private ?MyFormatIdentifierType $iD = null;
+
+    public function getID(): ?MyFormatIdentifierType
     {
-        $this->getMyFormatRootObject()
-            ->getCustomizationIdWithCreate()
-            ->setValue(
-                $this->getCurrentDocumentFormatProviderParameterValue('CustomizationId', '')
-            );
+        return $this->iD;
+    }
+
+    public function getIDWithCreate(): MyFormatIdentifierType
+    {
+        if (null === $this->iD) {
+            $this->iD = new MyFormatIdentifierType();
+        }
+
+        return $this->iD;
+    }
+
+    public function setID(?MyFormatIdentifierType $newID): static
+    {
+        $this->iD = $newID;
 
         return $this;
     }
+}
+```
 
-    protected function getMyFormatRootObject(): MyFormatDocument
+The `get...WithCreate()` pattern is useful for builders. It keeps builder code readable and avoids repeated null checks while creating nested XML structures.
+
+For JMS `@JMS\Type(...)` strings, use normal single namespace separators inside the annotation string, for example:
+
+```php
+@JMS\Type("MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\basic\MyFormatIdentifierType")
+```
+
+Do not write doubled namespace separators inside the annotation string.
+
+## Serializer groups
+
+`getSerializerGroups()` must match the groups used in model annotations or metadata.
+
+If the provider returns this:
+
+```php
+public function getSerializerGroups(): array
+{
+    return ['myformat'];
+}
+```
+
+then the model properties that should be serialized need matching group annotations:
+
+```php
+@JMS\Groups({"myformat"})
+```
+
+If the group is missing, the property may be skipped even though the object is filled correctly.
+
+## Serializer handlers
+
+`HandlesDocumentSerializer` already registers default handlers, XML schema date handling and enum support. Add custom handlers only when normal mapping is not enough.
+
+A custom handler is useful for things such as:
+
+- a date format that differs from the default schema date handling
+- enum-like values that are wrapped in custom classes
+- special scalar objects generated from an XSD
+- binary content that needs a specific representation
+
+Do not put document navigation or business logic into a serializer handler. A handler should only convert between PHP values and serialized values.
+
+## Metadata directories, listeners and subscribers
+
+Return empty arrays when you do not need these extension points.
+
+Use metadata directories when the format relies on external serializer metadata files instead of annotations.
+
+Use listeners or subscribers when you really need serializer events. They are powerful, but they also make serialization behavior less obvious. Prefer plain annotations and explicit model methods when possible.
+
+# Step 5: Implement the reader as a stable read API
+
+The reader extends `InvoiceSuiteAbstractDocumentFormatReader`. The base class already handles:
+
+- the current provider
+- serializer creation
+- deserialization from content
+- root object storage
+- MessageBag handling
+- method tracing
+
+The reader should focus on one job: read business values from the deserialized root object.
+
+A small typed root helper is usually worth it:
+
+```php
+use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatReader;
+use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\main\MyFormatInvoice;
+
+class InvoiceSuiteMyFormatProviderReader extends InvoiceSuiteAbstractDocumentFormatReader
+{
+    protected function getMyFormatRootObject(): MyFormatInvoice
     {
         return $this->getDocumentRootObject();
-    }
-
-    public function setDocumentNo(?string $newDocumentNo = null): static
-    {
-        $this->traceMethodEnter(__METHOD__);
-
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentNo)) {
-            return $this->traceMethodEarlyExit(
-                __METHOD__,
-                'stringIsNullOrEmpty',
-                'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentNo)'
-            );
-        }
-
-        $this->getMyFormatRootObject()->getIdWithCreate()->setValue($newDocumentNo);
-
-        return $this->traceMethodExit(__METHOD__);
     }
 }
 ```
 
-The example shows three important patterns:
+This helper is not business logic. It is a type boundary. It keeps the actual reader methods cleaner and helps static analysis understand the model type.
 
-1. `initDocumentRootObject()` is the right place for required default values from the provider.
-2. The builder uses a typed helper to avoid repeated untyped root-object access.
-3. Guard conditions return through `traceMethodEarlyExit()` so the MessageBag explains why the method did nothing.
+A read method can then stay simple:
 
-The example only shows the pattern. In a real builder, all abstract methods inherited through `InvoiceSuiteAbstractDocumentBaseBuilder` must be implemented.
+```php
+public function getDocumentNo(
+    ?string &$newDocumentNo
+): static {
+    $this->traceMethodEnter(__METHOD__);
 
-Builder methods should usually:
+    $newDocumentNo = $this->getMyFormatRootObject()->getID()?->getValue() ?? '';
 
-- accept nullable values if they mirror the existing InvoiceSuite builder style
-- use InvoiceSuite utility classes for checks and conversions where possible
-- avoid silently writing invalid structures
-- use early exits for empty optional values
-- add MessageBag entries for non-fatal diagnostics
-- return `static` for fluent usage
+    $this->traceMethodExit(__METHOD__);
 
-# Step 7: Use method tracing consistently
+    return $this;
+}
+```
+
+For by-reference output parameters, always set a value. Do not leave the caller's variable untouched. If the format has no value, return the neutral empty value used by the existing API style, for example `''`, `null`, `false`, or an empty DTO collection depending on the method.
+
+## Iteration methods
+
+The abstract reader API contains many `first...()` and `next...()` methods. These methods are used for document notes, positions, references, allowances, taxes and similar repeated structures.
+
+Keep iteration state inside the reader, not inside the model classes. The model represents the document. The reader decides where it currently is while exposing the neutral API.
+
+A practical pattern is:
+
+- `firstDocumentNote()` resets the internal pointer and selects the first item
+- `nextDocumentNote()` advances the pointer and returns `true` when an item exists
+- `getDocumentNote()` reads from the current item
+
+If a repeated structure does not exist in your format, return `false` from the navigation methods and neutral empty values from the getter.
+
+## DTO conversion
+
+`convertToDTO()` should read through the public reader methods where possible. That keeps DTO conversion consistent with normal read access.
+
+A good DTO conversion method does not walk the model tree in a completely separate way unless there is a clear reason. Otherwise a bug can be fixed in `getDocumentNo()` but still exist in `convertToDTO()`.
+
+# Step 6: Implement the builder as a stable write API
+
+The builder extends `InvoiceSuiteAbstractDocumentFormatBuilder`. The base class already handles:
+
+- the current provider
+- serializer creation
+- root object creation
+- `getContent()`
+- `saveContentToFile()`
+- MessageBag handling
+- method tracing
+
+The builder should focus on filling the root object.
+
+Use the same typed root helper pattern as in the reader:
+
+```php
+use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatBuilder;
+use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\main\MyFormatInvoice;
+
+class InvoiceSuiteMyFormatProviderBuilder extends InvoiceSuiteAbstractDocumentFormatBuilder
+{
+    protected function getMyFormatRootObject(): MyFormatInvoice
+    {
+        return $this->getDocumentRootObject();
+    }
+}
+```
+
+## Initialize provider-defined values in `initDocumentRootObject()`
+
+The builder root object is created during construction. After that, `initDocumentRootObject()` is called.
+
+Use this method for values that must always exist for this provider:
+
+```php
+public function initDocumentRootObject(): static
+{
+    $this->getMyFormatRootObject()
+        ->getCustomizationIdWithCreate()
+        ->setValue(
+            $this->getCurrentDocumentFormatProviderParameterValue('CustomizationId', '')
+        );
+
+    $this->getMyFormatRootObject()
+        ->getProfileIdWithCreate()
+        ->setValue(
+            $this->getCurrentDocumentFormatProviderParameterValue('ProfileId', '')
+        );
+
+    return $this;
+}
+```
+
+This is better than requiring every application to remember the same fixed values. If a value is part of the provider's profile definition, the provider or builder should supply it.
+
+## Write methods should be small, but not microscopic
+
+A builder method should usually:
+
+1. trace method entry
+2. handle guard conditions
+3. map the neutral API value to the format model
+4. trace method exit
+5. return `static`
+
+Example:
+
+```php
+public function setDocumentNo(
+    ?string $newDocumentNo = null
+): static {
+    $this->traceMethodEnter(__METHOD__);
+
+    if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentNo)) {
+        return $this->traceMethodEarlyExit(
+            __METHOD__,
+            'stringIsNullOrEmpty',
+            'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentNo)'
+        );
+    }
+
+    $this->getMyFormatRootObject()
+        ->getIDWithCreate()
+        ->setValue($newDocumentNo ?? '');
+
+    $this->traceMethodExit(__METHOD__);
+
+    return $this;
+}
+```
+
+Do not split this into five private methods if those methods are used only once and do not clarify anything. InvoiceSuite builder methods are allowed to be direct as long as they are readable.
+
+## Guard conditions
+
+Use early exits for optional values that cannot be written meaningfully.
+
+Good reasons are short and stable:
+
+```text
+stringIsNullOrEmpty
+datetimeIsNullOrEmpty
+oneIsNullOrEmpty
+allIsNullOrEmpty
+invalidDocumentType
+unsupportedTaxRegistrationType
+unsupportedProfile
+```
+
+The guard string should show the condition that caused the early exit. It is diagnostic text, so make it useful.
+
+Do not use early exits to hide real errors. If a method cannot continue safely because the internal model is inconsistent, that is not a harmless skipped optional value. Throw an exception or add an error/internal-error message, depending on the severity.
+
+## DTO creation
+
+`createFromDTO()` should call builder methods instead of writing the whole model tree independently. That keeps DTO conversion and normal builder usage aligned.
+
+Good pattern:
+
+```php
+public function createFromDTO(
+    InvoiceSuiteDocumentHeaderDTO $newDocumentDTO
+): static {
+    $this->traceMethodEnter(__METHOD__);
+
+    $this
+        ->setDocumentNo($newDocumentDTO->getNumber())
+        ->setDocumentType($newDocumentDTO->getType())
+        ->setDocumentCurrency($newDocumentDTO->getCurrency());
+
+    $this->traceMethodExit(__METHOD__);
+
+    return $this;
+}
+```
+
+This keeps the public builder methods as the single mapping layer.
+
+# Step 7: Use tracing where it helps
 
 Reader and builder classes inherit tracing through `HandlesMethodTracing`.
 
-The available trace methods are:
+The available methods are:
 
 ```php
 protected function traceMethodCall(
@@ -657,36 +861,39 @@ protected function traceMethodEarlyExit(
 ): static;
 ```
 
-In normal reader and builder code, use the three specific wrappers:
-
-- `traceMethodEnter(__METHOD__)`
-- `traceMethodExit(__METHOD__)`
-- `traceMethodEarlyExit(__METHOD__, $reason, $guard)`
-
-`traceMethodCall()` is the generic internal method behind those wrappers. Custom format code should normally not call it directly unless there is a very specific reason.
-
-## Normal method flow
-
-For a normal successful method call, use this structure:
+In normal provider code, use the wrappers:
 
 ```php
-public function setDocumentCurrency(?string $newDocumentCurrency = null): static
-{
+$this->traceMethodEnter(__METHOD__);
+$this->traceMethodExit(__METHOD__);
+return $this->traceMethodEarlyExit(__METHOD__, 'reason', 'guard');
+```
+
+`traceMethodCall()` is the generic internal method behind those wrappers. Custom provider code should rarely call it directly.
+
+## Normal flow
+
+Use this shape for a normal successful method:
+
+```php
+public function setDocumentCurrency(
+    ?string $newDocumentCurrency = null
+): static {
     $this->traceMethodEnter(__METHOD__);
 
     $this->getMyFormatRootObject()
-        ->getDocumentCurrencyWithCreate()
+        ->getDocumentCurrencyCodeWithCreate()
         ->setValue($newDocumentCurrency ?? '');
 
-    return $this->traceMethodExit(__METHOD__);
+    $this->traceMethodExit(__METHOD__);
+
+    return $this;
 }
 ```
 
-This creates trace messages for entering and leaving the method.
-
 ## Early exit flow
 
-Use `traceMethodEarlyExit()` when a method intentionally does nothing because a guard condition prevents useful work.
+Use `traceMethodEarlyExit()` when the method intentionally does nothing:
 
 ```php
 if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentCurrency)) {
@@ -698,41 +905,32 @@ if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentCurrency)) {
 }
 ```
 
-The reason should be short and stable. The guard should describe the condition that caused the early exit.
+An early exit is not a failure by itself. It says: the method was called, but the input did not contain enough useful information to write anything.
 
-Examples for reasons:
+## What tracing writes
 
-- `stringIsNullOrEmpty`
-- `datetimeIsNullOrEmpty`
-- `oneIsNullOrEmpty`
-- `allIsNullOrEmpty`
-- `unsupportedDocumentType`
-- `invalidTaxCategory`
+Tracing writes into the MessageBag.
 
-The guard should be readable and specific enough to explain the skipped operation.
-
-## What tracing writes to the MessageBag
-
-Tracing is implemented through the MessageBag.
-
-A normal enter or exit trace adds an info message with additional data similar to this:
+A normal `traceMethodEnter(__METHOD__)` adds an info message with additional data similar to this:
 
 ```php
 [
     'event' => 'enter',
-    'method' => 'MyProviderBuilder::setDocumentNo',
+    'method' => 'InvoiceSuiteMyFormatProviderBuilder::setDocumentNo',
     'reason' => '',
     'guard' => '',
     'istrace' => 'yes',
 ]
 ```
 
-An early exit adds an `early_exit` trace and also an exit warning with additional data similar to this:
+A normal `traceMethodExit(__METHOD__)` adds another info message with `event` set to `exit`.
+
+`traceMethodEarlyExit()` adds an info message with `event` set to `early_exit` and also a warning message that represents the implied exit:
 
 ```php
 [
     'event' => 'exit',
-    'method' => 'MyProviderBuilder::setDocumentNo',
+    'method' => 'InvoiceSuiteMyFormatProviderBuilder::setDocumentNo',
     'reason' => 'stringIsNullOrEmpty',
     'guard' => 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentNo)',
     'istrace' => 'yes',
@@ -740,20 +938,36 @@ An early exit adds an `early_exit` trace and also an exit warning with additiona
 ]
 ```
 
-This makes tracing useful for debugging fluent builder calls. If a method did not write anything because a value was empty or invalid, the MessageBag can show exactly where and why it returned early.
+That warning is useful when debugging fluent builder calls. It answers the question: why did this method not write anything?
 
-# Step 8: Use the MessageBag correctly
+## When not to trace
 
-Reader and builder classes inherit MessageBag support through `HandlesMessageBag`.
+Do not trace every tiny private helper just because tracing exists. Trace public reader and builder methods, and maybe larger protected mapping methods when they are important for debugging.
 
-The MessageBag is intended for diagnostics, tracing, validation-like information, and non-fatal problems. It should not be used as a replacement for the document model itself.
+Tracing every low-level helper inside a loop can make the MessageBag noisy and large. The trace should explain the public API flow, not drown it.
+
+# Step 8: Use the MessageBag for diagnostics, not for control flow
+
+Reader, builder and validators use `HandlesMessageBag`.
+
+The MessageBag is for diagnostics:
+
+- tracing
+- skipped optional values
+- recoverable warnings
+- validation findings
+- information that helps diagnose reading or building
+
+It is not a replacement for exceptions, return values, or the model tree.
 
 ## Adding messages
 
 Use the severity-specific methods when possible:
 
 ```php
-$this->addInfoMessageToMessageBag('The document was initialized.');
+$this->addInfoMessageToMessageBag(
+    'The document root object was initialized.'
+);
 
 $this->addWarningMessageToMessageBag(
     'The optional buyer reference was empty.',
@@ -772,18 +986,20 @@ $this->addInternalErrorMessageToMessageBag(
 );
 ```
 
-Use severities consistently:
+Use the severities with a clear meaning:
 
-- `INFO` for informational diagnostics and traces
-- `WARNING` for recoverable situations or skipped optional data
-- `ERROR` for problems that make the produced or read document questionable
-- `INTERNALERROR` for unexpected internal states
+| Severity | Use for |
+| --- | --- |
+| `INFO` | Trace entries and harmless diagnostic notes. |
+| `WARNING` | Recoverable situations, skipped optional values, suspicious but non-fatal input. |
+| `ERROR` | Problems that make the document questionable or invalid, but can still be collected. |
+| `INTERNALERROR` | Unexpected internal states that should normally not happen. |
 
-Hard failures should still use exceptions where the library cannot continue safely.
+If the library cannot continue safely, throw an exception. Do not only add an error message and then continue with broken state.
 
 ## Reading messages
 
-The inherited methods allow checking, counting, and reading messages:
+The facade classes expose the MessageBag of the active reader or builder. Typical checks are:
 
 ```php
 $builder->hasMessagesInMessageBag();
@@ -798,51 +1014,41 @@ $warnings = $builder->getWarningMessagesInMessageBag();
 $errors = $builder->getErrorOrInternalErrorMessagesInMessageBag();
 ```
 
-`InvoiceSuiteMessageBag` is iterable, countable, and JSON serializable. Each item is represented by `InvoiceSuiteMessageBagItem` and contains:
-
-- message content
-- severity
-- timestamp
-- additional data
-
-That means a caller can inspect messages programmatically after building, reading, or validating a document.
+`InvoiceSuiteMessageBag` is iterable, countable and JSON serializable. Each item is an `InvoiceSuiteMessageBagItem` with message content, severity, timestamp and additional data.
 
 ## Clearing and copying messages
 
-A MessageBag can be cleared:
+Use `clearMessageBag()` when the same reader or builder instance is reused for a separate diagnostic run:
 
 ```php
 $builder->clearMessageBag();
 ```
 
-Messages can also be copied from one MessageBag into another:
+Use `copyFromMessageBag()` when a higher-level component should keep diagnostics from a lower-level operation:
 
 ```php
 $builder->copyFromMessageBag($validator->getMessageBag());
 ```
 
-That is useful when a higher-level component wants to keep diagnostics from a lower-level operation.
+This is especially useful around validators, because validators also use the same MessageBag concept.
 
 ## MessageBag and validators
 
-Validators also use `HandlesMessageBag` through `InvoiceSuiteAbstractDocumentValidator`.
+A custom provider does not automatically need a custom validator. If the format has an XSD, the existing XSD validator can use the provider's `getValidationXsdFilename()` support.
 
-A custom format does not automatically need a custom validator. But if you add one, the same MessageBag rules apply:
+When implementing a custom validator, follow the same rule as reader and builder code:
 
-- add warnings for recoverable validation findings
-- add errors for validation failures
-- use internal errors for unexpected validator states
-- expose the result through the inherited MessageBag methods
+- collect validation findings in the MessageBag
+- use warnings for recoverable findings
+- use errors for real validation failures
+- use internal errors for broken validator state
+- throw exceptions only when the validator itself cannot run safely
 
-For XSD validation, the provider only has to expose the XSD file. The existing validator infrastructure can then use the provider's schema support.
+# Step 9: Use traits with restraint
 
-# Step 9: Understand the traits used by custom formats
+Most traits needed by a custom reader or builder are already included by the abstract base classes.
 
-Most traits are already applied by the abstract base classes. A normal custom provider, reader, and builder should not blindly add traits again.
-
-## Traits inherited by custom readers and builders
-
-When your reader extends `InvoiceSuiteAbstractDocumentFormatReader`, it inherits these traits:
+`InvoiceSuiteAbstractDocumentFormatReader` and `InvoiceSuiteAbstractDocumentFormatBuilder` already use:
 
 - `HandlesCurrentDocumentFormatProvider`
 - `HandlesDocumentRootObject`
@@ -850,45 +1056,36 @@ When your reader extends `InvoiceSuiteAbstractDocumentFormatReader`, it inherits
 - `HandlesMessageBag`
 - `HandlesMethodTracing`
 
-When your builder extends `InvoiceSuiteAbstractDocumentFormatBuilder`, it inherits the same traits.
+Do not add those traits again in your custom reader or builder.
 
-That means custom reader and builder classes already have access to:
+## Traits you normally do not need in a provider package
 
-- the current provider
-- provider parameters
-- the document root object
-- the initialized serializer
-- MessageBag functionality
-- method tracing
+Some traits are meant for facade classes, commands, validators or internal helpers:
 
-You do not need to add these traits again in a normal custom reader or builder.
-
-## Provider class
-
-The provider class extends `InvoiceSuiteAbstractDocumentFormatProvider` and does not normally need traits.
-
-The provider should stay a clear, explicit format definition. Avoid putting mutable state, tracing, or MessageBag handling into the provider unless there is a very specific reason.
-
-## Traits that are useful in special cases
-
-InvoiceSuite contains additional traits that are useful in specific internal contexts:
-
-| Trait | Typical use |
+| Trait | Why a normal custom provider rarely needs it |
 | --- | --- |
-| `HandlesDocumentFormatProviders` | Resolving and registering available providers in facade classes, commands, and validators. |
-| `HandlesCallForwarding` | Forwarding facade calls to the current format-specific reader or builder. Usually not needed inside a custom provider implementation. |
-| `HandlesSafeInvoking` | Compatibility facades that need safe optional method calls. Usually not needed for new provider code. |
-| `HandlesRawContents` | Storing original XML or PDF content in facades, validators, and PDF helpers. |
-| `HandlesKeyValuePairs` | Temporary key-value state inside a builder if a format really needs it. Use sparingly. |
-| `HandlesObjectFlags` | Flags on generated model objects, mostly useful for serializer/model internals. |
+| `HandlesCallForwarding` | Used by facade classes to forward calls to the active format-specific reader or builder. |
+| `HandlesDocumentFormatProviders` | Used where providers are resolved or registered. A provider itself should not resolve providers. |
+| `HandlesRawContents` | Useful for facades and PDF helpers that keep original XML/PDF content. Normal reader/builder code already works on the root object. |
+| `HandlesSafeInvoking` | Useful for compatibility code with optional method paths. New provider code should prefer explicit calls. |
 
-The important rule is simple: derive from the correct abstract base class first. Only add an extra trait if the class really needs that specific behavior.
+Adding those traits to provider classes usually means responsibilities are drifting.
 
-# Step 10: Add optional XSD validation support
+## Traits that can make sense
+
+`HandlesKeyValuePairs` can be useful in a builder when the format needs temporary state while mapping several public API calls to one later XML structure. Use it sparingly and keep key names clear.
+
+`HandlesObjectFlags` is often useful in generated model objects or serializer-related model code. It should not become a place for business decisions.
+
+A format-specific trait can be useful when several provider variants share the same checks. For example, a `InvoiceSuiteMyFormatChecksProfiles` trait can hold profile comparison methods used by both reader and builder.
+
+A good format-specific trait has a focused name and a focused job. A bad one is called `InvoiceSuiteMyFormatHelper` and slowly collects unrelated methods.
+
+# Step 10: Add XSD support only when the provider really has a schema
 
 XSD validation is optional.
 
-If the format has a schema, the provider can expose it through `getValidationXsdFilename()`:
+If the format has a schema file, return the full filename:
 
 ```php
 public function getValidationXsdFilename(): string
@@ -897,12 +1094,12 @@ public function getValidationXsdFilename(): string
 }
 ```
 
-InvoiceSuite checks XSD support through `getValidationXsdAvailable()` on the provider. That method returns `true` only if:
+The provider method `getValidationXsdAvailable()` returns `true` only when:
 
 - `getValidationXsdFilename()` is not empty
-- the referenced file is readable
+- the file is readable
 
-If your format does not support XSD validation, return an empty string:
+If there is no schema, return an empty string:
 
 ```php
 public function getValidationXsdFilename(): string
@@ -911,13 +1108,15 @@ public function getValidationXsdFilename(): string
 }
 ```
 
-Do not return a placeholder path. A provider should only advertise XSD validation if the schema really exists and belongs to that provider.
+Do not point to a directory, placeholder file or schema from a different profile. XSD support should be boring and exact.
 
-# Step 11: Add optional PDF embedding support
+Also remember that XSD validation is structural validation. It does not automatically prove that all business rules of a profile are fulfilled. For some formats, a rule-based validator may still be needed.
 
-PDF embedding is also optional and is defined at provider level.
+# Step 11: Add PDF support only when the provider can build a valid hybrid PDF
 
-A provider declares PDF support through these methods:
+PDF support is optional and provider-level.
+
+A provider declares PDF support through:
 
 ```php
 public function getPdfAllowedAttachmentFilenames(): array;
@@ -925,10 +1124,10 @@ public function getPdfDefaultAttachmentFilename(): string;
 public function getPdfConstructorClassName(): string;
 ```
 
-InvoiceSuite checks PDF support through `getIsPdfSupportAvailable()` on the provider. PDF support is available only if:
+`getIsPdfSupportAvailable()` returns `true` only when:
 
-- a PDF constructor class name is returned
-- the constructor class derives from `InvoiceSuiteAbstractPdfConstructor`
+- the PDF constructor class name is not empty
+- the class derives from `InvoiceSuiteAbstractPdfConstructor`
 - at least one allowed attachment filename exists
 - a default attachment filename exists
 
@@ -953,54 +1152,29 @@ public function getPdfConstructorClassName(): string
 }
 ```
 
-If the format does not support hybrid PDF documents, keep these methods empty:
+If the format cannot be embedded into PDF, return empty values. That is not a weakness. It is an honest capability declaration.
 
-```php
-public function getPdfAllowedAttachmentFilenames(): array
-{
-    return [];
-}
+Also be careful with attachment filenames. The filename is part of format interoperability. Do not invent a filename if the target standard requires a specific one.
 
-public function getPdfDefaultAttachmentFilename(): string
-{
-    return '';
-}
+# Step 12: Rebuild discovery and test the provider from the outside
 
-public function getPdfConstructorClassName(): string
-{
-    return '';
-}
-```
-
-That is valid and better than declaring incomplete PDF support.
-
-# Step 12: Rebuild discovery and verify the provider
-
-After adding or changing the custom provider, run:
+After adding or changing a provider, run:
 
 ```bash
 composer dump-autoload
+vendor/bin/invoicesuite invoicesuite:cache:clear
 vendor/bin/invoicesuite invoicesuite:cache:rebuild
 vendor/bin/invoicesuite invoicesuite:providers:list
 ```
 
-Then test the provider through the normal facade classes.
-
-For reading:
-
-```php
-$documentReader = InvoiceSuiteDocumentReader::createFromContent($content);
-
-$documentNo = null;
-$documentReader->getDocumentNo($documentNo);
-```
+Then test the provider through the public facade classes, not only by instantiating the reader or builder directly.
 
 For building:
 
 ```php
-$documentBuilder = InvoiceSuiteDocumentBuilder::createWithFormatProvider(
-    new InvoiceSuiteMyFormatProvider()
-);
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+
+$documentBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('myformat');
 
 $documentBuilder
     ->setDocumentNo('INV-1000')
@@ -1009,81 +1183,113 @@ $documentBuilder
 $content = $documentBuilder->getContent();
 ```
 
-After building or reading, inspect the MessageBag when debugging:
+For reading:
 
 ```php
-if ($documentBuilder->hasWarningMessagesInMessageBag()) {
-    foreach ($documentBuilder->getWarningMessagesInMessageBag() as $messageBagItem) {
-        echo $messageBagItem->getMessageContent();
-    }
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+
+$documentReader = InvoiceSuiteDocumentReader::createFromContent($content);
+
+$documentNo = null;
+$documentReader->getDocumentNo($documentNo);
+```
+
+When something does not work, inspect the MessageBag:
+
+```php
+foreach ($documentBuilder->getWarningMessagesInMessageBag() as $messageBagItem) {
+    echo $messageBagItem->getMessageContent() . PHP_EOL;
 }
 ```
 
-This is especially useful when builder methods use `traceMethodEarlyExit()`.
+This is particularly useful when builder methods use `traceMethodEarlyExit()`.
 
-# Implementation checklist
+# A realistic implementation order
 
-Use this checklist when reviewing a custom format implementation:
+For a new format, this order usually works better than trying to implement everything at once.
+
+1. Add provider, reader and builder scaffolds.
+2. Make the provider discoverable.
+3. Add the root model and enough serializer metadata to serialize an empty root document.
+4. Implement provider detection against a tiny real sample document.
+5. Implement `initDocumentRootObject()` in the builder.
+6. Implement only a small set of mandatory builder methods.
+7. Serialize a minimal valid document.
+8. Read that document back through `InvoiceSuiteDocumentReader`.
+9. Implement DTO conversion.
+10. Add repeated structures such as notes, positions, taxes and references.
+11. Add XSD support if a schema exists.
+12. Add PDF support if the format really supports hybrid PDF documents.
+13. Add tests for discovery, detection, serialization, deserialization, MessageBag output and early exits.
+14. Run PHPStan and PHP-CS-Fixer.
+
+This order gives you a working vertical slice early. That is easier to debug than a large half-finished provider package.
+
+# Review checklist
+
+Use this checklist before considering a custom provider complete.
+
+## Provider
 
 - The provider is autoloadable by Composer.
-- The provider extends `InvoiceSuiteAbstractDocumentFormatProvider`.
-- The provider has a stable `getUniqueId()` value.
-- The provider returns the correct `InvoiceSuiteContentType`.
-- The provider returns a meaningful `getVersion()` value.
-- `getSerializedContentMatchesScheme()` avoids false positives.
-- The provider returns the correct root model class.
-- The provider returns a reader class derived from `InvoiceSuiteAbstractDocumentFormatReader`.
-- The provider returns a builder class derived from `InvoiceSuiteAbstractDocumentFormatBuilder`.
-- Serializer groups match the model annotations or metadata.
-- Serializer handlers are registered only when needed.
-- Serializer listeners and subscribers are registered only when needed.
-- The reader has a typed helper for the root object.
-- The builder has a typed helper for the root object.
-- The builder initializes required root values in `initDocumentRootObject()`.
-- Reader and builder methods use tracing consistently.
-- Early exits use a clear reason and a readable guard.
-- Non-fatal diagnostics are written to the MessageBag.
-- Real hard failures still throw exceptions.
-- XSD support is declared only if the schema exists and is readable.
-- PDF support is declared only if all required PDF pieces exist.
-- `composer dump-autoload` has been run after adding classes.
-- `invoicesuite:cache:rebuild` has been run after changing provider discovery.
-- `invoicesuite:providers:list` shows the provider.
-- Unit tests cover provider detection, reading, building, and important early exits.
+- The provider can be instantiated without constructor arguments.
+- `getUniqueId()` is stable and unique.
+- `getContentType()` returns the real document content type.
+- `getVersion()` returns a meaningful implementation version.
+- `getParameters()` contains stable provider-level values, not random runtime state.
+- `getSerializedContentMatchesScheme()` rejects invalid content safely.
+- Detection checks root structure and stable format/profile identifiers.
+- The root class name is correct.
+- The reader class derives from `InvoiceSuiteAbstractDocumentFormatReader`.
+- The builder class derives from `InvoiceSuiteAbstractDocumentFormatBuilder`.
+- Optional XSD support is declared only when a readable schema exists.
+- Optional PDF support is declared only when all PDF pieces exist.
 
-# Summary
+## Serializer and model
 
-A custom InvoiceSuite format should be built around one clear provider, one reader, and one builder.
+- Serializer groups match model annotations or metadata.
+- `@JMS\Type(...)` strings contain correct FQCNs.
+- Required XML namespaces are declared on the root model.
+- Repeated elements are mapped as arrays or lists correctly.
+- Custom handlers are used only for real conversion problems.
+- The builder can serialize a minimal root document.
+- The reader can deserialize a real sample document.
 
-The provider describes the format and wires everything together. The reader exposes business-oriented read access. The builder exposes business-oriented write access and initializes the root object according to provider parameters.
+## Reader
 
-The abstract reader and builder base classes already provide the important infrastructure:
+- All abstract reader methods are implemented.
+- By-reference output parameters are always set.
+- Repeated structures have clear pointer behavior.
+- DTO conversion uses reader methods where practical.
+- Public methods use tracing consistently.
+- Missing optional structures return neutral values.
 
-- current provider handling
-- serializer handling
-- root-object handling
-- MessageBag support
-- method tracing
+## Builder
 
-Use those inherited features instead of rebuilding them in custom classes.
+- All abstract builder methods are implemented.
+- `initDocumentRootObject()` writes mandatory provider-level values.
+- Builder methods map the neutral API to the model tree directly and readably.
+- Guard conditions use `traceMethodEarlyExit()` with clear reasons.
+- DTO creation uses builder methods where practical.
+- Public methods return `static` for fluent usage.
 
-For tracing, prefer a consistent method shape:
+## Diagnostics and tests
 
-```php
-$this->traceMethodEnter(__METHOD__);
-
-// do work or return through traceMethodEarlyExit()
-
-return $this->traceMethodExit(__METHOD__);
-```
-
-For diagnostics, use the MessageBag. For hard failures, throw exceptions. For optional unsupported features, return empty provider values instead of incomplete placeholder implementations.
+- MessageBag entries use sensible severity levels.
+- Tracing is useful but not noisy.
+- Provider detection has positive and negative tests.
+- Builder output can be read back by the reader.
+- Important early exits are covered by tests.
+- XSD support is tested if provided.
+- PDF support is tested if provided.
+- PHPStan passes with `build/phpstan.neon`.
+- PHP-CS-Fixer is applied with `build/phpcsfixer.php`.
 
 # Related documentation
 
-- [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture) explains the provider, reader, and builder model behind custom formats.
-- [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands) documents the `invoicesuite:providers:make`, cache, and detection commands used while developing providers.
-- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) is useful when comparing custom provider capabilities with built-in providers.
-- [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview) links to generated references for existing providers, readers, and builders.
+- [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture) explains the provider, reader and builder model behind the library.
+- [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands) documents provider generation and cache commands.
+- [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) helps compare custom provider capabilities with built-in providers.
+- [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview) links to the generated class reference pages.
 - [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains how validators use provider capabilities such as XSD support.
 - [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) explains PDF embedding from the application side.
