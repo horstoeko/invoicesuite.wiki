@@ -77,6 +77,62 @@ public static function createFromContent(string $fromContent): static
 
 Returns a value of type __static__
 
+### createFromFileWithDocumentFormatProvider <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Create reader by file with an already resolved document format provider_
+
+#### Signature
+
+```php
+public static function createFromFileWithDocumentFormatProvider(
+  string $fromFile,
+  horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider $documentFormatProvider,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| fromFile | string | :x: |
+| documentFormatProvider | horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### createFromContentWithDocumentFormatProvider <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
+
+#### Summary
+
+_Create reader by content with an already resolved document format provider_
+
+#### Signature
+
+```php
+public static function createFromContentWithDocumentFormatProvider(
+  string $fromContent,
+  horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider $documentFormatProvider,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| fromContent | string | :x: |
+| documentFormatProvider | horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
 ### copyToBuilder
 
 #### Summary

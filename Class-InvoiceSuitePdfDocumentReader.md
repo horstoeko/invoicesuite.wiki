@@ -2,27 +2,6 @@
 
 Class representing the PDF document reader
 
-`InvoiceSuitePdfDocumentReader` implements `JsonSerializable`. `json_encode($pdfReader)` serializes the detected invoice attachment under `invoice` and all other attachments under `additional`. Attachment content is Base64-encoded through `InvoiceSuitePdfExtractorAttachment`.
-
-Example output with shortened Base64 content:
-
-```json
-{
-  "invoice": {
-    "content": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
-    "filename": "factur-x.xml",
-    "mimetype": "text/xml"
-  },
-  "additional": [
-    {
-      "content": "JVBERi0xLjQK",
-      "filename": "delivery-note.pdf",
-      "mimetype": "application/pdf"
-    }
-  ]
-}
-```
-
 ## Methods
 
 ### createFromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
@@ -72,6 +51,25 @@ public static function createFromContent(string $fromContent): static
 #### Returns
 
 Returns a value of type __static__
+
+### jsonSerialize
+
+#### Summary
+
+_Specify data which should be serialized to JSON_
+
+#### Signature
+
+```php
+public function jsonSerialize(): mixed
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __mixed__
 
 ### getDocumentReader
 
