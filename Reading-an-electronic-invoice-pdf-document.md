@@ -8,6 +8,7 @@
 - [Reading the embedded invoice](#reading-the-embedded-invoice)
 - [Accessing the embedded invoice attachment](#accessing-the-embedded-invoice-attachment)
 - [Accessing additional PDF attachments](#accessing-additional-pdf-attachments)
+- [JSON serialization of PDF attachment data](#json-serialization-of-pdf-attachment-data)
 - [Converting the embedded invoice for further processing](#converting-the-embedded-invoice-for-further-processing)
 - [Practical advice](#practical-advice)
 - [Related documentation](#related-documentation)
@@ -282,6 +283,56 @@ The **invoice document attachment** is the attachment that InvoiceSuite recogniz
 The **additional document attachments** are every other embedded file that was not selected as that invoice document.
 
 That makes the PDF reader practical not only for invoice reading, but also for archive extraction and document package processing.
+
+# JSON serialization of PDF attachment data
+
+`InvoiceSuitePdfDocumentReader` implements `JsonSerializable`. You can pass the PDF reader directly to `json_encode()` when you need a technical JSON representation of the recognized invoice attachment and the additional PDF attachments:
+
+```php
+$json = json_encode($pdfReader, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+```
+
+The JSON structure contains the invoice document attachment under `invoice` and the remaining attachments under `additional`. Each serialized attachment contains the Base64-encoded `content`, the original `filename`, and the attachment `mimetype`.
+
+Example output with shortened Base64 content:
+
+```json
+{
+  "invoice": {
+    "content": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+    "filename": "factur-x.xml",
+    "mimetype": "text/xml"
+  },
+  "additional": [
+    {
+      "content": "JVBERi0xLjQK",
+      "filename": "delivery-note.pdf",
+      "mimetype": "application/pdf"
+    }
+  ]
+}
+```
+
+If you only need low-level PDF attachment extraction without invoice-provider detection, `InvoiceSuitePdfExtractor` is JSON serializable as well. In that case, `json_encode($pdfExtractor, ...)` serializes the extracted attachment list directly.
+
+Example output for `InvoiceSuitePdfExtractor` with shortened Base64 content:
+
+```json
+[
+  {
+    "content": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+    "filename": "factur-x.xml",
+    "mimetype": "text/xml"
+  },
+  {
+    "content": "JVBERi0xLjQK",
+    "filename": "delivery-note.pdf",
+    "mimetype": "application/pdf"
+  }
+]
+```
+
+Use this JSON representation for export, diagnostics, archiving, or API handover of the extracted attachment data. For business-level invoice data, continue to use the underlying document reader returned by `getDocumentReader()`.
 
 # Converting the embedded invoice for further processing
 

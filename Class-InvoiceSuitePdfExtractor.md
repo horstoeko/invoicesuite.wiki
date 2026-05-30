@@ -2,6 +2,25 @@
 
 Class representing an extractor for PDF attachments
 
+`InvoiceSuitePdfExtractor` implements `JsonSerializable`. `json_encode($pdfExtractor)` serializes the extracted attachment list directly. Each attachment contains Base64-encoded `content`, the original `filename`, and the attachment `mimetype`.
+
+Example output with shortened Base64 content:
+
+```json
+[
+  {
+    "content": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+    "filename": "factur-x.xml",
+    "mimetype": "text/xml"
+  },
+  {
+    "content": "JVBERi0xLjQK",
+    "filename": "delivery-note.pdf",
+    "mimetype": "application/pdf"
+  }
+]
+```
+
 ## Methods
 
 ### fromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>

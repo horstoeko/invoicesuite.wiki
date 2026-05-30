@@ -125,3 +125,41 @@ These classes are used when working with hybrid PDF documents or embedded invoic
 - [InvoiceSuitePdfDocumentBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentBuilder)
 - [InvoiceSuitePdfDocumentReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfDocumentReader)
 - [InvoiceSuitePdfExtractor](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfExtractor)
+
+`InvoiceSuitePdfDocumentReader` and `InvoiceSuitePdfExtractor` are also JSON serializable. This is useful for exporting or handing over extracted PDF attachment data; attachment content is represented as Base64-encoded JSON content.
+
+At a high level, `InvoiceSuitePdfDocumentReader` serializes to an object with the recognized invoice attachment and the additional attachments:
+
+```json
+{
+  "invoice": {
+    "content": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+    "filename": "factur-x.xml",
+    "mimetype": "text/xml"
+  },
+  "additional": [
+    {
+      "content": "JVBERi0xLjQK",
+      "filename": "delivery-note.pdf",
+      "mimetype": "application/pdf"
+    }
+  ]
+}
+```
+
+`InvoiceSuitePdfExtractor` serializes the attachment list directly:
+
+```json
+[
+  {
+    "content": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+    "filename": "factur-x.xml",
+    "mimetype": "text/xml"
+  },
+  {
+    "content": "JVBERi0xLjQK",
+    "filename": "delivery-note.pdf",
+    "mimetype": "application/pdf"
+  }
+]
+```
