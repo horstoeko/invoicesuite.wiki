@@ -2252,7 +2252,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Get the name of the tax representative party_
+_Get the name of the seller's tax representative party_
 
 #### Signature
 
@@ -2276,7 +2276,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first ID of the tax representative party_
+_Go to the first ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2295,7 +2295,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next ID of the tax representative party_
+_Go to the next ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2314,7 +2314,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get the ID of the tax representative party_
+_Get the ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2338,7 +2338,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first ID of the tax representative party_
+_Go to the first ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2357,7 +2357,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next ID of the tax representative party_
+_Go to the next ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2376,7 +2376,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get the Global ID of the tax representative party_
+_Get the Global ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2401,7 +2401,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first Tax Registration of the tax representative party_
+_Go to the first Tax Registration of the seller's tax representative party_
 
 #### Signature
 
@@ -2420,7 +2420,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next Tax Registration of the tax representative party_
+_Go to the next Tax Registration of the seller's tax representative party_
 
 #### Signature
 
@@ -2439,7 +2439,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get the Tax Registration of the tax representative party_
+_Get the Tax Registration of the seller's tax representative party_
 
 #### Signature
 
@@ -2467,7 +2467,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first address of the tax representative party_
+_Go to the first address of the seller's tax representative party_
 
 #### Signature
 
@@ -2486,7 +2486,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next address of the tax representative party_
+_Go to the next address of the seller's tax representative party_
 
 #### Signature
 
@@ -2505,7 +2505,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Set the address of the tax representative party_
+_Set the address of the seller's tax representative party_
 
 #### Signature
 
@@ -2543,7 +2543,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first the legal information of the tax representative party_
+_Go to the first the legal information of the seller's tax representative party_
 
 #### Signature
 
@@ -2562,7 +2562,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next the legal information of the tax representative party_
+_Go to the next the legal information of the seller's tax representative party_
 
 #### Signature
 
@@ -2581,7 +2581,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get the legal information of the tax representative party_
+_Get the legal information of the seller's tax representative party_
 
 #### Signature
 
@@ -2611,7 +2611,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first contact information of the tax representative party_
+_Go to the first contact information of the seller's tax representative party_
 
 #### Signature
 
@@ -2630,7 +2630,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next contact information of the tax representative party_
+_Go to the next contact information of the seller's tax representative party_
 
 #### Signature
 
@@ -2649,7 +2649,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get the contact information of the tax representative party_
+_Get the contact information of the seller's tax representative party_
 
 #### Signature
 
@@ -2683,7 +2683,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Go to the first communication information of the tax representative party_
+_Go to the first communication information of the seller's tax representative party_
 
 #### Signature
 
@@ -2702,7 +2702,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Go to the next communication information of the tax representative party_
+_Go to the next communication information of the seller's tax representative party_
 
 #### Signature
 
@@ -2721,7 +2721,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_Get communication information of the tax representative party_
+_Get communication information of the seller's tax representative party_
 
 #### Signature
 

@@ -2100,7 +2100,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the name of the tax representative party_
+_Set the name of the seller's tax representative party_
 
 #### Signature
 
@@ -2124,7 +2124,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add a name of the tax representative party_
+_Add a name of the seller's tax representative party_
 
 #### Signature
 
@@ -2148,7 +2148,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the ID of the tax representative party_
+_Set the ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2172,7 +2172,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add an ID to the tax representative party_
+_Add an ID to the seller's tax representative party_
 
 #### Signature
 
@@ -2196,7 +2196,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the Global ID of the tax representative party_
+_Set the Global ID of the seller's tax representative party_
 
 #### Signature
 
@@ -2224,7 +2224,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add an ID to the tax representative party_
+_Add an ID to the seller's tax representative party_
 
 #### Signature
 
@@ -2252,7 +2252,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the Tax Registration of the tax representative party_
+_Set the Tax Registration of the seller's tax representative party_
 
 #### Signature
 
@@ -2280,7 +2280,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add an Tax Registration to the tax representative party_
+_Add an Tax Registration to the seller's tax representative party_
 
 #### Signature
 
@@ -2308,7 +2308,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the address of the tax representative party_
+_Set the address of the seller's tax representative party_
 
 #### Signature
 
@@ -2346,7 +2346,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add an address to the tax representative party_
+_Add an address to the seller's tax representative party_
 
 #### Signature
 
@@ -2384,7 +2384,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the legal information of the tax representative party_
+_Set the legal information of the seller's tax representative party_
 
 #### Signature
 
@@ -2414,7 +2414,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add a legal information of the tax representative party_
+_Add a legal information of the seller's tax representative party_
 
 #### Signature
 
@@ -2444,7 +2444,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set the contact information of the tax representative party_
+_Set the contact information of the seller's tax representative party_
 
 #### Signature
 
@@ -2478,7 +2478,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add contact information of the tax representative party_
+_Add contact information of the seller's tax representative party_
 
 #### Signature
 
@@ -2512,7 +2512,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Set communication information of the tax representative party_
+_Set communication information of the seller's tax representative party_
 
 #### Signature
 
@@ -2537,7 +2537,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Add a communication information of the tax representative party_
+_Add a communication information of the seller's tax representative party_
 
 #### Signature
 
