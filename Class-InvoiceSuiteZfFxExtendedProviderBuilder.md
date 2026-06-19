@@ -2095,16 +2095,16 @@ public function addDocumentBuyerCommunication(?string $newType = null, ?string $
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeName
+### setDocumentTaxRepresentativeName
 
 #### Summary
 
-_Set the name of the seller's tax representative party_
+_Set the name of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeName(?string $newName = null): static
+public function setDocumentTaxRepresentativeName(?string $newName = null): static
 {
 }
 
@@ -2119,16 +2119,16 @@ public function setDocumentSellerTaxRepresentativeName(?string $newName = null):
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeName
+### addDocumentTaxRepresentativeName
 
 #### Summary
 
-_Add a name of the seller's tax representative party_
+_Add a name of the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeName(?string $newName = null): static
+public function addDocumentTaxRepresentativeName(?string $newName = null): static
 {
 }
 
@@ -2143,16 +2143,16 @@ public function addDocumentSellerTaxRepresentativeName(?string $newName = null):
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeId
+### setDocumentTaxRepresentativeId
 
 #### Summary
 
-_Set the ID of the seller's tax representative party_
+_Set the ID of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeId(?string $newId = null): static
+public function setDocumentTaxRepresentativeId(?string $newId = null): static
 {
 }
 
@@ -2167,16 +2167,16 @@ public function setDocumentSellerTaxRepresentativeId(?string $newId = null): sta
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeId
+### addDocumentTaxRepresentativeId
 
 #### Summary
 
-_Add an ID to the seller's tax representative party_
+_Add an ID to the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeId(?string $newId = null): static
+public function addDocumentTaxRepresentativeId(?string $newId = null): static
 {
 }
 
@@ -2191,16 +2191,16 @@ public function addDocumentSellerTaxRepresentativeId(?string $newId = null): sta
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeGlobalId
+### setDocumentTaxRepresentativeGlobalId
 
 #### Summary
 
-_Set the Global ID of the seller's tax representative party_
+_Set the Global ID of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeGlobalId(
+public function setDocumentTaxRepresentativeGlobalId(
   ?string $newGlobalId = null,
   ?string $newGlobalIdType = null,
 ): static
@@ -2219,16 +2219,16 @@ public function setDocumentSellerTaxRepresentativeGlobalId(
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeGlobalId
+### addDocumentTaxRepresentativeGlobalId
 
 #### Summary
 
-_Add an ID to the seller's tax representative party_
+_Add an ID to the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeGlobalId(
+public function addDocumentTaxRepresentativeGlobalId(
   ?string $newGlobalId = null,
   ?string $newGlobalIdType = null,
 ): static
@@ -2247,16 +2247,16 @@ public function addDocumentSellerTaxRepresentativeGlobalId(
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeTaxRegistration
+### setDocumentTaxRepresentativeTaxRegistration
 
 #### Summary
 
-_Set the Tax Registration of the seller's tax representative party_
+_Set the Tax Registration of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeTaxRegistration(
+public function setDocumentTaxRepresentativeTaxRegistration(
   ?string $newTaxRegistrationType = null,
   ?string $newTaxRegistrationId = null,
 ): static
@@ -2275,16 +2275,16 @@ public function setDocumentSellerTaxRepresentativeTaxRegistration(
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeTaxRegistration
+### addDocumentTaxRepresentativeTaxRegistration
 
 #### Summary
 
-_Add an Tax Registration to the seller's tax representative party_
+_Add an Tax Registration to the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeTaxRegistration(
+public function addDocumentTaxRepresentativeTaxRegistration(
   ?string $newTaxRegistrationType = null,
   ?string $newTaxRegistrationId = null,
 ): static
@@ -2303,16 +2303,16 @@ public function addDocumentSellerTaxRepresentativeTaxRegistration(
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeAddress
+### setDocumentTaxRepresentativeAddress
 
 #### Summary
 
-_Set the address of the seller's tax representative party_
+_Set the address of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeAddress(
+public function setDocumentTaxRepresentativeAddress(
   ?string $newAddressLine1 = null,
   ?string $newAddressLine2 = null,
   ?string $newAddressLine3 = null,
@@ -2341,16 +2341,16 @@ public function setDocumentSellerTaxRepresentativeAddress(
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeAddress
+### addDocumentTaxRepresentativeAddress
 
 #### Summary
 
-_Add an address to the seller's tax representative party_
+_Add an address to the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeAddress(
+public function addDocumentTaxRepresentativeAddress(
   ?string $newAddressLine1 = null,
   ?string $newAddressLine2 = null,
   ?string $newAddressLine3 = null,
@@ -2379,16 +2379,16 @@ public function addDocumentSellerTaxRepresentativeAddress(
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeLegalOrganisation
+### setDocumentTaxRepresentativeLegalOrganisation
 
 #### Summary
 
-_Set the legal information of the seller's tax representative party_
+_Set the legal information of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeLegalOrganisation(
+public function setDocumentTaxRepresentativeLegalOrganisation(
   ?string $newType = null,
   ?string $newId = null,
   ?string $newName = null,
@@ -2409,16 +2409,16 @@ public function setDocumentSellerTaxRepresentativeLegalOrganisation(
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeLegalOrganisation
+### addDocumentTaxRepresentativeLegalOrganisation
 
 #### Summary
 
-_Set the legal information of the seller's tax representative party_
+_Set the legal information of the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeLegalOrganisation(
+public function addDocumentTaxRepresentativeLegalOrganisation(
   ?string $newType = null,
   ?string $newId = null,
   ?string $newName = null,
@@ -2439,16 +2439,16 @@ public function addDocumentSellerTaxRepresentativeLegalOrganisation(
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeContact
+### setDocumentTaxRepresentativeContact
 
 #### Summary
 
-_Set the contact information of the seller's tax representative party_
+_Set the contact information of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeContact(
+public function setDocumentTaxRepresentativeContact(
   ?string $newPersonName = null,
   ?string $newDepartmentName = null,
   ?string $newPhoneNumber = null,
@@ -2473,16 +2473,16 @@ public function setDocumentSellerTaxRepresentativeContact(
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeContact
+### addDocumentTaxRepresentativeContact
 
 #### Summary
 
-_Add contact information of the seller's tax representative party_
+_Add contact information of the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeContact(
+public function addDocumentTaxRepresentativeContact(
   ?string $newPersonName = null,
   ?string $newDepartmentName = null,
   ?string $newPhoneNumber = null,
@@ -2507,16 +2507,16 @@ public function addDocumentSellerTaxRepresentativeContact(
 
 Returns a value of type __static__
 
-### setDocumentSellerTaxRepresentativeCommunication
+### setDocumentTaxRepresentativeCommunication
 
 #### Summary
 
-_Set communication information of the seller's tax representative party_
+_Set communication information of the tax representative party_
 
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeCommunication(?string $newType = null, ?string $newUri = null): static
+public function setDocumentTaxRepresentativeCommunication(?string $newType = null, ?string $newUri = null): static
 {
 }
 
@@ -2532,16 +2532,16 @@ public function setDocumentSellerTaxRepresentativeCommunication(?string $newType
 
 Returns a value of type __static__
 
-### addDocumentSellerTaxRepresentativeCommunication
+### addDocumentTaxRepresentativeCommunication
 
 #### Summary
 
-_Add a communication information of the seller's tax representative party_
+_Add a communication information of the tax representative party_
 
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeCommunication(?string $newType = null, ?string $newUri = null): static
+public function addDocumentTaxRepresentativeCommunication(?string $newType = null, ?string $newUri = null): static
 {
 }
 

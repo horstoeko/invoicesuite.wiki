@@ -2517,7 +2517,10 @@ _Set communication information of the seller's tax representative party_
 #### Signature
 
 ```php
-public function setDocumentSellerTaxRepresentativeCommunication(?string $newType = null, ?string $newUri = null): static
+public function setDocumentSellerTaxRepresentativeCommunication(
+  ?string $newType = null,
+  ?string $newUri = null,
+): static
 {
 }
 
@@ -2542,7 +2545,10 @@ _Add a communication information of the seller's tax representative party_
 #### Signature
 
 ```php
-public function addDocumentSellerTaxRepresentativeCommunication(?string $newType = null, ?string $newUri = null): static
+public function addDocumentSellerTaxRepresentativeCommunication(
+  ?string $newType = null,
+  ?string $newUri = null,
+): static
 {
 }
 
