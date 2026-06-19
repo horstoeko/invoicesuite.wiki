@@ -726,7 +726,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">The full formal name under which the party is registered</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeName()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeName()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-63</code></td>
@@ -734,7 +734,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Tax identification number</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeTaxRegistration()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeTaxRegistration()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-63-0</code></td>
@@ -742,7 +742,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeTaxRegistration()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeTaxRegistration()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-64</code></td>
@@ -750,7 +750,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-65</code></td>
@@ -758,7 +758,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-66</code></td>
@@ -766,7 +766,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Name of the city or municipality in which the party's address is located</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-67</code></td>
@@ -774,7 +774,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-68</code></td>
@@ -782,7 +782,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Region or federal state in which the party's address is located</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-69</code></td>
@@ -790,7 +790,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Country in which the party's address is located</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-70</code></td>
@@ -1630,7 +1630,7 @@ The following table lists all annotated standard BT rules currently found in the
       <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeAddress()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-165</code></td>
@@ -2499,7 +2499,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeId()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeId()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-117</code></td>
@@ -2507,7 +2507,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">A global identifier of the party</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeGlobalId()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeGlobalId()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-117-1</code></td>
@@ -2515,7 +2515,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Type of the global identifier of the party</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeGlobalId()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeGlobalId()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-118</code></td>
@@ -2523,7 +2523,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Identification number of the legal registration of the party</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeLegalOrganisation()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-118-0</code></td>
@@ -2531,7 +2531,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Type of the identification number of the legal registration of the party</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeLegalOrganisation()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-119</code></td>
@@ -2539,7 +2539,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Name by which the party is known, if different from the party's name</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeLegalOrganisation()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeLegalOrganisation()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-120</code></td>
@@ -2547,7 +2547,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Name of contact person or department or office for the contact point</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeContact()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-121</code></td>
@@ -2555,7 +2555,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Name of the department for the contact point</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeContact()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-122</code></td>
@@ -2563,7 +2563,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Telephone number for the contact point</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeContact()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-123</code></td>
@@ -2571,7 +2571,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">Fax number of the contact point</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeContact()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-124</code></td>
@@ -2579,7 +2579,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">E-Mail address of the contact point</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeContact()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeContact()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-125</code></td>
@@ -2587,7 +2587,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">The party's electronic address</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeCommunication()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeCommunication()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-125-0</code></td>
@@ -2595,7 +2595,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td valign="top">The type for the party's electronic address</td>
     </tr>
     <tr>
-      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentTaxRepresentativeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentTaxRepresentativeCommunication()</code></td>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeCommunication()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-126</code></td>

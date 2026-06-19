@@ -2248,7 +2248,7 @@ public function getDocumentBuyerCommunication(?string $newType, ?string $newUri)
 
 Returns a value of type __static__
 
-### getDocumentTaxRepresentativeName
+### getDocumentSellerTaxRepresentativeName
 
 #### Summary
 
@@ -2257,7 +2257,7 @@ _Get the name of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeName(?string $newName): static
+public function getDocumentSellerTaxRepresentativeName(?string $newName): static
 {
 }
 
@@ -2272,7 +2272,7 @@ public function getDocumentTaxRepresentativeName(?string $newName): static
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeId
+### firstDocumentSellerTaxRepresentativeId
 
 #### Summary
 
@@ -2281,7 +2281,7 @@ _Go to the first ID of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeId(): bool
+public function firstDocumentSellerTaxRepresentativeId(): bool
 {
 }
 
@@ -2291,7 +2291,7 @@ public function firstDocumentTaxRepresentativeId(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeId
+### nextDocumentSellerTaxRepresentativeId
 
 #### Summary
 
@@ -2300,7 +2300,7 @@ _Go to the next ID of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeId(): bool
+public function nextDocumentSellerTaxRepresentativeId(): bool
 {
 }
 
@@ -2310,7 +2310,7 @@ public function nextDocumentTaxRepresentativeId(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeId
+### getDocumentSellerTaxRepresentativeId
 
 #### Summary
 
@@ -2319,7 +2319,7 @@ _Get the ID of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeId(?string $newId): static
+public function getDocumentSellerTaxRepresentativeId(?string $newId): static
 {
 }
 
@@ -2334,7 +2334,7 @@ public function getDocumentTaxRepresentativeId(?string $newId): static
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeGlobalId
+### firstDocumentSellerTaxRepresentativeGlobalId
 
 #### Summary
 
@@ -2343,7 +2343,7 @@ _Go to the first global ID of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeGlobalId(): bool
+public function firstDocumentSellerTaxRepresentativeGlobalId(): bool
 {
 }
 
@@ -2353,7 +2353,7 @@ public function firstDocumentTaxRepresentativeGlobalId(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeGlobalId
+### nextDocumentSellerTaxRepresentativeGlobalId
 
 #### Summary
 
@@ -2362,7 +2362,7 @@ _Go to the next global ID of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeGlobalId(): bool
+public function nextDocumentSellerTaxRepresentativeGlobalId(): bool
 {
 }
 
@@ -2372,7 +2372,7 @@ public function nextDocumentTaxRepresentativeGlobalId(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeGlobalId
+### getDocumentSellerTaxRepresentativeGlobalId
 
 #### Summary
 
@@ -2381,7 +2381,7 @@ _Get the Global ID of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentSellerTaxRepresentativeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
 {
 }
 
@@ -2397,7 +2397,7 @@ public function getDocumentTaxRepresentativeGlobalId(?string $newGlobalId, ?stri
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeTaxRegistration
+### firstDocumentSellerTaxRepresentativeTaxRegistration
 
 #### Summary
 
@@ -2406,7 +2406,7 @@ _Go to the first Tax Registration of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeTaxRegistration(): bool
+public function firstDocumentSellerTaxRepresentativeTaxRegistration(): bool
 {
 }
 
@@ -2416,7 +2416,7 @@ public function firstDocumentTaxRepresentativeTaxRegistration(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeTaxRegistration
+### nextDocumentSellerTaxRepresentativeTaxRegistration
 
 #### Summary
 
@@ -2425,7 +2425,7 @@ _Go to the next Tax Registration of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeTaxRegistration(): bool
+public function nextDocumentSellerTaxRepresentativeTaxRegistration(): bool
 {
 }
 
@@ -2435,7 +2435,7 @@ public function nextDocumentTaxRepresentativeTaxRegistration(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeTaxRegistration
+### getDocumentSellerTaxRepresentativeTaxRegistration
 
 #### Summary
 
@@ -2444,7 +2444,7 @@ _Get the Tax Registration of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeTaxRegistration(
+public function getDocumentSellerTaxRepresentativeTaxRegistration(
   ?string $newTaxRegistrationType,
   ?string $newTaxRegistrationId,
 ): static
@@ -2463,7 +2463,7 @@ public function getDocumentTaxRepresentativeTaxRegistration(
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeAddress
+### firstDocumentSellerTaxRepresentativeAddress
 
 #### Summary
 
@@ -2472,7 +2472,7 @@ _Go to the first address of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeAddress(): bool
+public function firstDocumentSellerTaxRepresentativeAddress(): bool
 {
 }
 
@@ -2482,7 +2482,7 @@ public function firstDocumentTaxRepresentativeAddress(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeAddress
+### nextDocumentSellerTaxRepresentativeAddress
 
 #### Summary
 
@@ -2491,7 +2491,7 @@ _Go to the next address of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeAddress(): bool
+public function nextDocumentSellerTaxRepresentativeAddress(): bool
 {
 }
 
@@ -2501,7 +2501,7 @@ public function nextDocumentTaxRepresentativeAddress(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeAddress
+### getDocumentSellerTaxRepresentativeAddress
 
 #### Summary
 
@@ -2510,7 +2510,7 @@ _Set the address of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeAddress(
+public function getDocumentSellerTaxRepresentativeAddress(
   ?string $newAddressLine1,
   ?string $newAddressLine2,
   ?string $newAddressLine3,
@@ -2539,7 +2539,7 @@ public function getDocumentTaxRepresentativeAddress(
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeLegalOrganisation
+### firstDocumentSellerTaxRepresentativeLegalOrganisation
 
 #### Summary
 
@@ -2548,7 +2548,7 @@ _Go to the first the legal information of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeLegalOrganisation(): bool
+public function firstDocumentSellerTaxRepresentativeLegalOrganisation(): bool
 {
 }
 
@@ -2558,7 +2558,7 @@ public function firstDocumentTaxRepresentativeLegalOrganisation(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeLegalOrganisation
+### nextDocumentSellerTaxRepresentativeLegalOrganisation
 
 #### Summary
 
@@ -2567,7 +2567,7 @@ _Go to the next the legal information of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeLegalOrganisation(): bool
+public function nextDocumentSellerTaxRepresentativeLegalOrganisation(): bool
 {
 }
 
@@ -2577,7 +2577,7 @@ public function nextDocumentTaxRepresentativeLegalOrganisation(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeLegalOrganisation
+### getDocumentSellerTaxRepresentativeLegalOrganisation
 
 #### Summary
 
@@ -2586,7 +2586,7 @@ _Get the legal information of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeLegalOrganisation(
+public function getDocumentSellerTaxRepresentativeLegalOrganisation(
   ?string $newType,
   ?string $newId,
   ?string $newName,
@@ -2607,7 +2607,7 @@ public function getDocumentTaxRepresentativeLegalOrganisation(
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeContact
+### firstDocumentSellerTaxRepresentativeContact
 
 #### Summary
 
@@ -2616,7 +2616,7 @@ _Go to the first contact information of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeContact(): bool
+public function firstDocumentSellerTaxRepresentativeContact(): bool
 {
 }
 
@@ -2626,7 +2626,7 @@ public function firstDocumentTaxRepresentativeContact(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeContact
+### nextDocumentSellerTaxRepresentativeContact
 
 #### Summary
 
@@ -2635,7 +2635,7 @@ _Go to the next contact information of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeContact(): bool
+public function nextDocumentSellerTaxRepresentativeContact(): bool
 {
 }
 
@@ -2645,7 +2645,7 @@ public function nextDocumentTaxRepresentativeContact(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeContact
+### getDocumentSellerTaxRepresentativeContact
 
 #### Summary
 
@@ -2654,7 +2654,7 @@ _Get the contact information of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeContact(
+public function getDocumentSellerTaxRepresentativeContact(
   ?string $newPersonName,
   ?string $newDepartmentName,
   ?string $newPhoneNumber,
@@ -2679,7 +2679,7 @@ public function getDocumentTaxRepresentativeContact(
 
 Returns a value of type __static__
 
-### firstDocumentTaxRepresentativeCommunication
+### firstDocumentSellerTaxRepresentativeCommunication
 
 #### Summary
 
@@ -2688,7 +2688,7 @@ _Go to the first communication information of the tax representative party_
 #### Signature
 
 ```php
-public function firstDocumentTaxRepresentativeCommunication(): bool
+public function firstDocumentSellerTaxRepresentativeCommunication(): bool
 {
 }
 
@@ -2698,7 +2698,7 @@ public function firstDocumentTaxRepresentativeCommunication(): bool
 
 Returns a value of type __bool__
 
-### nextDocumentTaxRepresentativeCommunication
+### nextDocumentSellerTaxRepresentativeCommunication
 
 #### Summary
 
@@ -2707,7 +2707,7 @@ _Go to the next communication information of the tax representative party_
 #### Signature
 
 ```php
-public function nextDocumentTaxRepresentativeCommunication(): bool
+public function nextDocumentSellerTaxRepresentativeCommunication(): bool
 {
 }
 
@@ -2717,7 +2717,7 @@ public function nextDocumentTaxRepresentativeCommunication(): bool
 
 Returns a value of type __bool__
 
-### getDocumentTaxRepresentativeCommunication
+### getDocumentSellerTaxRepresentativeCommunication
 
 #### Summary
 
@@ -2726,7 +2726,7 @@ _Get communication information of the tax representative party_
 #### Signature
 
 ```php
-public function getDocumentTaxRepresentativeCommunication(?string $newType, ?string $newUri): static
+public function getDocumentSellerTaxRepresentativeCommunication(?string $newType, ?string $newUri): static
 {
 }
 
