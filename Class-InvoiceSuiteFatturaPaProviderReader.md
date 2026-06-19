@@ -2742,6 +2742,500 @@ public function getDocumentSellerTaxRepresentativeCommunication(?string $newType
 
 Returns a value of type __static__
 
+### getDocumentBuyerTaxRepresentativeName
+
+#### Summary
+
+_Get the name of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeName(?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeId
+
+#### Summary
+
+_Go to the first ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeId
+
+#### Summary
+
+_Go to the next ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeId
+
+#### Summary
+
+_Get the ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeId(?string $newId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeGlobalId
+
+#### Summary
+
+_Go to the first global ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeGlobalId
+
+#### Summary
+
+_Go to the next global ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeGlobalId
+
+#### Summary
+
+_Get the Global ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+_Go to the first Tax Registration of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+_Go to the next Tax Registration of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+_Get the Tax Registration of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeTaxRegistration(
+  ?string $newTaxRegistrationType,
+  ?string $newTaxRegistrationId,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeAddress
+
+#### Summary
+
+_Go to the first address of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeAddress
+
+#### Summary
+
+_Go to the next address of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeAddress
+
+#### Summary
+
+_Get the address of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeAddress(
+  ?string $newAddressLine1,
+  ?string $newAddressLine2,
+  ?string $newAddressLine3,
+  ?string $newPostcode,
+  ?string $newCity,
+  ?string $newCountryId,
+  ?string $newSubDivision,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeLegalOrganisation
+
+#### Summary
+
+_Go to the first the legal information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeLegalOrganisation
+
+#### Summary
+
+_Go to the next the legal information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeLegalOrganisation
+
+#### Summary
+
+_Get the legal information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeLegalOrganisation(
+  ?string $newType,
+  ?string $newId,
+  ?string $newName,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Go to the first contact information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Go to the next contact information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Get the contact information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeContact(
+  ?string $newPersonName,
+  ?string $newDepartmentName,
+  ?string $newPhoneNumber,
+  ?string $newFaxNumber,
+  ?string $newEmailAddress,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerTaxRepresentativeCommunication
+
+#### Summary
+
+_Go to the first communication information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerTaxRepresentativeCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerTaxRepresentativeCommunication
+
+#### Summary
+
+_Go to the next communication information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerTaxRepresentativeCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerTaxRepresentativeCommunication
+
+#### Summary
+
+_Get communication information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeCommunication(?string $newType, ?string $newUri): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
 ### getDocumentProductEndUserName
 
 #### Summary

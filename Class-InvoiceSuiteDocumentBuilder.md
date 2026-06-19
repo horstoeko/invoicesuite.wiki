@@ -2897,6 +2897,474 @@ public function addDocumentSellerTaxRepresentativeCommunication(
 
 Returns a value of type __static__
 
+### setDocumentBuyerTaxRepresentativeName
+
+#### Summary
+
+_Set the name of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeName
+
+#### Summary
+
+_Add a name of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeId
+
+#### Summary
+
+_Set the ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeId
+
+#### Summary
+
+_Add an ID to the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeGlobalId
+
+#### Summary
+
+_Set the Global ID of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeGlobalId(
+  ?string $newGlobalId = null,
+  ?string $newGlobalIdType = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeGlobalId
+
+#### Summary
+
+_Add an ID to the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeGlobalId(
+  ?string $newGlobalId = null,
+  ?string $newGlobalIdType = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+_Set the Tax Registration of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeTaxRegistration
+
+#### Summary
+
+_Add an Tax Registration to the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeAddress
+
+#### Summary
+
+_Set the address of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeAddress
+
+#### Summary
+
+_Add an address to the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeLegalOrganisation
+
+#### Summary
+
+_Set the legal information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeLegalOrganisation
+
+#### Summary
+
+_Add a legal information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Set the contact information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeContact
+
+#### Summary
+
+_Add contact information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerTaxRepresentativeCommunication
+
+#### Summary
+
+_Set communication information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeCommunication(
+  ?string $newType = null,
+  ?string $newUri = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeCommunication
+
+#### Summary
+
+_Add a communication information of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeCommunication(
+  ?string $newType = null,
+  ?string $newUri = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentProductEndUserName
 
 #### Summary
