@@ -3236,6 +3236,986 @@ public function getDocumentBuyerTaxRepresentativeCommunication(?string $newType,
 
 Returns a value of type __static__
 
+### getDocumentSalesAgentName
+
+#### Summary
+
+_Get the name of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentName(?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentId
+
+#### Summary
+
+_Go to the first ID of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentId
+
+#### Summary
+
+_Go to the next ID of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentId
+
+#### Summary
+
+_Get the ID of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentId(?string $newId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentGlobalId
+
+#### Summary
+
+_Go to the first global ID of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentGlobalId
+
+#### Summary
+
+_Go to the next global ID of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentGlobalId
+
+#### Summary
+
+_Get the Global ID of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentTaxRegistration
+
+#### Summary
+
+_Go to the first Tax Registration of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentTaxRegistration
+
+#### Summary
+
+_Go to the next Tax Registration of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentTaxRegistration
+
+#### Summary
+
+_Get the Tax Registration of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentTaxRegistration(
+  ?string $newTaxRegistrationType,
+  ?string $newTaxRegistrationId,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentAddress
+
+#### Summary
+
+_Go to the first address of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentAddress
+
+#### Summary
+
+_Go to the next address of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentAddress
+
+#### Summary
+
+_Get the address of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentAddress(
+  ?string $newAddressLine1,
+  ?string $newAddressLine2,
+  ?string $newAddressLine3,
+  ?string $newPostcode,
+  ?string $newCity,
+  ?string $newCountryId,
+  ?string $newSubDivision,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentLegalOrganisation
+
+#### Summary
+
+_Go to the first the legal information of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentLegalOrganisation
+
+#### Summary
+
+_Go to the next the legal information of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentLegalOrganisation
+
+#### Summary
+
+_Get the legal information of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentContact
+
+#### Summary
+
+_Go to the first contact information of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentContact
+
+#### Summary
+
+_Go to the next contact information of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentContact
+
+#### Summary
+
+_Get the contact information of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentContact(
+  ?string $newPersonName,
+  ?string $newDepartmentName,
+  ?string $newPhoneNumber,
+  ?string $newFaxNumber,
+  ?string $newEmailAddress,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSalesAgentCommunication
+
+#### Summary
+
+_Go to the first communication information of the sales agent party_
+
+#### Signature
+
+```php
+public function firstDocumentSalesAgentCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSalesAgentCommunication
+
+#### Summary
+
+_Go to the next communication information of the sales agent party_
+
+#### Signature
+
+```php
+public function nextDocumentSalesAgentCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSalesAgentCommunication
+
+#### Summary
+
+_Get communication information of the sales agent party_
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentCommunication(?string $newType, ?string $newUri): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentBuyerAgentName
+
+#### Summary
+
+_Get the name of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentName(?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentId
+
+#### Summary
+
+_Go to the first ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentId
+
+#### Summary
+
+_Go to the next ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentId
+
+#### Summary
+
+_Get the ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentId(?string $newId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentGlobalId
+
+#### Summary
+
+_Go to the first global ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentGlobalId
+
+#### Summary
+
+_Go to the next global ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentGlobalId
+
+#### Summary
+
+_Get the Global ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentTaxRegistration
+
+#### Summary
+
+_Go to the first Tax Registration of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentTaxRegistration
+
+#### Summary
+
+_Go to the next Tax Registration of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentTaxRegistration
+
+#### Summary
+
+_Get the Tax Registration of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentTaxRegistration(
+  ?string $newTaxRegistrationType,
+  ?string $newTaxRegistrationId,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentAddress
+
+#### Summary
+
+_Go to the first address of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentAddress
+
+#### Summary
+
+_Go to the next address of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentAddress
+
+#### Summary
+
+_Get the address of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentAddress(
+  ?string $newAddressLine1,
+  ?string $newAddressLine2,
+  ?string $newAddressLine3,
+  ?string $newPostcode,
+  ?string $newCity,
+  ?string $newCountryId,
+  ?string $newSubDivision,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentLegalOrganisation
+
+#### Summary
+
+_Go to the first the legal information of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentLegalOrganisation
+
+#### Summary
+
+_Go to the next the legal information of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentLegalOrganisation
+
+#### Summary
+
+_Get the legal information of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentContact
+
+#### Summary
+
+_Go to the first contact information of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentContact
+
+#### Summary
+
+_Go to the next contact information of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentContact
+
+#### Summary
+
+_Get the contact information of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentContact(
+  ?string $newPersonName,
+  ?string $newDepartmentName,
+  ?string $newPhoneNumber,
+  ?string $newFaxNumber,
+  ?string $newEmailAddress,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerAgentCommunication
+
+#### Summary
+
+_Go to the first communication information of the buyer agent party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerAgentCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerAgentCommunication
+
+#### Summary
+
+_Go to the next communication information of the buyer agent party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerAgentCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerAgentCommunication
+
+#### Summary
+
+_Get communication information of the buyer agent party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentCommunication(?string $newType, ?string $newUri): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
 ### getDocumentProductEndUserName
 
 #### Summary
@@ -6659,6 +7639,496 @@ _Get communication information of the Payee party_
 
 ```php
 public function getDocumentPayeeCommunication(?string $newType, ?string $newUri): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentPayerName
+
+#### Summary
+
+_Get the name of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerName(?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerId
+
+#### Summary
+
+_Go to the first ID of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerId
+
+#### Summary
+
+_Go to the next ID of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerId
+
+#### Summary
+
+_Get the ID of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerId(?string $newId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerGlobalId
+
+#### Summary
+
+_Go to the first global ID of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerGlobalId
+
+#### Summary
+
+_Go to the next global ID of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerGlobalId
+
+#### Summary
+
+_Get the Global ID of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerTaxRegistration
+
+#### Summary
+
+_Go to the first Tax Registration of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerTaxRegistration
+
+#### Summary
+
+_Go to the next Tax Registration of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerTaxRegistration
+
+#### Summary
+
+_Get the Tax Registration of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerTaxRegistration(
+  ?string $newTaxRegistrationType,
+  ?string $newTaxRegistrationId,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerAddress
+
+#### Summary
+
+_Go to the first address of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerAddress
+
+#### Summary
+
+_Go to the next address of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerAddress
+
+#### Summary
+
+_Set the address of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerAddress(
+  ?string $newAddressLine1,
+  ?string $newAddressLine2,
+  ?string $newAddressLine3,
+  ?string $newPostcode,
+  ?string $newCity,
+  ?string $newCountryId,
+  ?string $newSubDivision,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerLegalOrganisation
+
+#### Summary
+
+_Go to the first the legal information of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerLegalOrganisation
+
+#### Summary
+
+_Go to the next the legal information of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerLegalOrganisation
+
+#### Summary
+
+_Get the legal information of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerContact
+
+#### Summary
+
+_Go to the first contact information of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerContact
+
+#### Summary
+
+_Go to the next contact information of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerContact
+
+#### Summary
+
+_Get the contact information of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerContact(
+  ?string $newPersonName,
+  ?string $newDepartmentName,
+  ?string $newPhoneNumber,
+  ?string $newFaxNumber,
+  ?string $newEmailAddress,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPayerCommunication
+
+#### Summary
+
+_Go to the first communication information of the Payer party_
+
+#### Signature
+
+```php
+public function firstDocumentPayerCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPayerCommunication
+
+#### Summary
+
+_Go to the next communication information of the Payer party_
+
+#### Signature
+
+```php
+public function nextDocumentPayerCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPayerCommunication
+
+#### Summary
+
+_Get communication information of the Payer party_
+
+#### Signature
+
+```php
+public function getDocumentPayerCommunication(?string $newType, ?string $newUri): static
 {
 }
 

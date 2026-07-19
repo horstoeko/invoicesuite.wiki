@@ -3035,6 +3035,918 @@ public function addDocumentBuyerTaxRepresentativeCommunication(
 
 Returns a value of type __static__
 
+### setDocumentSalesAgentName
+
+#### Summary
+
+_Set the name of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | __BT-X-335, From EXTENDED__ The full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentName
+
+#### Summary
+
+_Add a name of the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | __BT-X-335, From EXTENDED__ The full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentId
+
+#### Summary
+
+_Set the ID of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | __BT-X-337, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentId
+
+#### Summary
+
+_Add an ID to the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | __BT-X-337, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentGlobalId
+
+#### Summary
+
+_Set the Global ID of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentGlobalId(?string $newGlobalId = null, ?string $newGlobalIdType = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | __BT-X-338, From EXTENDED__ A global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | __BT-X-338-0, From EXTENDED__ Type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentGlobalId
+
+#### Summary
+
+_Add an ID to the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentGlobalId(?string $newGlobalId = null, ?string $newGlobalIdType = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | __BT-X-338, From EXTENDED__ A global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | __BT-X-338-0, From EXTENDED__ Type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentTaxRegistration
+
+#### Summary
+
+_Set the Tax Registration of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | __BT-340-0, From EXTENDED__ Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | __BT-340, From EXTENDED__ Tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentTaxRegistration
+
+#### Summary
+
+_Add an Tax Registration to the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | __BT-340-0, From EXTENDED__ Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | __BT-340, From EXTENDED__ Tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentAddress
+
+#### Summary
+
+_Set the address of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | __BT-349, From EXTENDED__ The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | __BT-350, From EXTENDED__ Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | __BT-351, From EXTENDED__ Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | __BT-348, From EXTENDED__ Zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | __BT-352, From EXTENDED__ Name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | __BT-353, From EXTENDED__ Country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | __BT-354, From EXTENDED__ Region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentAddress
+
+#### Summary
+
+_Add an address to the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | __BT-349, From EXTENDED__ The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | __BT-350, From EXTENDED__ Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | __BT-351, From EXTENDED__ Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | __BT-348, From EXTENDED__ Zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | __BT-352, From EXTENDED__ Name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | __BT-353, From EXTENDED__ Country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | __BT-354, From EXTENDED__ Region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentLegalOrganisation
+
+#### Summary
+
+_Set the legal information of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-339-0, From EXTENDED__ Type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | __BT-X-339, From EXTENDED__ Identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | __BT-X-336, From EXTENDED__ Name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentLegalOrganisation
+
+#### Summary
+
+_Set the legal information of the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-339-0, From EXTENDED__ Type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | __BT-X-339, From EXTENDED__ Identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | __BT-X-336, From EXTENDED__ Name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentContact
+
+#### Summary
+
+_Set the contact information of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | __BT-X-342, From EXTENDED__ Name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | __BT-X-343, From EXTENDED__ Name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | __BT-X-344, From EXTENDED__ Telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | __BT-X-345, From EXTENDED__ Fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | __BT-X-346, From EXTENDED__ E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentContact
+
+#### Summary
+
+_Add contact information of the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | __BT-X-342, From EXTENDED__ Name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | __BT-X-343, From EXTENDED__ Name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | __BT-X-344, From EXTENDED__ Telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | __BT-X-345, From EXTENDED__ Fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | __BT-X-346, From EXTENDED__ E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentCommunication
+
+#### Summary
+
+_Set communication information of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentCommunication(?string $newType = null, ?string $newUri = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-341-0, From EXTENDED__ The type for the party's electronic address
+| newUri | string | :heavy_check_mark: | __BT-X-341, From EXTENDED__ The party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentCommunication
+
+#### Summary
+
+_Add a communication information of the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentCommunication(?string $newType = null, ?string $newUri = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-341-0, From EXTENDED__ The type for the party's electronic address
+| newUri | string | :heavy_check_mark: | __BT-X-341, From EXTENDED__ The party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentName
+
+#### Summary
+
+_Set the name of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | __BT-X-406, From EXTENDED__ The full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentName
+
+#### Summary
+
+_Add a name of the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | __BT-X-406, From EXTENDED__ The full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentId
+
+#### Summary
+
+_Set the ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | __BT-X-408, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentId
+
+#### Summary
+
+_Add an ID to the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | __BT-X-408, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentGlobalId
+
+#### Summary
+
+_Set the Global ID of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentGlobalId(?string $newGlobalId = null, ?string $newGlobalIdType = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | __BT-X-409, From EXTENDED__ A global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | __BT-X-409-0, From EXTENDED__ Type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentGlobalId
+
+#### Summary
+
+_Add an ID to the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentGlobalId(?string $newGlobalId = null, ?string $newGlobalIdType = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | __BT-X-409, From EXTENDED__ A global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | __BT-X-409-0, From EXTENDED__ Type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentTaxRegistration
+
+#### Summary
+
+_Set the Tax Registration of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | __BT-X-411-0, From EXTENDED__ Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | __BT-X-411, From EXTENDED__ Tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentTaxRegistration
+
+#### Summary
+
+_Add an Tax Registration to the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | __BT-X-411-0, From EXTENDED__ Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | __BT-X-411, From EXTENDED__ Tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentAddress
+
+#### Summary
+
+_Set the address of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | __BT-X-420, From EXTENDED__ The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | __BT-X-421, From EXTENDED__ Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | __BT-X-422, From EXTENDED__ Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | __BT-X-419, From EXTENDED__ Zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | __BT-X-423, From EXTENDED__ Name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | __BT-X-424, From EXTENDED__ Country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | __BT-X-425, From EXTENDED__ Region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentAddress
+
+#### Summary
+
+_Add an address to the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | __BT-X-420, From EXTENDED__ The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | __BT-X-421, From EXTENDED__ Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | __BT-X-422, From EXTENDED__ Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | __BT-X-419, From EXTENDED__ Zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | __BT-X-423, From EXTENDED__ Name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | __BT-X-424, From EXTENDED__ Country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | __BT-X-425, From EXTENDED__ Region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentLegalOrganisation
+
+#### Summary
+
+_Set the legal information of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-410-0, From EXTENDED__ Type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | __BT-X-410, From EXTENDED__ Identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | __BT-X-407, From EXTENDED__ Name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentLegalOrganisation
+
+#### Summary
+
+_Set the legal information of the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-410-0, From EXTENDED__ Type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | __BT-X-410, From EXTENDED__ Identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | __BT-X-407, From EXTENDED__ Name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentContact
+
+#### Summary
+
+_Set the contact information of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | __BT-X-413, From EXTENDED__ Name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | __BT-X-414, From EXTENDED__ Name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | __BT-X-416, From EXTENDED__ Telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | __BT-X-417, From EXTENDED__ Fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | __BT-X-418, From EXTENDED__ E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentContact
+
+#### Summary
+
+_Add contact information of the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | __BT-X-413, From EXTENDED__ Name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | __BT-X-414, From EXTENDED__ Name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | __BT-X-416, From EXTENDED__ Telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | __BT-X-417, From EXTENDED__ Fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | __BT-X-418, From EXTENDED__ E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentBuyerAgentCommunication
+
+#### Summary
+
+_Set communication information of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentCommunication(?string $newType = null, ?string $newUri = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-412-0, From EXTENDED__ The type for the party's electronic address
+| newUri | string | :heavy_check_mark: | __BT-X-412, From EXTENDED__ The party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentCommunication
+
+#### Summary
+
+_Add a communication information of the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentCommunication(?string $newType = null, ?string $newUri = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-412-0, From EXTENDED__ The type for the party's electronic address
+| newUri | string | :heavy_check_mark: | __BT-X-412, From EXTENDED__ The party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentProductEndUserName
 
 #### Summary
@@ -6234,6 +7146,462 @@ public function addDocumentPayeeCommunication(?string $newType = null, ?string $
 | :------ | :------ | :-----: | :------
 | newType | string | :heavy_check_mark: | __BT-X-256-0, From EXTENDED__ The type for the party's electronic address
 | newUri | string | :heavy_check_mark: | __BT-X-256, From EXTENDED__ The party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerName
+
+#### Summary
+
+_Set the name of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | __BT-X-476, From EXTENDED__ The full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerName
+
+#### Summary
+
+_Add a name of the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | __BT-X-476, From EXTENDED__ The full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerId
+
+#### Summary
+
+_Set the ID of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | __BT-X-478, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerId
+
+#### Summary
+
+_Add an ID to the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerId(?string $newId = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | __BT-X-478, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerGlobalId
+
+#### Summary
+
+_Set the Global ID of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerGlobalId(?string $newGlobalId = null, ?string $newGlobalIdType = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | __BT-X-479, From EXTENDED__ A global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | __BT-X-479-0, From EXTENDED__  Type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerGlobalId
+
+#### Summary
+
+_Add an ID to the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerGlobalId(?string $newGlobalId = null, ?string $newGlobalIdType = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | __BT-X-479, From EXTENDED__ A global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | __BT-X-479-0, From EXTENDED__  Type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerTaxRegistration
+
+#### Summary
+
+_Set the Tax Registration of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | __BT-??, From EXTENDED__ Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | __BT-??, From EXTENDED__ Tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerTaxRegistration
+
+#### Summary
+
+_Add an Tax Registration to the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerTaxRegistration(
+  ?string $newTaxRegistrationType = null,
+  ?string $newTaxRegistrationId = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | __BT-??, From EXTENDED__ Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | __BT-??, From EXTENDED__ Tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerAddress
+
+#### Summary
+
+_Set the address of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | __BT-X-498, From EXTENDED__ The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | __BT-X-499, From EXTENDED__ Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | __BT-X-500, From EXTENDED__ Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | __BT-X-497, From EXTENDED__ Zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | __BT-X-501, From EXTENDED__ Name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | __BT-X-502, From EXTENDED__ Country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | __BT-X-503, From EXTENDED__ Region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerAddress
+
+#### Summary
+
+_Add an address to the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerAddress(
+  ?string $newAddressLine1 = null,
+  ?string $newAddressLine2 = null,
+  ?string $newAddressLine3 = null,
+  ?string $newPostcode = null,
+  ?string $newCity = null,
+  ?string $newCountryId = null,
+  ?string $newSubDivision = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | __BT-X-498, From EXTENDED__ The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | __BT-X-499, From EXTENDED__ Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | __BT-X-500, From EXTENDED__ Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | __BT-X-497, From EXTENDED__ Zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | __BT-X-501, From EXTENDED__ Name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | __BT-X-502, From EXTENDED__ Country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | __BT-X-503, From EXTENDED__ Region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerLegalOrganisation
+
+#### Summary
+
+_Set the legal information of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-480-0, From EXTENDED__ Type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | __BT-X-480, From EXTENDED__ Identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | __BT-X-477, From EXTENDED__ Name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerLegalOrganisation
+
+#### Summary
+
+_Add a legal information of the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerLegalOrganisation(
+  ?string $newType = null,
+  ?string $newId = null,
+  ?string $newName = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-480-0, From EXTENDED__ Type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | __BT-X-480, From EXTENDED__ Identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | __BT-X-477, From EXTENDED__ Name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerContact
+
+#### Summary
+
+_Set the contact information of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | __BT-X-484, From EXTENDED__ Name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | __BT-X-485, From EXTENDED__ Name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | __BT-X-487, From EXTENDED__ Telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | __BT-X-488, From EXTENDED__ Fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | __BT-X-489, From EXTENDED__ E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerContact
+
+#### Summary
+
+_Add contact information of the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerContact(
+  ?string $newPersonName = null,
+  ?string $newDepartmentName = null,
+  ?string $newPhoneNumber = null,
+  ?string $newFaxNumber = null,
+  ?string $newEmailAddress = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | __BT-X-484, From EXTENDED__ Name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | __BT-X-485, From EXTENDED__ Name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | __BT-X-487, From EXTENDED__ Telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | __BT-X-488, From EXTENDED__ Fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | __BT-X-489, From EXTENDED__ E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerCommunication
+
+#### Summary
+
+_Set communication information of the Payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerCommunication(?string $newType = null, ?string $newUri = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-482-0, From EXTENDED__ The type for the party's electronic address
+| newUri | string | :heavy_check_mark: | __BT-X-482, From EXTENDED__ The party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerCommunication
+
+#### Summary
+
+_Add a communication information of the Payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerCommunication(?string $newType = null, ?string $newUri = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | __BT-X-482-0, From EXTENDED__ The type for the party's electronic address
+| newUri | string | :heavy_check_mark: | __BT-X-482, From EXTENDED__ The party's electronic address
 
 #### Returns
 
