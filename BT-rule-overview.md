@@ -43,9 +43,9 @@ Important scope note:
 
 Current totals covered by this page:
 
-- Standard BT rules: **203**
-- Extended `BT-X-*` rules: **329**
-- Total annotated BT entries: **532**
+- Standard BT rules: **212**
+- Extended `BT-X-*` rules: **387**
+- Total annotated BT entries: **599**
 
 # How to use this page
 
@@ -1639,6 +1639,78 @@ The following table lists all annotated standard BT rules currently found in the
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-340</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-340-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-348</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-349</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-350</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-351</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-352</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-353</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-354</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-367</code></td>
@@ -4094,6 +4166,118 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
     </tr>
     <tr>
+      <td valign="top"><code>BT-X-335</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-336</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-337</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-338</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-338-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-339</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-339-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-341</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-341-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-342</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-343</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-344</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-345</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-346</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentContact()</code></td>
+    </tr>
+    <tr>
       <td valign="top"><code>BT-X-362</code></td>
       <td valign="top">EXTENDED</td>
       <td valign="top">The full formal name under which the party is registered</td>
@@ -4276,6 +4460,358 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-406</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-407</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-408</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-409</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-409-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-410</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-410-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-411</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax identification number</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-411-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-412</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-412-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-413</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-414</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-416</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-417</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-418</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-419</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-420</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-421</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-422</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-423</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-424</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-425</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-476</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The full formal name under which the party is registered</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerName()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerName()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-477</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name by which the party is known, if different from the party's name</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-478</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">An identifier of the party. In many systems, identification is key information.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-479</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">A global identifier of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-479-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the global identifier of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerGlobalId()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerGlobalId()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-480</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Identification number of the legal registration of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-480-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the identification number of the legal registration of the party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerLegalOrganisation()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerLegalOrganisation()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-482</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The party's electronic address</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-482-0</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The type for the party's electronic address</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-484</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of contact person or department or office for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-485</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the department for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-487</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Telephone number for the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-488</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Fax number of the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-489</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">E-Mail address of the contact point</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerContact()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-497</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Zip code of the city or municipality in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-498</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">The main line in the address. This is usually the street name and house number or the post office box.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-499</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-500</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-501</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the city or municipality in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-502</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Country in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-503</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Region or federal state in which the party's address is located</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerAddress()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-533</code></td>
@@ -4577,6 +5113,15 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-163` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-164` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-165` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| `BT-340` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-340-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-348` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-349` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-350` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-351` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-352` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-353` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-354` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-367` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-367-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-375` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -4886,6 +5431,20 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-331` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-332` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-333` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-335` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-336` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-337` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-338` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-338-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-339` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-339-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-341` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-341-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-342` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-343` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-344` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-345` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-346` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-362` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-363` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-364` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -4909,6 +5468,50 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-402` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-403` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-404` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-406` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-407` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-408` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-409` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-409-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-410` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-410-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-411` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-411-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-412` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-412-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-413` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-414` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-416` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-417` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-418` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-419` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-420` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-421` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-422` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-423` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-424` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-425` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-476` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-477` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-478` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-479` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-479-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-480` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-480-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-482` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-482-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-484` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-485` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-487` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-488` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-489` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-497` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-498` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-499` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-500` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-501` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-502` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-503` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-533` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-534` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-535` | :x: | :x: | :x: | :x: | :white_check_mark: |
