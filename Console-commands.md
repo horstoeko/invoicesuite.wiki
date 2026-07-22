@@ -217,7 +217,19 @@ vendor/bin/invoicesuite invoicesuite:providers:make \
     --force
 ```
 
-After adding or changing provider classes, refresh Composer autoloading so InvoiceSuite can discover the provider:
+The generated provider directory must be registered in the application's Composer class map. A PSR-4 entry alone is not sufficient for automatic provider discovery. For the example above, the application's `composer.json` can contain:
+
+```json
+{
+    "autoload": {
+        "classmap": [
+            "src/InvoiceSuite/Providers/"
+        ]
+    }
+}
+```
+
+After adding or changing provider classes, refresh Composer autoloading:
 
 ```sh
 composer dump-autoload

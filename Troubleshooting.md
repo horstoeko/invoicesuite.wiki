@@ -32,6 +32,13 @@ When reading an invoice, provider detection is content-based. If detection fails
 
 For standalone structured invoice files, use `InvoiceSuiteDocumentReader`. For hybrid PDFs with an embedded structured invoice document, use `InvoiceSuitePdfDocumentReader`.
 
+If a custom provider is missing from `invoicesuite:providers:list`, verify that its directory is registered under `autoload.classmap` in the application's `composer.json` or in the provider package itself. A PSR-4 mapping alone is not sufficient for discovery. Then run:
+
+```sh
+composer dump-autoload
+vendor/bin/invoicesuite invoicesuite:cache:rebuild
+```
+
 # PDF creation
 
 Hybrid PDF creation requires two separate assets:

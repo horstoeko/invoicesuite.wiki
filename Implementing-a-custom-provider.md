@@ -6,7 +6,7 @@
 - [What belongs where](#what-belongs-where)
 - [Before writing code](#before-writing-code)
 - [A practical folder layout](#a-practical-folder-layout)
-- [Step 1: Make the classes autoloadable](#step-1-make-the-classes-autoloadable)
+- [Step 1: Register the provider in Composer's class map](#step-1-register-the-provider-in-composers-class-map)
 - [Step 2: Start with the provider scaffold](#step-2-start-with-the-provider-scaffold)
 - [Step 3: Implement the provider deliberately](#step-3-implement-the-provider-deliberately)
 - [Step 4: Design the model tree and serializer setup together](#step-4-design-the-model-tree-and-serializer-setup-together)
@@ -140,30 +140,55 @@ A naming convention that works well in InvoiceSuite is:
 
 The names should explain the purpose. Avoid names such as `Helper`, `Manager`, or `Processor` unless the class really has a narrow and obvious job.
 
-# Step 1: Make the classes autoloadable
+# Step 1: Register the provider in Composer's class map
 
-InvoiceSuite discovers providers through Composer's registered class maps. `InvoiceSuiteClassFinder` looks for classes that are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
+InvoiceSuite discovers providers through Composer's registered class map. `InvoiceSuiteClassFinder` looks there for classes that are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
 
-That has two practical consequences:
+A PSR-4 mapping alone makes a known class autoloadable, but it does not provide InvoiceSuite with a complete list of available classes. Therefore, the directory containing custom providers must also be registered under `autoload.classmap`.
 
-1. The provider must be autoloadable.
-2. The provider must be instantiable without constructor arguments.
+When InvoiceSuite is installed as a dependency, add the provider directory to the `composer.json` of the application:
 
-The discovery code creates providers with `new $className()`. A provider constructor with required parameters will therefore break discovery. Put stable configuration into `getParameters()` instead of constructor arguments.
+```json
+{
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        },
+        "classmap": [
+            "src/InvoiceSuite/Providers/"
+        ]
+    }
+}
+```
 
-After adding or renaming classes, run:
+The directory name is only an example. It can point to any dedicated directory that contains the application's custom provider classes.
+
+If the custom provider is delivered as a separate Composer package, that package should declare its own provider directory under `autoload.classmap`:
+
+```json
+{
+    "autoload": {
+        "psr-4": {
+            "Acme\\InvoiceSuite\\": "src/"
+        },
+        "classmap": [
+            "src/Providers/"
+        ]
+    }
+}
+```
+
+After adding, removing or renaming provider classes, rebuild Composer's autoload files:
 
 ```bash
 composer dump-autoload
 ```
 
-For optimized class maps, use:
+The `-o` option is not required for directories explicitly listed under `autoload.classmap`.
 
-```bash
-composer dump-autoload -o
-```
+The provider must also be instantiable without constructor arguments. The discovery code creates providers with `new $className()`. A provider constructor with required parameters will therefore break discovery. Put stable configuration into `getParameters()` instead of constructor arguments.
 
-If the provider does not appear, first check Composer autoloading. A perfectly written provider cannot be discovered when Composer does not know the class.
+If the provider does not appear, first check that its directory is part of Composer's class map. A perfectly written provider cannot be discovered when it is only available through PSR-4.
 
 `InvoiceSuiteClassFinder` also caches subclass lookups. Clearing the cache after autoload changes avoids confusing old results:
 
@@ -1231,6 +1256,7 @@ Use this checklist before considering a custom provider complete.
 
 ## Provider
 
+- The provider directory is registered under Composer's `autoload.classmap`.
 - The provider is autoloadable by Composer.
 - The provider can be instantiated without constructor arguments.
 - `getUniqueId()` is stable and unique.

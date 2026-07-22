@@ -268,6 +268,8 @@ The general idea is:
 3. register them as available providers
 4. cache the result
 
+Custom providers must therefore be included in an `autoload.classmap` entry of the application or of the Composer package that provides them. A PSR-4 entry alone can autoload a known class, but it does not make that class enumerable for provider discovery.
+
 Once the providers are known, the reader can use their recognition logic.
 
 The decisive method is:
