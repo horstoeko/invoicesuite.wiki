@@ -251,8 +251,8 @@ In local mode, the validator currently works with these built-in defaults:
 
 The shipped defaults currently point to:
 
-- KoSIT validator distribution `1.5.0`
-- XRechnung validation configuration `3.0.2` from release `2025-03-21`
+- KoSIT validator distribution `1.6.2`
+- XRechnung validation configuration `3.0.2` from release `2026-01-31`
 
 These defaults come directly from the current class implementation.
 
