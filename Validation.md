@@ -46,7 +46,7 @@ They also share the same validation entry point:
 $validator->validate();
 ```
 
-And they both collect their results in the internal **message bag** instead of returning a plain `true` or `false` flag.
+And they both collect their results in the internal **message bag** instead of returning a plain `true` or `false` flag. Validation findings and technical failures use different message severities, so callers can distinguish an invalid document from a validation run that could not be completed reliably.
 
 # Validation concepts
 
@@ -99,26 +99,48 @@ $validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder($builde
 
 ## Validation does not return a boolean directly
 
-The important point is that `validate()` returns the validator instance, not a simple success flag.
+The important point is that `validate()` returns the validator instance (`static`), not a simple success flag. This allows fluent use, but the returned instance itself does not indicate whether the document is valid.
+
+Each call to `validate()` clears the validator's message bag before starting. The messages therefore describe the latest validation run.
 
 That means the normal workflow is:
 
 1. create validator
 2. call `validate()`
-3. inspect the message bag
-4. decide whether the validation should be treated as successful
+3. check for internal errors
+4. check for validation errors
+5. inspect warnings and informational messages when needed
 
-A simple pattern looks like this:
+Validation errors and internal errors have different meanings:
+
+- `ERROR` means that the validator produced a validation finding. The document did not pass the selected validation rules.
+- `INTERNALERROR` means that the validator itself could not work reliably, for example because a runtime requirement, schema, download, configuration, temporary file, Java process, or remote connection failed. In this case, the document's validity is unknown.
+
+Therefore, checking only `hasErrorMessagesInMessageBag()` is not sufficient for deciding that validation succeeded. A technical failure may produce no validation errors at all.
+
+Use the separate checks when your application needs to react differently:
 
 ```php
 $validator->validate();
 
-if ($validator->hasErrorMessagesInMessageBag()) {
-    echo "Validation failed\n";
+if ($validator->hasInternalErrorMessagesInMessageBag()) {
+    echo "Validation could not be completed reliably\n";
+} elseif ($validator->hasErrorMessagesInMessageBag()) {
+    echo "The document is invalid\n";
 } else {
-    echo "Validation finished without errors\n";
+    echo "The document passed validation\n";
 }
 ```
+
+If both cases should block the same processing step, use the combined convenience method:
+
+```php
+$validator->validate();
+
+$validationWasSuccessful = !$validator->hasErrorOrInternalErrorMessagesInMessageBag();
+```
+
+Factory and configuration methods can still throw exceptions before a usable validation result exists, for example for a missing or unreadable input file, an unknown provider, or an invalid argument. Catch those exceptions at the application boundary where you can log or report the failed invocation. Use the message bag to evaluate a completed `validate()` call.
 
 ## Validators work on XML content, not on PDF containers
 
@@ -264,7 +286,7 @@ When you use KoSIT validation in local mode, the validator checks these requirem
 - the PHP `zip` extension must be available
 - Java must be installed and found on the machine
 
-If one of these requirements is missing, the validator records an error message and stops.
+If one of these requirements is missing, the validator records an `INTERNALERROR` message and stops. This is a technical failure of the validation run, not proof that the document itself is invalid.
 
 ## Local mode workflow
 
@@ -403,34 +425,61 @@ This is important because validation may produce:
 
 - informational messages
 - warnings
-- errors
+- validation errors
+- internal errors
 
 So the message bag is more expressive than a plain boolean return value.
 
-## Checking for errors and warnings
+## Message severities and their meaning
 
-A typical pattern looks like this:
+| Severity | Meaning during validation | Typical handling |
+| --- | --- | --- |
+| `INFO` | Diagnostic or process information. | Log or display when useful. It does not make the document invalid. |
+| `WARNING` | A non-blocking validation finding. | Review according to your business policy. It does not automatically make the document invalid. |
+| `ERROR` | The document violates a validation rule. | Reject, correct, or quarantine the document. The validation run itself was able to report a document-related failure. |
+| `INTERNALERROR` | The validator could not execute or evaluate the document reliably. | Treat the result as inconclusive. Do not accept the document as valid; log the technical details and retry or escalate after fixing the validator environment. |
+
+If validation and internal errors are both present, handle the internal error first because the validation result may be incomplete.
+
+## Checking the result
+
+A robust decision block looks like this:
 
 ```php
 $validator->validate();
 
-if ($validator->hasErrorMessagesInMessageBag()) {
-    echo "Validation failed\n";
-}
-
-if ($validator->hasWarningMessagesInMessageBag()) {
-    echo "Validation produced warnings\n";
+if ($validator->hasInternalErrorMessagesInMessageBag()) {
+    foreach ($validator->getInternalErrorMessagesInMessageBag() as $message) {
+        echo "Technical validation failure: " . $message->getMessageContent() . "\n";
+    }
+} elseif ($validator->hasErrorMessagesInMessageBag()) {
+    foreach ($validator->getErrorMessagesInMessageBag() as $message) {
+        echo "Invalid document: " . $message->getMessageContent() . "\n";
+    }
+} else {
+    echo "The document passed validation\n";
 }
 ```
 
-You can also count messages by severity:
+The following convenience methods are available directly on both validators:
+
+| Purpose | Check | Count | Read messages |
+| --- | --- | --- | --- |
+| Validation errors | `hasErrorMessagesInMessageBag()` | `countErrorMessagesInMessageBag()` | `getErrorMessagesInMessageBag()` |
+| Internal errors | `hasInternalErrorMessagesInMessageBag()` | `countInternalErrorMessagesInMessageBag()` | `getInternalErrorMessagesInMessageBag()` |
+| Either blocking error type | `hasErrorOrInternalErrorMessagesInMessageBag()` | `countErrorOrInternalErrorMessagesInMessageBag()` | `getErrorOrInternalErrorMessagesInMessageBag()` |
+| Warnings | `hasWarningMessagesInMessageBag()` | `countWarningMessagesInMessageBag()` | `getWarningMessagesInMessageBag()` |
+| Information | `hasInfoMessagesInMessageBag()` | `countInfoMessagesInMessageBag()` | `getInfoMessagesInMessageBag()` |
+
+You can also count all relevant severities separately:
 
 ```php
 printf(
-    "Info: %d, Warning: %d, Error: %d\n",
+    "Info: %d, Warning: %d, Error: %d, Internal error: %d\n",
     $validator->countInfoMessagesInMessageBag(),
     $validator->countWarningMessagesInMessageBag(),
-    $validator->countErrorMessagesInMessageBag()
+    $validator->countErrorMessagesInMessageBag(),
+    $validator->countInternalErrorMessagesInMessageBag()
 );
 ```
 
@@ -454,27 +503,28 @@ This is usually the most useful output pattern in CLI tools and test diagnostics
 
 ## Reading severity-specific messages only
 
-If you only care about errors, you can request those directly:
+If you only need blocking messages without distinguishing their cause, you can request validation and internal errors together:
 
 ```php
-foreach ($validator->getErrorMessagesInMessageBag() as $message) {
+foreach ($validator->getErrorOrInternalErrorMessagesInMessageBag() as $message) {
     echo $message->getMessageContent() . "\n";
 }
 ```
 
-The same pattern exists for info and warning messages.
+Prefer the separate getters when application behavior differs between an invalid document and an inconclusive validation run.
 
 ## Typical result behavior
 
 In practice, the results usually look like this:
 
 - **XSD validator**
-  - adds libxml-based error messages when schema validation fails
+  - adds validation errors for schema violations reported by libxml
+  - adds internal errors when the content, schema, XML processing, or validator setup prevents reliable validation
   - typically stays quiet when the XML is valid
 - **KoSIT validator**
   - may add informational process output
   - may add warnings and errors parsed from the KoSIT XML report
-  - may also add environment and connectivity errors if local or remote setup is incomplete
+  - adds internal errors for environment, download, configuration, process, temporary-file, and connectivity failures
 
 # Practical examples
 
@@ -488,9 +538,13 @@ use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
 $validator = InvoiceSuiteXsdDocumentValidator::createFromFile(__DIR__ . '/invoice.xml');
 $validator->validate();
 
-if ($validator->hasErrorMessagesInMessageBag()) {
+if ($validator->hasInternalErrorMessagesInMessageBag()) {
+    foreach ($validator->getInternalErrorMessagesInMessageBag() as $message) {
+        echo "Technical validation failure: " . $message->getMessageContent() . "\n";
+    }
+} elseif ($validator->hasErrorMessagesInMessageBag()) {
     foreach ($validator->getErrorMessagesInMessageBag() as $message) {
-        echo $message->getMessageContent() . "\n";
+        echo "Invalid document: " . $message->getMessageContent() . "\n";
     }
 }
 ```
@@ -514,7 +568,9 @@ $builder
 $validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder($builder);
 $validator->validate();
 
-if ($validator->hasErrorMessagesInMessageBag()) {
+if ($validator->hasInternalErrorMessagesInMessageBag()) {
+    echo "XSD validation could not be completed reliably.\n";
+} elseif ($validator->hasErrorMessagesInMessageBag()) {
     echo "The generated document is not XSD-valid.\n";
 }
 ```
@@ -566,7 +622,9 @@ $validator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent)
 
 $validator->validate();
 
-if ($validator->hasErrorMessagesInMessageBag()) {
+if ($validator->hasInternalErrorMessagesInMessageBag()) {
+    echo "Remote KoSIT validation could not be completed reliably.\n";
+} elseif ($validator->hasErrorMessagesInMessageBag()) {
     echo "Remote KoSIT validation reported errors.\n";
 }
 ```
@@ -609,7 +667,11 @@ If your workflow targets XRechnung, KoSIT validation should usually be the final
 
 ## Inspect the message bag, not just a single success flag
 
-The validators are designed to give you rich feedback. Use the message bag and do not reduce the result to a single boolean too early.
+The validators are designed to give you rich feedback. Use the message bag and do not reduce the result to a single boolean too early. In particular, never interpret “no `ERROR` messages” as success without also checking for `INTERNALERROR` messages.
+
+## Treat internal errors as an inconclusive validation run
+
+An internal error is not a document validation result. Keep the document out of downstream processing that requires a validated invoice, retain the diagnostic messages, and retry or escalate after the technical cause has been fixed.
 
 ## Keep cleanup disabled during setup and debugging
 

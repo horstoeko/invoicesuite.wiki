@@ -472,7 +472,9 @@ Validates an XML invoice document with XSD validation, KoSIT validation, or both
 
 This command is intentionally XML-focused because XSD and KoSIT validation operate on XML documents. For JSON-based custom formats, use a format-specific validation path outside this command unless the provider exposes a compatible XML validation workflow.
 
-The command returns a successful exit code only when all selected validators finish without error messages. If at least one selected validator reports errors, the command returns a failure exit code.
+The command's status and exit code are currently based on validation messages with severity `ERROR`: it returns a failure exit code when at least one selected validator reports such a message.
+
+The underlying validator API also uses `INTERNALERROR` for technical failures. The command does not currently include that severity in its status calculation. A successful command exit code therefore means “no validation errors were reported”; it does not by itself prove that every validator completed reliably. Use the normal console output to check for `internalerror` messages. If your application must distinguish an invalid document from an inconclusive validation run, use the PHP validator API and check both severities as described in [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation).
 
 ## Usage
 
@@ -518,7 +520,7 @@ Without `--output-json`, each selected validator prints a table with:
 | `Info` | Result field, for example status, errors, warnings, or infos. |
 | `Value` | Result value. |
 
-After the table, messages from the validator message bag are printed line by line.
+After the table, all messages from the validator message bag are printed line by line. This includes `internalerror` messages even though the summary table does not contain a separate internal-error count.
 
 With `--output-json`, the command prints one single JSON document followed by a line break. Table output and individual message lines are not printed in this mode.
 
@@ -530,13 +532,15 @@ Each validator result contains these fields:
 
 | Field | Description |
 |:--|:--|
-| `status` | `valid` or `invalid`. |
-| `errors` | Number of error messages. |
+| `status` | `valid` when no `ERROR` messages exist, otherwise `invalid`. `INTERNALERROR` is not included in this status. |
+| `errors` | Number of `ERROR` messages. |
 | `warnings` | Number of warning messages. |
 | `infos` | Number of info messages. |
 | `errormessages` | Error message list. |
 | `warningmessages` | Warning message list. |
 | `infomessages` | Info message list. |
+
+The JSON summary currently contains no field for `INTERNALERROR` messages. Use the PHP validator API when technical validation failures must be represented explicitly in machine-readable processing.
 
 ## XSD examples
 
