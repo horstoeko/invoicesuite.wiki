@@ -7958,6 +7958,7 @@ public function setDocumentPaymentMean(
   ?string $newPayeeBic = null,
   ?string $newPaymentReference = null,
   ?string $newMandate = null,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -7978,6 +7979,7 @@ public function setDocumentPaymentMean(
 | newPayeeBic | string | :heavy_check_mark: | Identifier of the payment service provider
 | newPaymentReference | string | :heavy_check_mark: | Text value used to link the payment to the invoice issued by the seller
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 
@@ -8004,6 +8006,7 @@ public function addDocumentPaymentMean(
   ?string $newPayeeBic = null,
   ?string $newPaymentReference = null,
   ?string $newMandate = null,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -8024,6 +8027,7 @@ public function addDocumentPaymentMean(
 | newPayeeBic | string | :heavy_check_mark: | Identifier of the payment service provider
 | newPaymentReference | string | :heavy_check_mark: | Text value used to link the payment to the invoice issued by the seller
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 
@@ -8177,6 +8181,7 @@ _Set Payment mean (as SEPA direct debit, German: Lastschrift)_
 public function setDocumentPaymentMeanAsDirectDebitSepa(
   ?string $newBuyerIban = null,
   ?string $newMandate = null,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -8188,6 +8193,7 @@ public function setDocumentPaymentMeanAsDirectDebitSepa(
 | :------ | :------ | :-----: | :------
 | newBuyerIban | string | :heavy_check_mark: | Identifier of the account to be debited
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 
@@ -8205,6 +8211,7 @@ _Add Payment mean (as SEPA direct debit, German: Lastschrift)_
 public function addDocumentPaymentMeanAsDirectDebitSepa(
   ?string $newBuyerIban = null,
   ?string $newMandate = null,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -8216,6 +8223,7 @@ public function addDocumentPaymentMeanAsDirectDebitSepa(
 | :------ | :------ | :-----: | :------
 | newBuyerIban | string | :heavy_check_mark: | Identifier of the account to be debited
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 
@@ -8233,6 +8241,7 @@ _Set Payment mean (as non-SEPA direct debit, German: Lastschrift)_
 public function setDocumentPaymentMeanAsDirectDebitNoSepa(
   ?string $newBuyerIban = null,
   ?string $newMandate = null,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -8244,6 +8253,7 @@ public function setDocumentPaymentMeanAsDirectDebitNoSepa(
 | :------ | :------ | :-----: | :------
 | newBuyerIban | string | :heavy_check_mark: | Identifier of the account to be debited
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 
@@ -8261,6 +8271,7 @@ _Add Payment mean (as non SEPA direct debit, German: Lastschrift)_
 public function addDocumentPaymentMeanAsDirectDebitNoSepa(
   ?string $newBuyerIban = null,
   ?string $newMandate = null,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -8272,6 +8283,7 @@ public function addDocumentPaymentMeanAsDirectDebitNoSepa(
 | :------ | :------ | :-----: | :------
 | newBuyerIban | string | :heavy_check_mark: | Identifier of the account to be debited
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 

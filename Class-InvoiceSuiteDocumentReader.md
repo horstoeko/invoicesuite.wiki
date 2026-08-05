@@ -8640,6 +8640,7 @@ public function getDocumentPaymentMean(
   ?string $newPayeeBic,
   ?string $newPaymentReference,
   ?string $newMandate,
+  ?string $newBuyerAccountName = null,
 ): static
 {
 }
@@ -8660,6 +8661,7 @@ public function getDocumentPaymentMean(
 | newPayeeBic | string | :heavy_check_mark: | Identifier of the payment service provider
 | newPaymentReference | string | :heavy_check_mark: | Text value used to link the payment to the invoice issued by the seller
 | newMandate | string | :heavy_check_mark: | Identification of the mandate reference
+| newBuyerAccountName | string | :heavy_check_mark: | Name of the account to be debited
 
 #### Returns
 
