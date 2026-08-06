@@ -280,7 +280,7 @@ _Get the relationship type of the attached invoice document_
 #### Signature
 
 ```php
-public function getDocumentRelationshipType(): string
+public function getDocumentRelationshipType(): horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship
 {
 }
 
@@ -288,7 +288,7 @@ public function getDocumentRelationshipType(): string
 
 #### Returns
 
-Returns a value of type __string__
+Returns a value of type __horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship__
 
 ### setDocumentRelationshipType
 
@@ -299,7 +299,9 @@ _Set the relationship type of the attached invoice document_
 #### Signature
 
 ```php
-public function setDocumentRelationshipType(string $newDocumentRelationshipType): static
+public function setDocumentRelationshipType(
+  horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship $newDocumentRelationshipType,
+): static
 {
 }
 
@@ -308,7 +310,7 @@ public function setDocumentRelationshipType(string $newDocumentRelationshipType)
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| newDocumentRelationshipType | string | :x: |
+| newDocumentRelationshipType | horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship | :x: |
 
 #### Returns
 
@@ -375,12 +377,12 @@ Returns a value of type __static__
 
 #### Summary
 
-_Returns the PDF/A Conformance Level. This will return "A", "B" or "U"_
+_Returns the PDF/A Conformance Level_
 
 #### Signature
 
 ```php
-public function getPdfAConformanceLevel(): string
+public function getPdfAConformanceLevel(): horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel
 {
 }
 
@@ -388,18 +390,20 @@ public function getPdfAConformanceLevel(): string
 
 #### Returns
 
-Returns a value of type __string__
+Returns a value of type __horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel__
 
 ### setPdfAConformanceLevel
 
 #### Summary
 
-_Set the PDF/A Conformance Level. Valid values are "A", "B" and "U"._
+_Set the PDF/A Conformance Level_
 
 #### Signature
 
 ```php
-public function setPdfAConformanceLevel(string $newPdfAConformanceLevel): static
+public function setPdfAConformanceLevel(
+  horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel $newPdfAConformanceLevel,
+): static
 {
 }
 
@@ -408,7 +412,7 @@ public function setPdfAConformanceLevel(string $newPdfAConformanceLevel): static
 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
-| newPdfAConformanceLevel | string | :x: |
+| newPdfAConformanceLevel | horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel | :x: |
 
 #### Returns
 
@@ -488,7 +492,7 @@ public function getaddAdditionalDocument(): array
 
 #### Returns
 
-Returns a value of type __array<int, array{content: string, filename: string, displayname: string, relationship: string, mimetype: string}>__
+Returns a value of type __array<int, array{content: string, filename: string, displayname: string, relationship: InvoiceSuitePdfAttachmentRelationship, mimetype: string}>__
 
 ### addAdditionalDocumentByRealFile
 
@@ -502,7 +506,7 @@ _Add an additional document to attach by an existing file_
 public function addAdditionalDocumentByRealFile(
   string $newFullFilename,
   string $newDisplayName = '',
-  string $newRelationshipType = '',
+  ?horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship $newRelationshipType = null,
 ): static
 {
 }
@@ -514,7 +518,7 @@ public function addAdditionalDocumentByRealFile(
 | :------ | :------ | :-----: | :------
 | newFullFilename | string | :x: |
 | newDisplayName | string | :x: |
-| newRelationshipType | string | :x: |
+| newRelationshipType | horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship | :heavy_check_mark: |
 
 #### Returns
 
@@ -533,7 +537,7 @@ public function addAdditionalDocumentByContent(
   string $newContent,
   string $newFilename,
   string $newDisplayName = '',
-  string $newRelationshipType = '',
+  ?horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship $newRelationshipType = null,
 ): static
 {
 }
@@ -546,7 +550,7 @@ public function addAdditionalDocumentByContent(
 | newContent | string | :x: |
 | newFilename | string | :x: |
 | newDisplayName | string | :x: |
-| newRelationshipType | string | :x: |
+| newRelationshipType | horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship | :heavy_check_mark: |
 
 #### Returns
 

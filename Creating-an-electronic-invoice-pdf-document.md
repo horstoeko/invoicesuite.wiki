@@ -284,19 +284,21 @@ $pdfBuilder->setAdditionalCreatorTool('My ERP System');
 These methods apply **only to the embedded invoice document itself**:
 
 - `getDocumentRelationshipType()`
-- `setDocumentRelationshipType(string $newDocumentRelationshipType)`
+- `setDocumentRelationshipType(InvoiceSuitePdfAttachmentRelationship $newDocumentRelationshipType)`
 - `setDocumentRelationshipTypeToData()`
 - `setDocumentRelationshipTypeToAlternative()`
 - `setDocumentRelationshipTypeToSource()`
 
-They define how the invoice document is related to the visible PDF.
+They define how the invoice document is related to the visible PDF. The getter returns an `InvoiceSuitePdfAttachmentRelationship` enum. For the embedded invoice document, use the `DATA`, `ALTERNATIVE`, or `SOURCE` case. The implementation falls back to `DATA` for the other relationship cases.
 
 In most hybrid-invoice scenarios, `Alternative` is a good semantic fit because the visible PDF and the structured invoice document represent the same business document in two forms.
 
 Example:
 
 ```php
-$pdfBuilder->setDocumentRelationshipTypeToAlternative();
+use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship;
+
+$pdfBuilder->setDocumentRelationshipType(InvoiceSuitePdfAttachmentRelationship::ALTERNATIVE);
 ```
 
 Call these methods before the final output method, either `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`. The relationship type is written while the final PDF is generated.
@@ -306,18 +308,18 @@ Call these methods before the final output method, either `generatePdfDocumentAn
 These methods control the PDF/A conformance level written to the final PDF metadata:
 
 - `getPdfAConformanceLevel()`
-- `setPdfAConformanceLevel(string $newPdfAConformanceLevel)`
+- `setPdfAConformanceLevel(InvoiceSuitePdfAConformanceLevel $newPdfAConformanceLevel)`
 - `setPdfAConformanceLevelToAccessible()`
 - `setPdfAConformanceLevelToBasic()`
 - `setPdfAConformanceLevelToUnicode()`
 
-The supported values are:
+The supported enum cases are:
 
-- `A` for Accessible
-- `B` for Basic
-- `U` for Unicode
+- `InvoiceSuitePdfAConformanceLevel::ACCESSIBLE` with the value `A`
+- `InvoiceSuitePdfAConformanceLevel::BASIC` with the value `B`
+- `InvoiceSuitePdfAConformanceLevel::UNICODE` with the value `U`
 
-By default, the PDF/A conformance level is `B`. If an unsupported value is passed to `setPdfAConformanceLevel(...)`, the implementation normalizes it back to `B`.
+The getter returns an `InvoiceSuitePdfAConformanceLevel` enum. By default, the PDF/A conformance level is `InvoiceSuitePdfAConformanceLevel::BASIC`.
 
 For most applications, the named convenience methods are the clearest option:
 
@@ -325,10 +327,12 @@ For most applications, the named convenience methods are the clearest option:
 $pdfBuilder->setPdfAConformanceLevelToBasic();
 ```
 
-When the value is already known dynamically, you can set it directly:
+You can also use the typed setter directly:
 
 ```php
-$pdfBuilder->setPdfAConformanceLevel('U');
+use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel;
+
+$pdfBuilder->setPdfAConformanceLevel(InvoiceSuitePdfAConformanceLevel::UNICODE);
 ```
 
 Call these methods before the final output method, either `generatePdfDocumentAndGetContent()` or `generatePdfDocumentAndSaveToFile(...)`. The PDF/A conformance level is applied while the final PDF is generated.
@@ -346,21 +350,25 @@ These methods are for optional files that you want to embed **in addition to** t
 Example from a real file:
 
 ```php
+use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship;
+
 $pdfBuilder->addAdditionalDocumentByRealFile(
     __DIR__ . '/delivery-note.pdf',
     'Delivery note',
-    'Supplement'
+    InvoiceSuitePdfAttachmentRelationship::SUPPLEMENT
 );
 ```
 
 Example from raw content:
 
 ```php
+use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship;
+
 $pdfBuilder->addAdditionalDocumentByContent(
     $csvContent,
     'timesheet.csv',
     'Timesheet export',
-    'Supplement'
+    InvoiceSuitePdfAttachmentRelationship::SUPPLEMENT
 );
 ```
 
@@ -438,7 +446,7 @@ Typical examples are:
 
 These files are useful when one hybrid PDF should carry not only the invoice itself but also the related business documents that belong to the transaction.
 
-When you add additional attachments, InvoiceSuite determines the MIME type from the file extension. If no relationship type is specified, the implementation falls back to `Supplement`. Invalid relationship types are also normalized back to `Supplement`.
+When you add additional attachments, InvoiceSuite determines the MIME type from the file extension. The relationship type is passed as an `InvoiceSuitePdfAttachmentRelationship` enum. If no relationship type is specified, the implementation uses `InvoiceSuitePdfAttachmentRelationship::SUPPLEMENT`.
 
 This is an important semantic difference:
 
