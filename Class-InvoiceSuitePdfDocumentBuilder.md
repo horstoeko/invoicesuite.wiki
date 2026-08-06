@@ -475,7 +475,7 @@ public function setPdfAConformanceLevelToUnicode(): static
 
 Returns a value of type __static__
 
-### getaddAdditionalDocument
+### getAdditionalDocuments
 
 #### Summary
 
@@ -484,7 +484,7 @@ _Get a list of additional documents to attach_
 #### Signature
 
 ```php
-public function getaddAdditionalDocument(): array
+public function getAdditionalDocuments(): array
 {
 }
 

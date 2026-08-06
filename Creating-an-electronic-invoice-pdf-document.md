@@ -343,7 +343,7 @@ This setting affects the PDF/A conformance metadata of the generated PDF. It doe
 
 These methods are for optional files that you want to embed **in addition to** the invoice document:
 
-- `getaddAdditionalDocument()`
+- `getAdditionalDocuments()`
 - `addAdditionalDocumentByRealFile(...)`
 - `addAdditionalDocumentByContent(...)`
 
@@ -371,8 +371,6 @@ $pdfBuilder->addAdditionalDocumentByContent(
     InvoiceSuitePdfAttachmentRelationship::SUPPLEMENT
 );
 ```
-
-The method name `getaddAdditionalDocument()` is unusual, but it is the public API name exposed by the class and returns the currently collected list of additional attachments.
 
 ## Deterministic mode and metadata templates
 
