@@ -498,6 +498,7 @@ vendor/bin/invoicesuite invoicesuite:validate [options] [--] <input-file>
 | Option | Shortcut | Value | Default | Description |
 |:--|:--|:--|:--|:--|
 | `--output-json` | - | none | `false` | Outputs the validation result as JSON instead of table and message output. |
+| `--hide-messages` | - | none | `false` | Do not output validator messages (table-output mode only). |
 | `--validator` | - | required string | `all` | Validator to use. Allowed values are `all`, `xsd`, and `kosit`. |
 | `--xsd-file` | - | required string | none | Uses a custom XSD file for XSD validation. |
 | `--kosit-base-directory` | - | required string | none | Base directory for KoSIT validator downloads and temporary files. |
