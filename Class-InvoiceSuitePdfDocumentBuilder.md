@@ -280,7 +280,7 @@ _Get the relationship type of the attached invoice document_
 #### Signature
 
 ```php
-public function getDocumentRelationshipType(): horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship
+public function getDocumentRelationshipType(): \InvoiceSuitePdfAttachmentRelationship
 {
 }
 
@@ -288,7 +288,7 @@ public function getDocumentRelationshipType(): horstoeko\invoicesuite\pdfs\enum\
 
 #### Returns
 
-Returns a value of type __horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship__
+Returns a value of type __\InvoiceSuitePdfAttachmentRelationship__
 
 ### setDocumentRelationshipType
 
@@ -377,12 +377,12 @@ Returns a value of type __static__
 
 #### Summary
 
-_Returns the PDF/A Conformance Level_
+_Returns the PDF/A Conformance Level. This will return "A", "B" or "U"_
 
 #### Signature
 
 ```php
-public function getPdfAConformanceLevel(): horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel
+public function getPdfAConformanceLevel(): \InvoiceSuitePdfAConformanceLevel
 {
 }
 
@@ -390,7 +390,7 @@ public function getPdfAConformanceLevel(): horstoeko\invoicesuite\pdfs\enum\Invo
 
 #### Returns
 
-Returns a value of type __horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel__
+Returns a value of type __\InvoiceSuitePdfAConformanceLevel__
 
 ### setPdfAConformanceLevel
 
@@ -492,7 +492,7 @@ public function getAdditionalDocuments(): array
 
 #### Returns
 
-Returns a value of type __array<int, array{content: string, filename: string, displayname: string, relationship: InvoiceSuitePdfAttachmentRelationship, mimetype: string}>__
+Returns a value of type __array<int, array{content: string, filename: string, displayname: string, relationship: \InvoiceSuitePdfAttachmentRelationship, mimetype: string}>__
 
 ### addAdditionalDocumentByRealFile
 
