@@ -75,7 +75,7 @@ After creating an `InvoiceSuitePdfDocumentReader`, continue with the underlying 
 
 InvoiceSuite validation operates on structured invoice content. It does not validate the visual PDF layer itself. For a hybrid PDF, extract or read the embedded invoice document first and validate that structured content.
 
-For XSD validation, check that the provider exposes schema support and that the document belongs to the expected syntax family. XSD and KoSIT are XML-oriented checks; JSON-based formats need their own validation strategy.
+For XSD validation, check that the provider exposes schema support and that the document belongs to the expected syntax family. XSD, KoSIT, and Docuflair are XML-oriented checks; JSON-based formats need their own validation strategy.
 
 For local KoSIT validation, check these points:
 
@@ -85,6 +85,16 @@ For local KoSIT validation, check these points:
 - The selected validation scenario matches the document type and syntax.
 
 For remote KoSIT validation, check host, port, URL path, TLS setup, firewall rules, and whether the remote service is reachable from the PHP runtime.
+
+For Docuflair validation, check these points:
+
+- The PHP `curl` extension is enabled.
+- A non-empty personal API key was supplied with `setApiKey(...)` or `--docuflair-api-key`.
+- The configured base URL is valid and reachable from the PHP runtime.
+- The service accepts the uploaded XML document and returns valid JSON.
+- Uploading the invoice content to the external service is permitted by your security and privacy requirements.
+
+Authentication, request-size, rate-limit, connectivity, or response-processing failures are technical validation failures. Inspect the `INTERNALERROR` messages instead of treating the document as invalid.
 
 # Configuration and serialization
 
@@ -121,7 +131,7 @@ For support cases, collect these details before digging deeper:
 - document or PDF workflow
 - create or read direction
 - exact exception message
-- whether validation is XSD, local KoSIT, or remote KoSIT
+- whether validation is XSD, local KoSIT, remote KoSIT, or Docuflair
 - PHP version and enabled extensions
 - whether the failing file is freshly generated or comes from an external system
 
@@ -131,5 +141,5 @@ A small reproducible script based on one of the examples is usually the fastest 
 
 - [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) is the first place to check provider IDs and capabilities.
 - [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) and [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explain the PDF-specific workflows referenced here.
-- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains XSD and KoSIT behavior in more detail.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains XSD, KoSIT, and Docuflair behavior in more detail.
 - [Legacy support](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support) gives migration context for projects coming from `horstoeko/zugferd`.

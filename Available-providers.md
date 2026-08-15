@@ -167,4 +167,4 @@ The following examples show provider selection in practice:
 - [Creating an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-document) shows how provider IDs are used when building invoices.
 - [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) explains provider detection while importing invoice content.
 - [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) and [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explain provider-dependent PDF support.
-- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains provider-dependent XSD and KoSIT validation behavior.
+- [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) explains how provider detection and support interact with XSD, KoSIT, and Docuflair validation.

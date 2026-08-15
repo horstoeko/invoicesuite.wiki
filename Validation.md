@@ -5,6 +5,7 @@
 - [Validation concepts](#validation-concepts)
 - [XSD validation](#xsd-validation)
 - [KoSIT validation](#kosit-validation)
+- [Docuflair validation](#docuflair-validation)
 - [Working with validation results](#working-with-validation-results)
 - [Practical examples](#practical-examples)
 - [Recommendations](#recommendations)
@@ -12,32 +13,38 @@
 
 # Overview
 
-InvoiceSuite currently provides two validation entry points:
+InvoiceSuite currently provides three validation entry points:
 
 - `InvoiceSuiteXsdDocumentValidator`
 - `InvoiceSuiteKositDocumentValidator`
+- `InvoiceSuiteDocuflairDocumentValidator`
 
 The general document layer can work with structured invoice documents such as XML and JSON. The validators described on this page are XML-focused. They do not validate the visual PDF layer itself. If you work with a PDF document that contains an embedded invoice, you must first extract the embedded invoice document and then validate its XML content when the selected validator requires XML.
 
-The two validators serve different purposes:
+The three validators serve different purposes:
 
 - **XSD validation** checks whether the XML document is structurally valid against an XML schema.
 - **KoSIT validation** checks the document against the KoSIT validator and its configured validation scenarios. In the current codebase, the built-in defaults are aimed at **XRechnung validation**.
+- **Docuflair validation** sends the XML document to the Docuflair validation API and maps the returned validation result and findings into the InvoiceSuite message bag. A personal API key is required.
 
 In practice, this means:
 
 - use **XSD validation** when you want a fast structural check for a supported provider
 - use **KoSIT validation** when you need rule-based validation for XRechnung scenarios
-- use both when you want stronger confidence in document correctness
+- use **Docuflair validation** when you intentionally want to use the external Docuflair validation service
+- combine the validators that fit your workflow when you want stronger confidence in document correctness
 
-Both validators inherit from the same abstract validation base and therefore share the same basic factory pattern:
+All three validators inherit from the same abstract validation base and therefore share the same basic factory pattern:
 
 ```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteDocuflairDocumentValidator;
 use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
 use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
 
 $xsdValidator = InvoiceSuiteXsdDocumentValidator::createFromContent($xmlContent);
 $kositValidator = InvoiceSuiteKositDocumentValidator::createFromContent($xmlContent);
+$docuflairValidator = InvoiceSuiteDocuflairDocumentValidator::createFromContent($xmlContent)
+    ->setApiKey($docuflairApiKey);
 ```
 
 They also share the same validation entry point:
@@ -46,15 +53,15 @@ They also share the same validation entry point:
 $validator->validate();
 ```
 
-And they both collect their results in the internal **message bag** instead of returning a plain `true` or `false` flag. Validation findings and technical failures use different message severities, so callers can distinguish an invalid document from a validation run that could not be completed reliably.
+All validators collect their results in the internal **message bag** instead of returning a plain `true` or `false` flag. Validation findings and technical failures use different message severities, so callers can distinguish an invalid document from a validation run that could not be completed reliably.
 
 # Validation concepts
 
-Before looking at the two validators separately, it helps to understand the common validation model used by InvoiceSuite.
+Before looking at the validators separately, it helps to understand the common validation model used by InvoiceSuite.
 
 ## Factory methods
 
-Both validators can be created in four different ways:
+All validators can be created in four different ways:
 
 - `createFromFile(string $fromFilename)`
 - `createFromContent(string $fromDocumentContent)`
@@ -144,7 +151,7 @@ Factory and configuration methods can still throw exceptions before a usable val
 
 ## Validators work on XML content, not on PDF containers
 
-Both validators check XML content. They are intentionally not generic validators for every possible structured invoice content type. If you work with a hybrid PDF invoice, extract the invoice XML first and validate that XML.
+All three validators check XML content. They are intentionally not generic validators for every possible structured invoice content type. If you work with a hybrid PDF invoice, extract the invoice XML first and validate that XML.
 
 A practical pattern looks like this:
 
@@ -417,9 +424,62 @@ To switch back to the default behavior, call:
 $validator->enableCleanup();
 ```
 
+# Docuflair validation
+
+`InvoiceSuiteDocuflairDocumentValidator` delegates XML validation to the external Docuflair validation API. The validator first checks that the configured base URL is reachable. It then uploads the XML document as a multipart `file` to `<base-url>/api/validate` and authenticates the request with the configured personal API key.
+
+Unlike local XSD or local KoSIT validation, this workflow transfers the invoice XML to an external service. Use it only when that data transfer is permitted by your security, privacy, and contractual requirements.
+
+## Requirements
+
+Docuflair validation requires:
+
+- XML content that can be assigned to a registered InvoiceSuite provider
+- the PHP `curl` extension
+- a personal Docuflair API key
+- network access to the configured Docuflair base URL
+
+Missing configuration, connectivity problems, HTTP/API failures, and invalid response data are reported as `INTERNALERROR` messages whenever the validator can convert the failure into a validation result.
+
+## Configure and run the validator
+
+The default base URL is `https://invoice.docuflair.com`. You must set the API key before calling `validate()`:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteDocuflairDocumentValidator;
+
+$validator = InvoiceSuiteDocuflairDocumentValidator::createFromFile(__DIR__ . '/invoice.xml')
+    ->setApiKey($docuflairApiKey);
+
+$validator->validate();
+```
+
+Keep the API key in your application's secret configuration and do not commit it to source control.
+
+For a compatible self-hosted endpoint or a different service base URL, call `setBaseUrl(...)`. A trailing slash is removed automatically:
+
+```php
+$validator = InvoiceSuiteDocuflairDocumentValidator::createFromContent($xmlContent)
+    ->setBaseUrl('https://validator.example.org/')
+    ->setApiKey($docuflairApiKey);
+
+$validator->validate();
+```
+
+## Result mapping
+
+The Docuflair response is mapped to the InvoiceSuite message bag as follows:
+
+- If the service cannot auto-detect the document, the validator adds an `ERROR` message.
+- If the response marks the document as invalid, every returned finding is added as an `ERROR` message. The finding is retained as additional message data.
+- If the response marks the document as valid, the validator does not add a validation error.
+- Technical failures are added as `INTERNALERROR` messages.
+
+The current implementation does not convert the API's `warningCount` into InvoiceSuite `WARNING` messages. When `isValid` is `false`, all returned findings are represented as `ERROR` messages regardless of their API-level finding value.
+
 # Working with validation results
 
-Both validators write their findings into the internal message bag.
+All validators write their findings into the internal message bag.
 
 This is important because validation may produce:
 
@@ -461,7 +521,7 @@ if ($validator->hasInternalErrorMessagesInMessageBag()) {
 }
 ```
 
-The following convenience methods are available directly on both validators:
+The following convenience methods are available directly on all validators:
 
 | Purpose | Check | Count | Read messages |
 | --- | --- | --- | --- |
@@ -525,6 +585,10 @@ In practice, the results usually look like this:
   - may add informational process output
   - may add warnings and errors parsed from the KoSIT XML report
   - adds internal errors for environment, download, configuration, process, temporary-file, and connectivity failures
+- **Docuflair validator**
+  - adds errors when the service cannot auto-detect the document or reports an invalid document
+  - retains returned findings as additional message data
+  - adds internal errors for missing API configuration, connectivity, HTTP/API, and response-processing failures
 
 # Practical examples
 
@@ -631,7 +695,26 @@ if ($validator->hasInternalErrorMessagesInMessageBag()) {
 
 This pattern is useful if Java is not available on the PHP host or if you want to run validation centrally.
 
-## Example 6: validate an XML invoice extracted from a PDF invoice
+## Example 6: validate an XML invoice with Docuflair
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteDocuflairDocumentValidator;
+
+$validator = InvoiceSuiteDocuflairDocumentValidator::createFromFile(__DIR__ . '/invoice.xml')
+    ->setApiKey($docuflairApiKey);
+
+$validator->validate();
+
+if ($validator->hasInternalErrorMessagesInMessageBag()) {
+    echo "Docuflair validation could not be completed reliably.\n";
+} elseif ($validator->hasErrorMessagesInMessageBag()) {
+    echo "Docuflair reported an invalid document.\n";
+}
+```
+
+This sends the invoice XML to the configured Docuflair service. Make sure that the external transfer is permitted and that the API key comes from secure application configuration.
+
+## Example 7: validate an XML invoice extracted from a PDF invoice
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuitePdfDocumentReader;
@@ -665,6 +748,10 @@ XSD validation is fast, direct, and provider-aware. It is usually the first chec
 
 If your workflow targets XRechnung, KoSIT validation should usually be the final validation step, because it is designed to apply more than just structural schema checks.
 
+## Use Docuflair validation only when external validation is intended
+
+Docuflair validation avoids a local Java validator setup, but it uploads invoice content to an external service and requires an API key. Decide explicitly whether this fits your data-protection and deployment requirements.
+
 ## Inspect the message bag, not just a single success flag
 
 The validators are designed to give you rich feedback. Use the message bag and do not reduce the result to a single boolean too early. In particular, never interpret “no `ERROR` messages” as success without also checking for `INTERNALERROR` messages.
@@ -677,9 +764,9 @@ An internal error is not a document validation result. Keep the document out of 
 
 Especially with KoSIT validation, `disableCleanup()` is extremely helpful while you are testing Java availability, download URLs, scenario packages, or report parsing.
 
-## Remember that validator support depends on the input and, in the XSD case, on provider support
+## Remember that validator support depends on the input and configuration
 
-The XSD validator only works meaningfully when a provider can supply a valid XSD file. The KoSIT validator works on XML input and uses its configured validation toolchain and scenarios, which in the default setup are aimed at XRechnung.
+The XSD validator only works meaningfully when a provider can supply a valid XSD file. The KoSIT validator works on XML input and uses its configured validation toolchain and scenarios, which in the default setup are aimed at XRechnung. The Docuflair validator requires XML input, an API key, and access to the configured remote service.
 
 # Related documentation
 
@@ -687,3 +774,4 @@ The XSD validator only works meaningfully when a provider can supply a valid XSD
 - [Reading an electronic invoice document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-document) shows where validation usually fits in import workflows.
 - [Reading an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Reading-an-electronic-invoice-pdf-document) explains how to extract the embedded invoice before XML-focused validation.
 - [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers) summarizes provider-level validation support.
+- [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands) documents how to select XSD, KoSIT, or Docuflair validation from the command line.

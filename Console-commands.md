@@ -30,7 +30,7 @@ They cover these workflows:
 - detecting the format of an XML, JSON, or PDF invoice document
 - embedding an XML or JSON invoice document into a PDF file
 - exporting embedded and additional attachments from a hybrid PDF invoice document
-- validating XML invoice documents with XSD and/or KoSIT
+- validating XML invoice documents with XSD, KoSIT, and/or Docuflair
 - rendering XML or JSON invoice documents as PDF or HTML
 - clearing and rebuilding InvoiceSuite cache files
 
@@ -81,7 +81,7 @@ All commands also support the standard Symfony Console options.
 | `invoicesuite:detect` | Detects the format of a given file. |
 | `invoicesuite:merge` | Embeds an XML or JSON invoice document into a PDF file. |
 | `invoicesuite:pdfattachmentsexport` | Exports attachments from a hybrid PDF invoice document. |
-| `invoicesuite:validate` | Validates an XML invoice document by XSD and/or KoSIT validator. |
+| `invoicesuite:validate` | Validates an XML invoice document by XSD, KoSIT, and/or Docuflair validator. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
 | `invoicesuite:cache:clear` | Clears InvoiceSuite cache files. |
 | `invoicesuite:cache:rebuild` | Rebuilds InvoiceSuite class finder cache files. |
@@ -468,9 +468,9 @@ vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attach
 
 # `invoicesuite:validate`
 
-Validates an XML invoice document with XSD validation, KoSIT validation, or both.
+Validates an XML invoice document with XSD, KoSIT, and/or Docuflair validation.
 
-This command is intentionally XML-focused because XSD and KoSIT validation operate on XML documents. For JSON-based custom formats, use a format-specific validation path outside this command unless the provider exposes a compatible XML validation workflow.
+This command is intentionally XML-focused because XSD, KoSIT, and Docuflair validation operate on XML documents. For JSON-based custom formats, use a format-specific validation path outside this command unless the provider exposes a compatible XML validation workflow.
 
 The command treats messages with severity `ERROR` and `INTERNALERROR` as blocking. A validator result is successful only when its message bag contains neither severity. If any selected validator reports an `ERROR` or `INTERNALERROR`, the command marks that validator as `invalid` and returns a failure exit code.
 
@@ -499,22 +499,27 @@ vendor/bin/invoicesuite invoicesuite:validate [options] [--] <input-file>
 |:--|:--|:--|:--|:--|
 | `--output-json` | - | none | `false` | Outputs the validation result as JSON instead of table and message output. |
 | `--hide-messages` | - | none | `false` | Do not output validator messages (table-output mode only). |
-| `--validator` | - | required string | `all` | Validator to use. Allowed values are `all`, `xsd`, and `kosit`. |
+| `--validator` | - | required string | `all` | Validator to use. Allowed values are `all`, `xsd`, `kosit`, and `docuflair`. |
 | `--xsd-file` | - | required string | none | Uses a custom XSD file for XSD validation. |
 | `--kosit-base-directory` | - | required string | none | Base directory for KoSIT validator downloads and temporary files. |
 | `--kosit-keep-files` | - | none | `false` | Keeps KoSIT validator downloads and temporary files. |
 | `--kosit-remote-host` | - | required string | none | Remote KoSIT validator host. |
 | `--kosit-remote-port` | - | required integer | `0` | Remote KoSIT validator port. |
+| `--docuflair-base-url` | - | required string | none | Overrides the Docuflair API base URL. Without this option, the validator default `https://invoice.docuflair.com` is used. |
+| `--docuflair-api-key` | - | required string | none | Sets the personal API key required for Docuflair validation. |
 
 ## Validator selection
 
 | Value | Behavior |
 |:--|:--|
-| `all` | Runs XSD validation and KoSIT validation. |
+| `all` | Runs XSD, KoSIT, and Docuflair validation. |
 | `xsd` | Runs only XSD validation. |
 | `kosit` | Runs only KoSIT validation. |
+| `docuflair` | Runs only Docuflair validation. |
 
 Any other value is rejected.
+
+Docuflair validation requires `--docuflair-api-key`. Because `all` is the default, an invocation with `--validator=all` also requires that option. Without an API key, the Docuflair validator adds an `INTERNALERROR` message and the command returns exit code `1`.
 
 ## Exit code
 
@@ -525,7 +530,7 @@ For a completed command invocation, the validation result controls the exit code
 | `0` | Every selected validator completed without `ERROR` or `INTERNALERROR` messages. |
 | `1` | At least one selected validator reported an `ERROR` or `INTERNALERROR` message. |
 
-Warnings and informational messages do not affect the exit code. With `--validator=all`, a blocking message from either XSD or KoSIT validation is enough to return exit code `1`.
+Warnings and informational messages do not affect the exit code. With `--validator=all`, a blocking message from XSD, KoSIT, or Docuflair validation is enough to return exit code `1`.
 
 ## Output
 
@@ -533,7 +538,7 @@ Without `--output-json`, each selected validator prints a table with:
 
 | Column | Description |
 |:--|:--|
-| `Validator` | Validator name, for example `XSD` or `KoSIT`. |
+| `Validator` | Validator name, for example `XSD`, `KoSIT`, or `Docuflair`. |
 | `Info` | Result field: status, errors, internal errors, warnings, or infos. |
 | `Value` | Result value. |
 
@@ -541,9 +546,9 @@ The table reports `Errors` and `Internal Errors` separately. After the table, al
 
 With `--output-json`, the command prints one single JSON document followed by a line break. Table output and individual message lines are not printed in this mode.
 
-The top-level object contains one property for each selected validator. The possible top-level properties are `xsd` and `kosit`.
+The top-level object contains one property for each selected validator. The possible top-level properties are `xsd`, `kosit`, and `docuflair`.
 
-When `--validator=all` is used, the JSON document contains both validator results in the same output.
+When `--validator=all` is used, the JSON document contains all three validator results in the same output.
 
 Each validator result contains these fields:
 
@@ -613,19 +618,47 @@ vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
     --kosit-remote-port=8080
 ```
 
-Run XSD and KoSIT validation together:
+## Docuflair examples
+
+Validate with the default Docuflair base URL:
 
 ```sh
-vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=all
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=docuflair \
+    --docuflair-api-key="$DOCUFLAIR_API_KEY"
 ```
 
-Return one JSON document containing both validator results:
+Use a different Docuflair-compatible base URL:
 
 ```sh
-vendor/bin/invoicesuite invoicesuite:validate invoice.xml --validator=all --output-json
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=docuflair \
+    --docuflair-base-url=https://validator.example.org \
+    --docuflair-api-key="$DOCUFLAIR_API_KEY"
 ```
 
-In this case, the JSON document contains the `xsd` result object and the `kosit` result object.
+The invoice XML is uploaded to the configured service. Keep the API key out of scripts and source control, and use this validator only when the external transfer is permitted.
+
+## Combined examples
+
+Run XSD, KoSIT, and Docuflair validation together:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=all \
+    --docuflair-api-key="$DOCUFLAIR_API_KEY"
+```
+
+Return one JSON document containing all three validator results:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:validate invoice.xml \
+    --validator=all \
+    --docuflair-api-key="$DOCUFLAIR_API_KEY" \
+    --output-json
+```
+
+In this case, the JSON document contains the `xsd`, `kosit`, and `docuflair` result objects.
 
 # `invoicesuite:visualize`
 
@@ -793,7 +826,7 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:detect` checks which provider can read a structured invoice document or hybrid PDF invoice document.
 - `invoicesuite:merge` creates a hybrid PDF invoice document from structured invoice content and a base PDF.
 - `invoicesuite:pdfattachmentsexport` exports invoice and additional attachments from a hybrid PDF invoice document.
-- `invoicesuite:validate` runs XSD and/or KoSIT validation.
+- `invoicesuite:validate` runs XSD, KoSIT, and/or Docuflair validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
 - `invoicesuite:cache:clear` clears InvoiceSuite cache files.
 - `invoicesuite:cache:rebuild` clears and rebuilds InvoiceSuite class finder cache files.

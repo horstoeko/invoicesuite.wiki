@@ -387,6 +387,7 @@ On top of the core provider-reader-builder architecture, the library contains se
 - **Validation layer**
   - schema validation through XSD-based validators
   - rule-based validation through the KoSIT validator
+  - external API-based validation through the Docuflair validator
   - explained in the [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) guide
 
 - **Visualization layer**

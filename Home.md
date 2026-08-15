@@ -20,7 +20,7 @@ The library currently contains providers for these format families:
 - **Peppol BIS Billing 3.0** in UBL syntax
 - **FatturaPA** as a bundled provider
 
-At the structured document level, InvoiceSuite currently supports invoice documents in XML and JSON. Some specialized workflows are intentionally XML-focused, especially XSD and KoSIT validation.
+At the structured document level, InvoiceSuite currently supports invoice documents in XML and JSON. Some specialized workflows are intentionally XML-focused, especially XSD, KoSIT, and Docuflair validation.
 
 The central design idea is simple: application code works with a stable public API, while format-specific behavior is encapsulated behind providers, readers, and builders.
 
