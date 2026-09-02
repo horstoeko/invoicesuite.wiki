@@ -44,6 +44,8 @@ That separation allows application code to work with the same central classes re
 - XRechnung CII
 - XRechnung UBL
 - Peppol BIS Billing 3.0
+- Peppol BIS Self-Billing 3.0
+- Peppol PINT-EU Billing
 - FatturaPA
 - ...
 
@@ -124,6 +126,7 @@ A provider typically defines all technical characteristics that belong to a form
 - a **unique ID** such as `zffxcomfort` or `peppol30invoice`
 - the **content type**, for example XML or JSON
 - a **human-readable description**
+- the **provider implementation version**
 - format-specific **parameters** such as profile constants or identifiers
 - the **root class** of the document model
 - the concrete **reader class**
@@ -369,6 +372,14 @@ In the current codebase, the provider architecture is grouped around a few impor
 - **Peppol BIS Billing 3.0**
   - `peppol30invoice`
   - `peppol30creditnote`
+
+- **Peppol BIS Self-Billing 3.0**
+  - `peppol30selfbillinginvoice`
+  - `peppol30selfbillingcreditnote`
+
+- **Peppol PINT-EU Billing**
+  - `pinteuinvoice`
+  - `pinteucreditnote`
 
 - **FatturaPA**
   - `fatturapa`

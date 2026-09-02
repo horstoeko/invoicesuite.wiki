@@ -85,6 +85,10 @@ The following providers do not currently provide PDF embedding support:
 
 - `peppol30invoice`
 - `peppol30creditnote`
+- `peppol30selfbillinginvoice`
+- `peppol30selfbillingcreditnote`
+- `pinteuinvoice`
+- `pinteucreditnote`
 - `xrechnungublinvoice`
 - `xrechnungublcreditnote`
 - `fatturapa`

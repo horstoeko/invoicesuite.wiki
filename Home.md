@@ -18,9 +18,11 @@ The library currently contains providers for these format families:
 - **Factur-X / ZUGFeRD** in CII syntax
 - **XRechnung** in CII and UBL syntax
 - **Peppol BIS Billing 3.0** in UBL syntax
+- **Peppol BIS Self-Billing 3.0** in UBL syntax
+- **Peppol PINT-EU Billing** in UBL syntax
 - **FatturaPA** as a bundled provider
 
-At the structured document level, InvoiceSuite currently supports invoice documents in XML and JSON. Some specialized workflows are intentionally XML-focused, especially XSD, KoSIT, and Docuflair validation.
+At the structured document level, the provider API supports XML and JSON. All bundled providers currently use XML. Some specialized workflows are intentionally XML-focused, especially XSD, KoSIT, and Docuflair validation.
 
 The central design idea is simple: application code works with a stable public API, while format-specific behavior is encapsulated behind providers, readers, and builders.
 
@@ -53,7 +55,7 @@ $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxcomfort');
 $reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
 ```
 
-The example filename is XML because the bundled European examples mainly use XML-based providers. The same document-reader entry point can also be used with JSON-based providers when the selected or detected provider supports JSON.
+The example filename is XML because all bundled providers currently use XML. The same document-reader entry point can also be used with a custom JSON-based provider when the selected or detected provider supports JSON.
 
 For hybrid PDF invoices, the corresponding entry points are:
 

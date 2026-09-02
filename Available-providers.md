@@ -7,6 +7,8 @@
   - [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
   - [XRechnung providers](#xrechnung-providers)
   - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
+  - [Peppol BIS Self-Billing 3.0 providers](#peppol-bis-self-billing-30-providers)
+  - [Peppol PINT-EU Billing providers](#peppol-pint-eu-billing-providers)
   - [FatturaPA provider](#fatturapa-provider)
 - [Capability overview](#capability-overview)
 - [Choosing the right provider](#choosing-the-right-provider)
@@ -19,7 +21,7 @@ InvoiceSuite is built around a provider-based architecture. Each provider repres
 
 When you create a document, you choose the provider explicitly. When you read a document, InvoiceSuite usually detects the provider automatically from the serialized invoice content.
 
-InvoiceSuite currently supports structured invoice documents in XML and JSON. The bundled European providers listed below are mainly XML-based, which is why many examples use `.xml` files.
+The provider API supports structured invoice documents in XML and JSON. All bundled providers listed below use XML, which is why the supplied examples use `.xml` files for structured invoice documents.
 
 The provider unique ID is therefore one of the most important practical identifiers in the library.
 
@@ -61,6 +63,8 @@ The bundled providers are grouped into these families:
 - Factur-X / ZUGFeRD
 - XRechnung
 - Peppol BIS Billing 3.0
+- Peppol BIS Self-Billing 3.0
+- Peppol PINT-EU Billing
 - FatturaPA
 
 The table data below follows the provider definitions in the current codebase. You can also inspect the same information from the command line with `invoicesuite:providers:list`.
@@ -102,6 +106,28 @@ These providers use UBL syntax and target Peppol BIS Billing 3.0 documents direc
 
 Use these providers when the target process is Peppol BIS Billing 3.0 rather than XRechnung.
 
+## Peppol BIS Self-Billing 3.0 providers
+
+These providers use UBL syntax for Peppol BIS Self-Billing 3.0 documents.
+
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_SELF_BILLING_INVOICE` | `peppol30selfbillinginvoice` | UBL | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_SELF_BILLING_CREDIT_NOTE` | `peppol30selfbillingcreditnote` | UBL | Credit note | `1.0.0` | no | yes |
+
+Use these providers for the Peppol self-billing process rather than ordinary Peppol BIS Billing documents.
+
+## Peppol PINT-EU Billing providers
+
+These providers use UBL syntax for Peppol PINT-EU Billing 1.0.1 documents.
+
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::PINT_EU_INVOICE` | `pinteuinvoice` | UBL | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::PINT_EU_CREDIT_NOTE` | `pinteucreditnote` | UBL | Credit note | `1.0.0` | no | yes |
+
+Use these providers when the target process requires the Peppol PINT-EU Billing specification.
+
 ## FatturaPA provider
 
 The bundled FatturaPA provider is represented by this unique ID:
@@ -128,17 +154,21 @@ Use this table when you need to choose a provider by capability rather than by f
 | `xrechnungublcreditnote` | XRechnung | UBL | Credit note | yes | no | yes | XSD plus KoSIT for XRechnung scenarios |
 | `peppol30invoice` | Peppol BIS Billing 3.0 | UBL | Invoice | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
 | `peppol30creditnote` | Peppol BIS Billing 3.0 | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `peppol30selfbillinginvoice` | Peppol BIS Self-Billing 3.0 | UBL | Invoice | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `peppol30selfbillingcreditnote` | Peppol BIS Self-Billing 3.0 | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `pinteuinvoice` | Peppol PINT-EU Billing | UBL | Invoice | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `pinteucreditnote` | Peppol PINT-EU Billing | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
 | `fatturapa` | FatturaPA | FatturaPA XML | Invoice | yes | no | yes | XSD and target-platform checks |
 
 `Document create/read` means support through `InvoiceSuiteDocumentBuilder` and `InvoiceSuiteDocumentReader`. `PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read structured invoice content even when it does not support PDF integration.
 
-Keep the layers separate when reading this table: CII, UBL, FatturaPA XML, and JSON are structured invoice content formats. PDF support is an additional container workflow on top of that content and is currently only available for the listed PDF-capable providers.
+Keep the layers separate when reading this table: CII, UBL, and FatturaPA XML are the structured invoice content formats used by the bundled providers. The provider API can also support JSON. PDF support is an additional container workflow on top of that content and is currently only available for the listed PDF-capable providers.
 
 # Choosing the right provider
 
 A good selection process is:
 
-1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol, or FatturaPA.
+1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol BIS Billing, Peppol BIS Self-Billing, Peppol PINT-EU Billing, or FatturaPA.
 2. Identify the syntax family if the format has more than one technical representation, especially CII vs. UBL.
 3. Identify the document type, for example invoice vs. credit note.
 4. Select the matching provider unique ID or `InvoiceSuiteBuiltInProviders` constant.
@@ -148,6 +178,8 @@ Practical shortcuts:
 - choose `zffx...` for Factur-X / ZUGFeRD
 - choose `xrechnung...` for XRechnung
 - choose `peppol30...` for Peppol BIS Billing 3.0
+- choose `peppol30selfbilling...` for Peppol BIS Self-Billing 3.0
+- choose `pinteu...` for Peppol PINT-EU Billing
 - choose `fatturapa` for FatturaPA
 
 If you need a hybrid PDF invoice, also check whether the provider supports PDF integration. That is covered on the [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) page.

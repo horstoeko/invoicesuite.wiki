@@ -250,10 +250,9 @@ declare(strict_types=1);
 namespace MyCompany\InvoiceSuiteExtensions\documents\providers\myformat;
 
 use Closure;
-use DOMDocument;
-use DOMXPath;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
+use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\main\MyFormatInvoice;
 use z4kn4fein\SemVer\Version;
 
@@ -339,13 +338,13 @@ class InvoiceSuiteMyFormatProvider extends InvoiceSuiteAbstractDocumentFormatPro
         libxml_clear_errors();
 
         try {
-            $contentDomDocument = new DOMDocument();
+            $contentDomDocument = InvoiceSuiteXmlUtils::loadXml($serializedContent);
 
-            if (!$contentDomDocument->loadXML($serializedContent)) {
+            if (false === $contentDomDocument) {
                 return false;
             }
 
-            $contentDomXPath = new DOMXPath($contentDomDocument);
+            $contentDomXPath = InvoiceSuiteXmlUtils::createDomXPath($contentDomDocument);
             $contentDomXPath->registerNamespace('my', 'urn:example:myformat:invoice:1');
 
             $invoiceNodes = $contentDomXPath->query('/my:Invoice');
@@ -467,7 +466,7 @@ Use provider parameters for values that belong to the format definition. Do not 
 
 `getSerializedContentMatchesScheme()` decides whether incoming content really belongs to the provider. This method is used after the general content type check.
 
-For XML formats, prefer `DOMDocument` and `DOMXPath`. Do not use casual string matching for serious provider detection. Similar formats often share element names, namespaces and business terms. A loose detection method can easily select the wrong provider.
+For XML formats, prefer `InvoiceSuiteXmlUtils`, which creates and loads `DOMDocument` and `DOMXPath` instances consistently with the library. Do not use casual string matching for serious provider detection. Similar formats often share element names, namespaces and business terms. A loose detection method can easily select the wrong provider.
 
 A good XML recognition method usually checks:
 

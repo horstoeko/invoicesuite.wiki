@@ -30,8 +30,10 @@ The current package definition requires PHP `>=8.2`. It also requires these PHP 
 
 - `ext-dom`
 - `ext-fileinfo`
-- `ext-mbstring`
+- `ext-json`
+- `ext-libxml`
 - `ext-simplexml`
+- `ext-zip`
 
 PDF, console, serializer, validation, and visualization support are installed through Composer dependencies of the package. If Composer reports a missing PHP extension, install or enable that extension in the PHP runtime used by your project and then run Composer again.
 

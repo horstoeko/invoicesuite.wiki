@@ -8,12 +8,16 @@
   - [Factur-X / ZUGFeRD providers](#factur-x--zugferd-providers)
   - [XRechnung providers](#xrechnung-providers)
   - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
+  - [Peppol BIS Self-Billing 3.0 providers](#peppol-bis-self-billing-30-providers)
+  - [Peppol PINT-EU Billing providers](#peppol-pint-eu-billing-providers)
   - [FatturaPA provider](#fatturapa-provider)
 - [Builder and reader classes](#builder-and-reader-classes)
   - [Shared implementation classes](#shared-implementation-classes)
   - [Factur-X / ZUGFeRD builders and readers](#factur-x--zugferd-builders-and-readers)
   - [XRechnung builders and readers](#xrechnung-builders-and-readers)
   - [Peppol BIS Billing 3.0 builders and readers](#peppol-bis-billing-30-builders-and-readers)
+  - [Peppol BIS Self-Billing 3.0 builders and readers](#peppol-bis-self-billing-30-builders-and-readers)
+  - [Peppol PINT-EU Billing builders and readers](#peppol-pint-eu-billing-builders-and-readers)
   - [FatturaPA builders and readers](#fatturapa-builders-and-readers)
 - [PDF-related classes](#pdf-related-classes)
 
@@ -62,6 +66,16 @@ Provider classes describe supported invoice formats and profiles. They are the c
 - [InvoiceSuitePeppol30InvoiceProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30InvoiceProvider)
 - [InvoiceSuitePeppol30CreditNoteProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProvider)
 
+## Peppol BIS Self-Billing 3.0 providers
+
+- [InvoiceSuitePeppol30SelfBillingInvoiceProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30SelfBillingInvoiceProvider)
+- [InvoiceSuitePeppol30SelfBillingCreditNoteProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30SelfBillingCreditNoteProvider)
+
+## Peppol PINT-EU Billing providers
+
+- [InvoiceSuitePintEuInvoiceProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePintEuInvoiceProvider)
+- [InvoiceSuitePintEuCreditNoteProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePintEuCreditNoteProvider)
+
 ## FatturaPA provider
 
 - [InvoiceSuiteFatturaPaProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteFatturaPaProvider)
@@ -79,18 +93,7 @@ These classes hold the common implementation used by more than one concrete prov
 
 ## Factur-X / ZUGFeRD builders and readers
 
-The profile-specific Factur-X / ZUGFeRD builder and reader classes mainly select the profile-specific provider context. The common behavior is implemented in the shared ZUGFeRD / Factur-X implementation classes.
-
-- [InvoiceSuiteZfFxMinimumProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxMinimumProviderBuilder)
-- [InvoiceSuiteZfFxMinimumProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxMinimumProviderReader)
-- [InvoiceSuiteZfFxBasicWlProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicWlProviderBuilder)
-- [InvoiceSuiteZfFxBasicWlProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicWlProviderReader)
-- [InvoiceSuiteZfFxBasicProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProviderBuilder)
-- [InvoiceSuiteZfFxBasicProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProviderReader)
-- [InvoiceSuiteZfFxComfortProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxComfortProviderBuilder)
-- [InvoiceSuiteZfFxComfortProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxComfortProviderReader)
-- [InvoiceSuiteZfFxExtendedProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedProviderBuilder)
-- [InvoiceSuiteZfFxExtendedProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedProviderReader)
+All five Factur-X / ZUGFeRD profile providers use the shared `InvoiceSuiteZfFxProviderBuilder` and `InvoiceSuiteZfFxProviderReader` classes listed above. There are no profile-specific builder or reader classes in the current codebase; the selected provider supplies the profile context.
 
 ## XRechnung builders and readers
 
@@ -112,6 +115,20 @@ XRechnung reuses common implementation paths depending on the syntax family:
 - [InvoiceSuitePeppol30InvoiceProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30InvoiceProviderReader)
 - [InvoiceSuitePeppol30CreditNoteProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProviderBuilder)
 - [InvoiceSuitePeppol30CreditNoteProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30CreditNoteProviderReader)
+
+## Peppol BIS Self-Billing 3.0 builders and readers
+
+- [InvoiceSuitePeppol30SelfBillingInvoiceProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30SelfBillingInvoiceProviderBuilder)
+- [InvoiceSuitePeppol30SelfBillingInvoiceProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30SelfBillingInvoiceProviderReader)
+- [InvoiceSuitePeppol30SelfBillingCreditNoteProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30SelfBillingCreditNoteProviderBuilder)
+- [InvoiceSuitePeppol30SelfBillingCreditNoteProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePeppol30SelfBillingCreditNoteProviderReader)
+
+## Peppol PINT-EU Billing builders and readers
+
+- [InvoiceSuitePintEuInvoiceProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePintEuInvoiceProviderBuilder)
+- [InvoiceSuitePintEuInvoiceProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePintEuInvoiceProviderReader)
+- [InvoiceSuitePintEuCreditNoteProviderBuilder](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePintEuCreditNoteProviderBuilder)
+- [InvoiceSuitePintEuCreditNoteProviderReader](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePintEuCreditNoteProviderReader)
 
 ## FatturaPA builders and readers
 

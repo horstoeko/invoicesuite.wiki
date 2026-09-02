@@ -107,6 +107,10 @@ The providers that do **not** currently support PDF-integrated reading are:
 
 - `peppol30invoice`
 - `peppol30creditnote`
+- `peppol30selfbillinginvoice`
+- `peppol30selfbillingcreditnote`
+- `pinteuinvoice`
+- `pinteucreditnote`
 - `xrechnungublinvoice`
 - `xrechnungublcreditnote`
 - `fatturapa`

@@ -4,6 +4,24 @@ Class representing an extractor for PDF attachments
 
 ## Methods
 
+### jsonSerialize
+
+#### Summary
+
+_Specify data which should be serialized to JSON_
+
+#### Signature
+
+```php
+public function jsonSerialize(): mixed
+{
+}
+```
+
+#### Returns
+
+Returns a value of type __mixed__
+
 ### fromFile <span style="color: white; background-color: blue; padding: 0.2em 0.5em; border-radius: 0.2em; font-size: .8rem">``[static]``</span>
 
 #### Summary
@@ -61,7 +79,7 @@ _Enable foreach_
 #### Signature
 
 ```php
-public function getIterator(): array
+public function getIterator(): \Traversable
 {
 }
 
@@ -80,11 +98,15 @@ _Enable count_
 #### Signature
 
 ```php
-public function count(): void
+public function count(): int
 {
 }
 
 ```
+
+#### Returns
+
+Returns a value of type __int__
 
 ### offsetExists
 
@@ -119,7 +141,7 @@ _Get an attachment by index_
 #### Signature
 
 ```php
-public function offsetGet(mixed $offset): null|\InvoiceSuitePdfExtractorAttachment
+public function offsetGet(mixed $offset): ?\InvoiceSuitePdfExtractorAttachment
 {
 }
 
