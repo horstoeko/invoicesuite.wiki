@@ -215,6 +215,7 @@ That currently includes:
 - `zffxbasicwl`
 - `zffxcomfort`
 - `zffxextended`
+- `zffxextendedctcfr`
 - `xrechnungcii`
 - `xrechnungublinvoice`
 - `xrechnungublcreditnote`

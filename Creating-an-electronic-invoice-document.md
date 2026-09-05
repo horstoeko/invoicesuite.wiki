@@ -72,12 +72,22 @@ Other providers are selected in the same way. The [Available providers](https://
 
 ```php
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextended');
+InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextendedctcfr');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungcii');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('xrechnungublinvoice');
 InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30invoice');
 ```
 
 The selected provider determines the target document syntax, the available business terms, the serializer behavior, the profile restrictions, and optional PDF or validation support.
+
+For `zffxextendedctcfr`, BT-23 is not prefilled by the provider. Set the billing framework explicitly without replacing the provider-defined BT-24 value:
+
+```php
+$documentBuilder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('zffxextendedctcfr');
+$documentBuilder->setContextParameter('', 'B1');
+```
+
+Replace `B1` with the BT-23 value required for the concrete French billing scenario.
 
 ## Create and fill the document header
 

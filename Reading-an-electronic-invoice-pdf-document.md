@@ -96,6 +96,7 @@ In the current codebase, these providers support PDF-integrated reading:
 - `zffxbasicwl`
 - `zffxcomfort`
 - `zffxextended`
+- `zffxextendedctcfr`
 - `xrechnungcii`
 
 In practical terms, this means that PDF invoice reading is currently available for:

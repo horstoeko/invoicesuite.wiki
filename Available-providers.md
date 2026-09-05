@@ -80,8 +80,24 @@ These providers use CII syntax and represent the common Factur-X / ZUGFeRD profi
 | `InvoiceSuiteBuiltInProviders::ZFFX_BASIC` | `zffxbasic` | CII | BASIC | `1.0.0` | yes | yes |
 | `InvoiceSuiteBuiltInProviders::ZFFX_COMFORT` | `zffxcomfort` | CII | COMFORT / EN 16931 | `1.0.0` | yes | yes |
 | `InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED` | `zffxextended` | CII | EXTENDED | `1.0.0` | yes | yes |
+| `InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED_CTC_FR` | `zffxextendedctcfr` | CII | EXTENDED-CTC-FR | `1.0.0` | yes | yes |
 
-Use these providers when you need Factur-X / ZUGFeRD XML or a Factur-X / ZUGFeRD hybrid PDF.
+Use these providers when you need Factur-X / ZUGFeRD XML or a Factur-X / ZUGFeRD hybrid PDF. `zffxextendedctcfr` is the dedicated provider for the French EXTENDED-CTC-FR profile and reuses the shared EXTENDED implementation.
+
+The EXTENDED-CTC-FR provider intentionally does not prefill BT-23 because the business process depends on the concrete French billing framework. Set BT-23 explicitly on the builder while leaving BT-24 unchanged:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
+    InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED_CTC_FR
+);
+
+$builder->setContextParameter('', 'B1');
+```
+
+Use the appropriate BT-23 value for the concrete billing scenario instead of always using `B1`.
 
 ## XRechnung providers
 
@@ -149,6 +165,7 @@ Use this table when you need to choose a provider by capability rather than by f
 | `zffxbasic` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
 | `zffxcomfort` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
 | `zffxextended` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | XSD, optionally additional business checks |
+| `zffxextendedctcfr` | Factur-X / ZUGFeRD | CII | Invoice | yes | yes | yes | EXTENDED XSD; additional CTC-FR business-rule checks are separate |
 | `xrechnungcii` | XRechnung | CII | Invoice | yes | yes | yes | XSD plus KoSIT for XRechnung scenarios |
 | `xrechnungublinvoice` | XRechnung | UBL | Invoice | yes | no | yes | XSD plus KoSIT for XRechnung scenarios |
 | `xrechnungublcreditnote` | XRechnung | UBL | Credit note | yes | no | yes | XSD plus KoSIT for XRechnung scenarios |
@@ -175,7 +192,7 @@ A good selection process is:
 
 Practical shortcuts:
 
-- choose `zffx...` for Factur-X / ZUGFeRD
+- choose `zffx...` for Factur-X / ZUGFeRD, including `zffxextendedctcfr` for EXTENDED-CTC-FR
 - choose `xrechnung...` for XRechnung
 - choose `peppol30...` for Peppol BIS Billing 3.0
 - choose `peppol30selfbilling...` for Peppol BIS Self-Billing 3.0

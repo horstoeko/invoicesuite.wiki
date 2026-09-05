@@ -54,6 +54,7 @@ Provider classes describe supported invoice formats and profiles. They are the c
 - [InvoiceSuiteZfFxBasicProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxBasicProvider)
 - [InvoiceSuiteZfFxComfortProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxComfortProvider)
 - [InvoiceSuiteZfFxExtendedProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedProvider)
+- [InvoiceSuiteZfFxExtendedCtcFrProvider](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteZfFxExtendedCtcFrProvider)
 
 ## XRechnung providers
 
@@ -93,7 +94,7 @@ These classes hold the common implementation used by more than one concrete prov
 
 ## Factur-X / ZUGFeRD builders and readers
 
-All five Factur-X / ZUGFeRD profile providers use the shared `InvoiceSuiteZfFxProviderBuilder` and `InvoiceSuiteZfFxProviderReader` classes listed above. There are no profile-specific builder or reader classes in the current codebase; the selected provider supplies the profile context.
+All six Factur-X / ZUGFeRD profile providers use the shared `InvoiceSuiteZfFxProviderBuilder` and `InvoiceSuiteZfFxProviderReader` classes listed above. There are no profile-specific builder or reader classes in the current codebase; the selected provider supplies the profile context.
 
 ## XRechnung builders and readers
 

@@ -53,6 +53,7 @@ In the current codebase, the following providers support PDF embedding:
 - `zffxbasicwl`
 - `zffxcomfort`
 - `zffxextended`
+- `zffxextendedctcfr`
 - `xrechnungcii`
 
 In practical terms, this means PDF embedding is currently available for:

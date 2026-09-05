@@ -363,6 +363,7 @@ In the current codebase, the provider architecture is grouped around a few impor
   - `zffxbasicwl`
   - `zffxcomfort`
   - `zffxextended`
+  - `zffxextendedctcfr`
 
 - **XRechnung**
   - `xrechnungcii`
