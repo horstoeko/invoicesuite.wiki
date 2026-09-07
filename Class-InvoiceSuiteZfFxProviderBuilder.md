@@ -49,6 +49,54 @@ public function setContextParameter(
 
 Returns a value of type __static__
 
+### setContextParameterID
+
+#### Summary
+
+_Set the Customization ID_
+
+#### Signature
+
+```php
+public function setContextParameterID(string $newContextParameter): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newContextParameter | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setContextParameterProfileID
+
+#### Summary
+
+_Set the Profile ID_
+
+#### Signature
+
+```php
+public function setContextParameterProfileID(string $newBusinessProcessContextParameter): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newBusinessProcessContextParameter | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
 ### createFromDTO
 
 #### Summary

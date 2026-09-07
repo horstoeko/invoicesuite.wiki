@@ -27,6 +27,8 @@ Returns a value of type __static__
 
 _Init context parameter for profile definition_
 
+_An empty $newProfileId omits the business process (BT-23) entirely instead of emitting<br/>an empty element. CIUS variants such as CTC-FR (AFNOR XP Z12-012) carry a per-invoice<br/>value there rather than a fixed profile URN, so they cannot supply a default._
+
 #### Signature
 
 ```php
@@ -40,6 +42,54 @@ public function setContextParameter(string $newCustomizationId, string $newProfi
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newCustomizationId | string | :x: |
+| newProfileId | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setContextParameterCustomizationID
+
+#### Summary
+
+_Set the Customization ID_
+
+#### Signature
+
+```php
+public function setContextParameterCustomizationID(string $newCustomizationId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newCustomizationId | string | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
+### setContextParameterProfileID
+
+#### Summary
+
+_Set the Profile ID_
+
+#### Signature
+
+```php
+public function setContextParameterProfileID(string $newProfileId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
 | newProfileId | string | :x: |
 
 #### Returns
@@ -543,6 +593,8 @@ Returns a value of type __static__
 #### Summary
 
 _Set the associated buyer's order_
+
+_EN 16931 defines no term for the buyer's order date at document level, therefore<br/>cbc:IssueDate is only written when the format provider declares the parameter<br/>"AllowBuyerOrderReferenceIssueDate". The CII builder gates the equivalent BT-X-147<br/>in the same way, on the EXTENDED profile._
 
 #### Signature
 
@@ -8113,6 +8165,8 @@ Returns a value of type __static__
 #### Summary
 
 _Set payment term_
+
+_BT-9 is written even when BT-20 is empty, mirroring the CII builders: the two terms are<br/>independent in EN 16931 (BT-9 is 0..1 on its own) and cac:PaymentTerms is only created<br/>when there actually is a note, since Peppol allows no other child there. For credit<br/>notes BT-9 lives in cac:PaymentMeans/cbc:PaymentDueDate, see updateDueDates()._
 
 #### Signature
 
