@@ -46,6 +46,7 @@ That separation allows application code to work with the same central classes re
 - Peppol BIS Billing 3.0
 - Peppol BIS Self-Billing 3.0
 - Peppol PINT-EU Billing
+- CTC-FR EXTENDED in CII and UBL syntax
 - FatturaPA
 - ...
 
@@ -287,6 +288,8 @@ Typical recognition markers are:
   - `GuidelineSpecifiedDocumentContextParameter`
 - **UBL / Peppol / XRechnung UBL**
   - `CustomizationID` and `ProfileID`
+- **CTC-FR UBL**
+  - `CustomizationID`; `ProfileID` is an optional, document-specific billing framework code
 - **FatturaPA**
   - `FatturaElettronicaHeader` below the `FatturaElettronica` root
 
@@ -382,6 +385,11 @@ In the current codebase, the provider architecture is grouped around a few impor
   - `pinteuinvoice`
   - `pinteucreditnote`
 
+- **CTC-FR EXTENDED (AFNOR XP Z12-012)**
+  - `zffxextendedctcfr` in CII syntax
+  - `ctcfrublinvoice` in UBL Invoice syntax
+  - `ctcfrublcreditnote` in UBL CreditNote syntax
+
 - **FatturaPA**
   - `fatturapa`
 
@@ -431,6 +439,8 @@ In short, InvoiceSuite is not just a collection of invoice models. It is a delib
 # Class diagram
 
 ![Class diagram](ClassDependencies.png)
+
+The diagram focuses on the central delegation model and representative CII and UBL inheritance paths. The exhaustive provider list is maintained in [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers).
 
 # Related documentation
 

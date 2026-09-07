@@ -24,6 +24,7 @@ It gives you a uniform API for documents that may internally belong to different
 - XRechnung CII
 - XRechnung UBL
 - Peppol BIS Billing 3.0
+- CTC-FR EXTENDED in CII or UBL syntax
 - ...
 
 This means that your application usually does **not** need to know the serialized syntax in advance. You pass document content or a filename into `InvoiceSuiteDocumentReader`, and InvoiceSuite resolves the matching provider automatically.
@@ -79,6 +80,8 @@ This is useful when you want to log which format was detected, branch on provide
 `InvoiceSuiteDocumentReader` is provider-based.
 
 Internally, the reader resolves the registered format providers and asks each provider whether the given serialized content matches its format rules. The first matching provider becomes the active provider, and that provider's concrete reader deserializes the document.
+
+Most UBL providers identify a document through both `CustomizationID` and `ProfileID`. CTC-FR UBL is different: its provider matches the fixed CTC-FR `CustomizationID`, while `ProfileID` is an optional, document-specific billing framework code and is not used as a fixed detection value.
 
 This is why code such as the following works without you hardcoding the target syntax:
 

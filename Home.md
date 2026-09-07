@@ -20,6 +20,7 @@ The library currently contains providers for these format families:
 - **Peppol BIS Billing 3.0** in UBL syntax
 - **Peppol BIS Self-Billing 3.0** in UBL syntax
 - **Peppol PINT-EU Billing** in UBL syntax
+- **CTC-FR EXTENDED (AFNOR XP Z12-012)** in CII and UBL syntax
 - **FatturaPA** as a bundled provider
 
 At the structured document level, the provider API supports XML and JSON. All bundled providers currently use XML. Some specialized workflows are intentionally XML-focused, especially XSD, KoSIT, and Docuflair validation.

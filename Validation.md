@@ -225,9 +225,11 @@ That currently includes:
 - `peppol30selfbillingcreditnote`
 - `pinteuinvoice`
 - `pinteucreditnote`
+- `ctcfrublinvoice`
+- `ctcfrublcreditnote`
 - `fatturapa`
 
-The actual XSD file is determined by the provider. For example, the ZUGFeRD / Factur-X providers point to their profile-specific XSD files, Peppol and XRechnung UBL point to UBL schema files.
+The actual XSD file is determined by the provider. For example, the ZUGFeRD / Factur-X providers point to their profile-specific XSD files, while Peppol, XRechnung UBL, and CTC-FR UBL point to UBL schema files.
 
 ## Overriding the XSD file manually
 

@@ -9,6 +9,7 @@
   - [Peppol BIS Billing 3.0 providers](#peppol-bis-billing-30-providers)
   - [Peppol BIS Self-Billing 3.0 providers](#peppol-bis-self-billing-30-providers)
   - [Peppol PINT-EU Billing providers](#peppol-pint-eu-billing-providers)
+  - [CTC-FR UBL providers](#ctc-fr-ubl-providers)
   - [FatturaPA provider](#fatturapa-provider)
 - [Capability overview](#capability-overview)
 - [Choosing the right provider](#choosing-the-right-provider)
@@ -65,6 +66,7 @@ The bundled providers are grouped into these families:
 - Peppol BIS Billing 3.0
 - Peppol BIS Self-Billing 3.0
 - Peppol PINT-EU Billing
+- CTC-FR EXTENDED
 - FatturaPA
 
 The table data below follows the provider definitions in the current codebase. You can also inspect the same information from the command line with `invoicesuite:providers:list`.
@@ -94,7 +96,7 @@ $builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
     InvoiceSuiteBuiltInProviders::ZFFX_EXTENDED_CTC_FR
 );
 
-$builder->setContextParameter('', 'B1');
+$builder->setContextParameterProfileID('B1');
 ```
 
 Use the appropriate BT-23 value for the concrete billing scenario instead of always using `B1`.
@@ -144,6 +146,32 @@ These providers use UBL syntax for Peppol PINT-EU Billing 1.0.1 documents.
 
 Use these providers when the target process requires the Peppol PINT-EU Billing specification.
 
+## CTC-FR UBL providers
+
+These providers implement CTC-FR EXTENDED (AFNOR XP Z12-012) in UBL syntax. The specification identifier (BT-24) is fixed by the provider, while the billing framework code (BT-23) is document-specific and therefore has no provider default.
+
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::CTC_FR_UBL_INVOICE` | `ctcfrublinvoice` | UBL | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::CTC_FR_UBL_CREDIT_NOTE` | `ctcfrublcreditnote` | UBL | Credit note | `1.0.0` | no | yes |
+
+The CTC-FR UBL providers reuse the Peppol UBL implementation through dedicated reader, builder, and serializer-handler subclasses. Unlike the Peppol providers, their recognition logic matches the CTC-FR `CustomizationID` without requiring a fixed `ProfileID`, because BT-23 is an optional billing framework code selected per document.
+
+Set BT-23 directly when the concrete billing scenario requires it:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
+use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
+
+$builder = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
+    InvoiceSuiteBuiltInProviders::CTC_FR_UBL_INVOICE
+);
+
+$builder->setContextParameterProfileID('B1');
+```
+
+The same call applies to `ctcfrublcreditnote`. Replace `B1` with the billing framework code required for the concrete document.
+
 ## FatturaPA provider
 
 The bundled FatturaPA provider is represented by this unique ID:
@@ -175,6 +203,8 @@ Use this table when you need to choose a provider by capability rather than by f
 | `peppol30selfbillingcreditnote` | Peppol BIS Self-Billing 3.0 | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
 | `pinteuinvoice` | Peppol PINT-EU Billing | UBL | Invoice | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
 | `pinteucreditnote` | Peppol PINT-EU Billing | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
+| `ctcfrublinvoice` | CTC-FR EXTENDED | UBL | Invoice | yes | no | yes | UBL XSD; additional CTC-FR business-rule checks are separate |
+| `ctcfrublcreditnote` | CTC-FR EXTENDED | UBL | Credit note | yes | no | yes | UBL XSD; additional CTC-FR business-rule checks are separate |
 | `fatturapa` | FatturaPA | FatturaPA XML | Invoice | yes | no | yes | XSD and target-platform checks |
 
 `Document create/read` means support through `InvoiceSuiteDocumentBuilder` and `InvoiceSuiteDocumentReader`. `PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read structured invoice content even when it does not support PDF integration.
@@ -185,18 +215,19 @@ Keep the layers separate when reading this table: CII, UBL, and FatturaPA XML ar
 
 A good selection process is:
 
-1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol BIS Billing, Peppol BIS Self-Billing, Peppol PINT-EU Billing, or FatturaPA.
+1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol BIS Billing, Peppol BIS Self-Billing, Peppol PINT-EU Billing, CTC-FR EXTENDED, or FatturaPA.
 2. Identify the syntax family if the format has more than one technical representation, especially CII vs. UBL.
 3. Identify the document type, for example invoice vs. credit note.
 4. Select the matching provider unique ID or `InvoiceSuiteBuiltInProviders` constant.
 
 Practical shortcuts:
 
-- choose `zffx...` for Factur-X / ZUGFeRD, including `zffxextendedctcfr` for EXTENDED-CTC-FR
+- choose `zffx...` for Factur-X / ZUGFeRD
 - choose `xrechnung...` for XRechnung
 - choose `peppol30...` for Peppol BIS Billing 3.0
 - choose `peppol30selfbilling...` for Peppol BIS Self-Billing 3.0
 - choose `pinteu...` for Peppol PINT-EU Billing
+- choose `zffxextendedctcfr` for CTC-FR in CII syntax or `ctcfrubl...` for CTC-FR in UBL syntax
 - choose `fatturapa` for FatturaPA
 
 If you need a hybrid PDF invoice, also check whether the provider supports PDF integration. That is covered on the [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) page.

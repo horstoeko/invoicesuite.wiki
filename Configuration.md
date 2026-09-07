@@ -275,7 +275,11 @@ The numeric formatting settings are effective in provider families whose seriali
 This applies to:
 
 - **ZUGFeRD / Factur-X**
-- **Peppol BIS Billing 3.0**
+- **UBL providers based on the Peppol serializer handlers**
+  - Peppol BIS Billing 3.0
+  - Peppol BIS Self-Billing 3.0
+  - Peppol PINT-EU Billing
+  - CTC-FR UBL
 - **XRechnung**
   - `xrechnungcii` through the CII/ZUGFeRD path
   - `xrechnungublinvoice` through the UBL/Peppol path
