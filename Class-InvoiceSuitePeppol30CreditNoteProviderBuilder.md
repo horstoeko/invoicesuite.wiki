@@ -1788,6 +1788,54 @@ public function addDocumentBuyerName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentBuyerDescription
+
+#### Summary
+
+_Set a description of the buyer/customer party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer/customer party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerDescription
+
+#### Summary
+
+_Add a description of the buyer/customer party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer/customer party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentBuyerId
 
 #### Summary
@@ -2239,6 +2287,54 @@ public function addDocumentSellerTaxRepresentativeName(?string $newName = null):
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSellerTaxRepresentativeDescription
+
+#### Summary
+
+_Set a description of the seller's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentSellerTaxRepresentativeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the seller's tax representative party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSellerTaxRepresentativeDescription
+
+#### Summary
+
+_Add a description of the seller's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentSellerTaxRepresentativeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the seller's tax representative party
 
 #### Returns
 
@@ -2712,6 +2808,54 @@ public function addDocumentBuyerTaxRepresentativeName(?string $newName = null): 
 
 Returns a value of type __static__
 
+### setDocumentBuyerTaxRepresentativeDescription
+
+#### Summary
+
+_Set a description of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerTaxRepresentativeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer's tax representative party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerTaxRepresentativeDescription
+
+#### Summary
+
+_Add a description of the buyer's tax representative party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerTaxRepresentativeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer's tax representative party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentBuyerTaxRepresentativeId
 
 #### Summary
@@ -3132,30 +3276,6 @@ public function addDocumentBuyerTaxRepresentativeCommunication(
 
 Returns a value of type __static__
 
-### setDocumentProductEndUserName
-
-#### Summary
-
-_Set the name of the product end-user party_
-
-#### Signature
-
-```php
-public function setDocumentProductEndUserName(?string $newName = null): static
-{
-}
-
-```
-#### Parameters
-
-| Name | Type | Allows Null | Description
-| :------ | :------ | :-----: | :------
-| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
-
-#### Returns
-
-Returns a value of type __static__
-
 ### setDocumentSalesAgentName
 
 #### Summary
@@ -3199,6 +3319,54 @@ public function addDocumentSalesAgentName(?string $newName = null): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSalesAgentDescription
+
+#### Summary
+
+_Set a description of the sales agent party_
+
+#### Signature
+
+```php
+public function setDocumentSalesAgentDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the sales agent party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSalesAgentDescription
+
+#### Summary
+
+_Add a description of the sales agent party_
+
+#### Signature
+
+```php
+public function addDocumentSalesAgentDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the sales agent party
 
 #### Returns
 
@@ -3660,6 +3828,54 @@ public function addDocumentBuyerAgentName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentBuyerAgentDescription
+
+#### Summary
+
+_Set a description of the buyer agent party_
+
+#### Signature
+
+```php
+public function setDocumentBuyerAgentDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer agent party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentBuyerAgentDescription
+
+#### Summary
+
+_Add a description of the buyer agent party_
+
+#### Signature
+
+```php
+public function addDocumentBuyerAgentDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer agent party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentBuyerAgentId
 
 #### Summary
@@ -4068,6 +4284,30 @@ public function addDocumentBuyerAgentCommunication(?string $newType = null, ?str
 
 Returns a value of type __static__
 
+### setDocumentProductEndUserName
+
+#### Summary
+
+_Set the name of the product end-user party_
+
+#### Signature
+
+```php
+public function setDocumentProductEndUserName(?string $newName = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
 ### addDocumentProductEndUserName
 
 #### Summary
@@ -4087,6 +4327,54 @@ public function addDocumentProductEndUserName(?string $newName = null): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentProductEndUserDescription
+
+#### Summary
+
+_Set a description of the product end user party_
+
+#### Signature
+
+```php
+public function setDocumentProductEndUserDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the product end user party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentProductEndUserDescription
+
+#### Summary
+
+_Add a description of the product end user party_
+
+#### Signature
+
+```php
+public function addDocumentProductEndUserDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the product end user party
 
 #### Returns
 
@@ -4554,6 +4842,54 @@ public function addDocumentShipToName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentShipToDescription
+
+#### Summary
+
+_Set a description of the ship-to party_
+
+#### Signature
+
+```php
+public function setDocumentShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentShipToDescription
+
+#### Summary
+
+_Add a description of the ship-to party_
+
+#### Signature
+
+```php
+public function addDocumentShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentShipToId
 
 #### Summary
@@ -5005,6 +5341,54 @@ public function addDocumentUltimateShipToName(?string $newName = null): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentUltimateShipToDescription
+
+#### Summary
+
+_Set a description of the ultimate ship-to party_
+
+#### Signature
+
+```php
+public function setDocumentUltimateShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the ultimate ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentUltimateShipToDescription
+
+#### Summary
+
+_Add a description of the ultimate ship-to party_
+
+#### Signature
+
+```php
+public function addDocumentUltimateShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the ultimate ship-to party
 
 #### Returns
 
@@ -5472,6 +5856,54 @@ public function addDocumentShipFromName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentShipFromDescription
+
+#### Summary
+
+_Set a description of the ship-from party_
+
+#### Signature
+
+```php
+public function setDocumentShipFromDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the ship-from party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentShipFromDescription
+
+#### Summary
+
+_Add a description of the ship-from party_
+
+#### Signature
+
+```php
+public function addDocumentShipFromDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the ship-from party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentShipFromId
 
 #### Summary
@@ -5923,6 +6355,54 @@ public function addDocumentInvoicerName(?string $newName = null): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentInvoicerDescription
+
+#### Summary
+
+_Set a description of the invoicer party_
+
+#### Signature
+
+```php
+public function setDocumentInvoicerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the invoicer party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentInvoicerDescription
+
+#### Summary
+
+_Add a description of the invoicer party_
+
+#### Signature
+
+```php
+public function addDocumentInvoicerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the invoicer party
 
 #### Returns
 
@@ -6384,6 +6864,54 @@ public function addDocumentInvoiceeName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentInvoiceeDescription
+
+#### Summary
+
+_Set a description of the invoicee party_
+
+#### Signature
+
+```php
+public function setDocumentInvoiceeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the invoicee party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentInvoiceeDescription
+
+#### Summary
+
+_Add a description of the invoicee party_
+
+#### Signature
+
+```php
+public function addDocumentInvoiceeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the invoicee party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentInvoiceeId
 
 #### Summary
@@ -6840,6 +7368,54 @@ public function addDocumentPayeeName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentPayeeDescription
+
+#### Summary
+
+_Set a description of the payee party_
+
+#### Signature
+
+```php
+public function setDocumentPayeeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the payee party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayeeDescription
+
+#### Summary
+
+_Add a description of the payee party_
+
+#### Signature
+
+```php
+public function addDocumentPayeeDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the payee party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentPayeeId
 
 #### Summary
@@ -7291,6 +7867,54 @@ public function addDocumentPayerName(?string $newName = null): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPayerDescription
+
+#### Summary
+
+_Set a description of the payer party_
+
+#### Signature
+
+```php
+public function setDocumentPayerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the payer party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPayerDescription
+
+#### Summary
+
+_Add a description of the payer party_
+
+#### Signature
+
+```php
+public function addDocumentPayerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the payer party
 
 #### Returns
 
@@ -10011,6 +10635,54 @@ public function addDocumentPositionShipToName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentPositionShipToDescription
+
+#### Summary
+
+_Set a description of the position-level ship-to party_
+
+#### Signature
+
+```php
+public function setDocumentPositionShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the position-level ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPositionShipToDescription
+
+#### Summary
+
+_Add a description of the position-level ship-to party_
+
+#### Signature
+
+```php
+public function addDocumentPositionShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the position-level ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentPositionShipToId
 
 #### Summary
@@ -10468,6 +11140,54 @@ public function addDocumentPositionUltimateShipToName(?string $newName = null): 
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentPositionUltimateShipToDescription
+
+#### Summary
+
+_Set a description of the position-level ultimate ship-to party_
+
+#### Signature
+
+```php
+public function setDocumentPositionUltimateShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the position-level ultimate ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentPositionUltimateShipToDescription
+
+#### Summary
+
+_Add a description of the position-level ultimate ship-to party_
+
+#### Signature
+
+```php
+public function addDocumentPositionUltimateShipToDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the position-level ultimate ship-to party
 
 #### Returns
 
