@@ -178,6 +178,7 @@ These snippets show how InvoiceSuite groups party information into logical build
 Selected Factur-X / ZUGFeRD BT references include:
 
 - `setDocumentSellerName()` → **BT-27**
+- `setDocumentSellerDescription()` / `addDocumentSellerDescription()` → **BT-33**
 - `setDocumentSellerAddress()` → **BT-35** to **BT-40**
 - `setDocumentBuyerName()` → **BT-44**
 - `setDocumentBuyerAddress()` → **BT-50** to **BT-55**
@@ -389,7 +390,8 @@ $dtoDocumentHeader = (new InvoiceSuiteDocumentHeaderDTO())
     ->setSellerParty((new InvoiceSuitePartyDTO())
         ->addId((new InvoiceSuiteIdDTO())->setId('549910'))
         ->addGlobalId((new InvoiceSuiteIdDTO())->setId('4333741000005')->setIdType('0088'))
-        ->addName('MUSTERLIEFERANT GMBH'))
+        ->addName('MUSTERLIEFERANT GMBH')
+        ->addDescription('Sitz der Gesellschaft: Musterstadt'))
     ->setBuyerParty((new InvoiceSuitePartyDTO())
         ->addId((new InvoiceSuiteIdDTO())->setId('009420'))
         ->addName('MUSTER-KUNDE GMBH'));

@@ -4,6 +4,7 @@
 - [Overview](#overview)
 - [How to run the console application](#how-to-run-the-console-application)
 - [Global console options](#global-console-options)
+- [InvoiceSuite settings options](#invoicesuite-settings-options)
 - [Available InvoiceSuite commands](#available-invoicesuite-commands)
 - [`invoicesuite:providers:list`](#invoicesuiteproviderslist)
 - [`invoicesuite:providers:make`](#invoicesuiteprovidersmake)
@@ -72,6 +73,17 @@ All commands also support the standard Symfony Console options.
 | `-n`, `--no-interaction` | Do not ask any interactive question. |
 | `-v`, `-vv`, `-vvv`, `--verbose` | Increase output verbosity. |
 
+# InvoiceSuite settings options
+
+Commands that discover document format providers can restrict discovery with `-N` / `--discovery-namespace`. The option is repeatable; every supplied namespace is passed to `InvoiceSuiteSettings::setDiscoveryNamespaces()`. Without this option, provider discovery is not restricted.
+
+Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work.
+
+| Option | Available for |
+|:--|:--|
+| `-N`, `--discovery-namespace` | `providers:list`, `detect`, `merge`, `pdfattachmentsexport`, `validate`, `visualize`, `cache:rebuild` |
+| `-c`, `--cache-directory` | `detect`, `pdfattachmentsexport`, `visualize` |
+
 # Available InvoiceSuite commands
 
 | Command | Description |
@@ -107,6 +119,7 @@ This command has no command-specific arguments.
 | Option | Shortcut | Value | Default | Description |
 |:--|:--|:--|:--|:--|
 | `--output-json` | - | none | `false` | Outputs the result as JSON instead of a table. |
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
 
 ## Output
 
@@ -270,6 +283,8 @@ vendor/bin/invoicesuite invoicesuite:detect [options] [--] <input-file>
 | Option | Shortcut | Value | Default | Description |
 |:--|:--|:--|:--|:--|
 | `--output-json` | - | none | `false` | Outputs the result as JSON instead of a table. |
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
+| `--cache-directory` | `-c` | optional string | none | Sets the cache directory for the internal JMS serializer. |
 
 ## Output
 
@@ -340,6 +355,7 @@ vendor/bin/invoicesuite invoicesuite:merge [options] [--] <document-file> <pdf-f
 | Option | Shortcut | Value | Default | Description |
 |:--|:--|:--|:--|:--|
 | `--force` | `-f` | none | `false` | Overwrites the target PDF file if it already exists. |
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
 
 ## Important details
 
@@ -390,6 +406,8 @@ vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport [options] [--] <input-
 |:--|:--|:--|:--|:--|
 | `--output-json` | - | required string | `0` | Controls JSON output. Allowed values are `0`, `1`, `2`, and `3`. |
 | `--force` | `-f` | none | `false` | Overwrites target files if they already exist. |
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
+| `--cache-directory` | `-c` | optional string | none | Sets the cache directory for the internal JMS serializer. |
 
 ## JSON output modes
 
@@ -507,6 +525,7 @@ vendor/bin/invoicesuite invoicesuite:validate [options] [--] <input-file>
 | `--kosit-remote-port` | - | required integer | `0` | Remote KoSIT validator port. |
 | `--docuflair-base-url` | - | required string | none | Overrides the Docuflair API base URL. Without this option, the validator default `https://invoice.docuflair.com` is used. |
 | `--docuflair-api-key` | - | required string | none | Sets the personal API key required for Docuflair validation. |
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
 
 ## Validator selection
 
@@ -692,6 +711,8 @@ vendor/bin/invoicesuite invoicesuite:visualize [options] [--] <input-file> <outp
 | `--pdf-orientation` | - | required string | `P` | Sets the PDF orientation. Allowed values are `P` and `L`. PDF only. |
 | `--embed` | - | none | `false` | Embed XML or JSON invoice document to target file (PDF only) |
 | `--force` | `-f` | none | `false` | Overwrites the target file if it already exists. |
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
+| `--cache-directory` | `-c` | optional string | none | Sets the cache directory for the internal JMS serializer. |
 
 ## Format selection
 
@@ -798,7 +819,7 @@ The JMS serializer cache is still created by the serializer itself when invoice 
 ## Usage
 
 ```sh
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
+vendor/bin/invoicesuite invoicesuite:cache:rebuild [options]
 ```
 
 ## Arguments
@@ -807,7 +828,9 @@ This command has no command-specific arguments.
 
 ## Options
 
-This command has no command-specific options.
+| Option | Shortcut | Value | Default | Description |
+|:--|:--|:--|:--|:--|
+| `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces before rebuilding the class finder cache. |
 
 ## Examples
 

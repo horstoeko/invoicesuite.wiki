@@ -43,9 +43,9 @@ Important scope note:
 
 Current totals covered by this page:
 
-- Standard BT rules: **212**
+- Standard BT rules: **213**
 - Extended `BT-X-*` rules: **387**
-- Total annotated BT entries: **599**
+- Total annotated BT entries: **600**
 
 # How to use this page
 
@@ -407,6 +407,14 @@ The following table lists all annotated standard BT rules currently found in the
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRegistration()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-33</code></td>
+      <td valign="top">EN 16931</td>
+      <td valign="top">Further legal information that is relevant for the seller</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerDescription()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerDescription()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-34</code></td>
@@ -4959,6 +4967,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-31-0` | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-32` | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-32-0` | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| `BT-33` | :x: | :x: | :x: | :white_check_mark: | :white_check_mark: |
 | `BT-34` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-34-1` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-35` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |

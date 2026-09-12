@@ -1729,6 +1729,30 @@ public function getDocumentSellerName(?string $newName): static
 
 Returns a value of type __static__
 
+### getDocumentSellerDescription
+
+#### Summary
+
+_Get the description of the seller/supplier party_
+
+#### Signature
+
+```php
+public function getDocumentSellerDescription(?string $newDescription): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Further legal information that is relevant for the seller
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentSellerId
 
 #### Summary

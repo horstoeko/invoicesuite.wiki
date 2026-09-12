@@ -1283,6 +1283,54 @@ public function addDocumentSellerName(?string $newName = null): static
 
 Returns a value of type __static__
 
+### setDocumentSellerDescription
+
+#### Summary
+
+_Set a description of the seller/supplier party_
+
+#### Signature
+
+```php
+public function setDocumentSellerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | __BT-33, From EN 16931__ Further legal information that is relevant for the seller
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSellerDescription
+
+#### Summary
+
+_Add a description of the seller/supplier party_
+
+#### Signature
+
+```php
+public function addDocumentSellerDescription(?string $newDescription = null): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | __BT-33, From EN 16931__ Further legal information that is relevant for the seller
+
+#### Returns
+
+Returns a value of type __static__
+
 ### setDocumentSellerId
 
 #### Summary
