@@ -1753,6 +1753,30 @@ public function getDocumentSellerDescription(?string $newDescription): static
 
 Returns a value of type __static__
 
+### getDocumentSellerRoleCode
+
+#### Summary
+
+_Get the role code of the Seller trade party._
+
+#### Signature
+
+```php
+public function getDocumentSellerRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentSellerId
 
 #### Summary
@@ -2267,6 +2291,30 @@ public function getDocumentBuyerDescription(?string $newDescription): static
 
 Returns a value of type __static__
 
+### getDocumentBuyerRoleCode
+
+#### Summary
+
+_Get the role code of the Buyer trade party._
+
+#### Signature
+
+```php
+public function getDocumentBuyerRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentBuyerId
 
 #### Summary
@@ -2776,6 +2824,30 @@ public function getDocumentSellerTaxRepresentativeDescription(?string $newDescri
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the seller's tax representative party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentSellerTaxRepresentativeRoleCode
+
+#### Summary
+
+_Get the role code of the SellerTaxRepresentative trade party._
+
+#### Signature
+
+```php
+public function getDocumentSellerTaxRepresentativeRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
@@ -3299,6 +3371,30 @@ public function getDocumentBuyerTaxRepresentativeDescription(?string $newDescrip
 
 Returns a value of type __static__
 
+### getDocumentBuyerTaxRepresentativeRoleCode
+
+#### Summary
+
+_Get the role code of the BuyerTaxRepresentative trade party._
+
+#### Signature
+
+```php
+public function getDocumentBuyerTaxRepresentativeRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentBuyerTaxRepresentativeId
 
 #### Summary
@@ -3812,6 +3908,30 @@ public function getDocumentSalesAgentDescription(?string $newDescription): stati
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the sales agent party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentSalesAgentRoleCode
+
+#### Summary
+
+_Get the role code of the SalesAgent trade party._
+
+#### Signature
+
+```php
+public function getDocumentSalesAgentRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
@@ -4331,6 +4451,30 @@ public function getDocumentBuyerAgentDescription(?string $newDescription): stati
 
 Returns a value of type __static__
 
+### getDocumentBuyerAgentRoleCode
+
+#### Summary
+
+_Get the role code of the BuyerAgent trade party._
+
+#### Signature
+
+```php
+public function getDocumentBuyerAgentRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentBuyerAgentId
 
 #### Summary
@@ -4840,6 +4984,30 @@ public function getDocumentProductEndUserDescription(?string $newDescription): s
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the product end user party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentProductEndUserRoleCode
+
+#### Summary
+
+_Get the role code of the ProductEndUser trade party._
+
+#### Signature
+
+```php
+public function getDocumentProductEndUserRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
@@ -5363,6 +5531,30 @@ public function getDocumentShipToDescription(?string $newDescription): static
 
 Returns a value of type __static__
 
+### getDocumentShipToRoleCode
+
+#### Summary
+
+_Get the role code of the ShipTo trade party._
+
+#### Signature
+
+```php
+public function getDocumentShipToRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentShipToId
 
 #### Summary
@@ -5872,6 +6064,30 @@ public function getDocumentUltimateShipToDescription(?string $newDescription): s
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the ultimate ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentUltimateShipToRoleCode
+
+#### Summary
+
+_Get the role code of the UltimateShipTo trade party._
+
+#### Signature
+
+```php
+public function getDocumentUltimateShipToRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
@@ -6395,6 +6611,30 @@ public function getDocumentShipFromDescription(?string $newDescription): static
 
 Returns a value of type __static__
 
+### getDocumentShipFromRoleCode
+
+#### Summary
+
+_Get the role code of the ShipFrom trade party._
+
+#### Signature
+
+```php
+public function getDocumentShipFromRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentShipFromId
 
 #### Summary
@@ -6904,6 +7144,30 @@ public function getDocumentInvoicerDescription(?string $newDescription): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the invoicer party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentInvoicerRoleCode
+
+#### Summary
+
+_Get the role code of the Invoicer trade party._
+
+#### Signature
+
+```php
+public function getDocumentInvoicerRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
@@ -7423,6 +7687,30 @@ public function getDocumentInvoiceeDescription(?string $newDescription): static
 
 Returns a value of type __static__
 
+### getDocumentInvoiceeRoleCode
+
+#### Summary
+
+_Get the role code of the Invoicee trade party._
+
+#### Signature
+
+```php
+public function getDocumentInvoiceeRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentInvoiceeId
 
 #### Summary
@@ -7937,6 +8225,30 @@ public function getDocumentPayeeDescription(?string $newDescription): static
 
 Returns a value of type __static__
 
+### getDocumentPayeeRoleCode
+
+#### Summary
+
+_Get the role code of the Payee trade party._
+
+#### Signature
+
+```php
+public function getDocumentPayeeRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentPayeeId
 
 #### Summary
@@ -8446,6 +8758,30 @@ public function getDocumentPayerDescription(?string $newDescription): static
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the payer party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentPayerRoleCode
+
+#### Summary
+
+_Get the role code of the Payer trade party._
+
+#### Signature
+
+```php
+public function getDocumentPayerRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
@@ -11085,6 +11421,30 @@ public function getDocumentPositionShipToDescription(?string $newDescription): s
 
 Returns a value of type __static__
 
+### getDocumentPositionShipToRoleCode
+
+#### Summary
+
+_Get the role code of the PositionShipTo trade party._
+
+#### Signature
+
+```php
+public function getDocumentPositionShipToRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentPositionShipToId
 
 #### Summary
@@ -11598,6 +11958,30 @@ public function getDocumentPositionUltimateShipToDescription(?string $newDescrip
 | Name | Type | Allows Null | Description
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Additional information about the position-level ultimate ship-to party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentPositionUltimateShipToRoleCode
+
+#### Summary
+
+_Get the role code of the PositionUltimateShipTo trade party._
+
+#### Signature
+
+```php
+public function getDocumentPositionUltimateShipToRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
 
 #### Returns
 
