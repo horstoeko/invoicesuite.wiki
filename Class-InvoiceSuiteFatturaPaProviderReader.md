@@ -9522,7 +9522,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_No summary available._
+_Go to the first specified advance payment_
 
 #### Signature
 

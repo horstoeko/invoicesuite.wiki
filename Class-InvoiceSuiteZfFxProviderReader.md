@@ -9588,7 +9588,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_No summary available._
+_Go to the first tax information in the current specified advance payment_
 
 #### Signature
 
@@ -9607,7 +9607,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_No summary available._
+_Go to the next tax information in the current specified advance payment_
 
 #### Signature
 
@@ -9626,7 +9626,7 @@ Returns a value of type __bool__
 
 #### Summary
 
-_No summary available._
+_Get tax information from the current specified advance payment_
 
 #### Signature
 
@@ -9662,7 +9662,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_No summary available._
+_Get the invoice reference from the current specified advance payment_
 
 #### Signature
 
