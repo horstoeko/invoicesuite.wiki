@@ -43,9 +43,9 @@ Important scope note:
 
 Current totals covered by this page:
 
-- Standard BT rules: **213**
-- Extended `BT-X-*` rules: **387**
-- Total annotated BT entries: **600**
+- Standard BT rules: **214**
+- Extended `BT-X-*` rules: **415**
+- Total annotated BT entries: **629**
 
 # How to use this page
 
@@ -923,7 +923,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-83</code></td>
       <td valign="top">BASIC WL</td>
-      <td valign="top">Text value used to link the payment to the invoice issued by the seller<br>A text value used to link the payment to the invoice issued by the seller</td>
+      <td valign="top">Text value used to link the payment to the invoice issued by the sellerA text value used to link the payment to the invoice issued by the seller</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsCreditTransferNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentReference()</code></td>
@@ -1170,7 +1170,7 @@ The following table lists all annotated standard BT rules currently found in the
     </tr>
     <tr>
       <td valign="top"><code>BT-114</code></td>
-      <td valign="top">EN16931</td>
+      <td valign="top">EN 16931</td>
       <td valign="top">Rounding amount</td>
     </tr>
     <tr>
@@ -1649,6 +1649,14 @@ The following table lists all annotated standard BT rules currently found in the
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToAddress()</code></td>
     </tr>
     <tr>
+      <td valign="top"><code>BT-216</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Name of the account to be debited</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMean()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPaymentMeanAsDirectDebitNoSepa()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPaymentMeanAsDirectDebitNoSepa()</code></td>
+    </tr>
+    <tr>
       <td valign="top"><code>BT-340</code></td>
       <td valign="top">EXTENDED</td>
       <td valign="top">Tax identification number</td>
@@ -1794,10 +1802,9 @@ The following table lists all annotated standard BT rules currently found in the
     </tr>
   </tbody>
 </table>
-
 # Extended BT rules
 
-The following table lists all annotated `BT-X-*` rules currently found in the codebase. These are extension-level annotations used by the Factur-X / ZUGFeRD builder layer.
+The following table lists all annotated extended `BT-X-*` rules currently found in the codebase.
 
 <table>
   <colgroup>
@@ -2016,7 +2023,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-26</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Contract date<br>Buyer's order confirmation date</td>
+      <td valign="top">Contract dateBuyer's order confirmation date</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionContractReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionContractReference()</code></td>
@@ -2416,7 +2423,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-75</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">E-Mail address of the contact point<br>The party's electronic address</td>
+      <td valign="top">E-Mail address of the contact pointThe party's electronic address</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToCommunication()</code></td>
@@ -3336,7 +3343,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-199</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Tax identification number<br>The type for the party's electronic address</td>
+      <td valign="top">Tax identification numberThe type for the party's electronic address</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromCommunication()</code></td>
@@ -3344,7 +3351,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-199-0</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).<br>The party's electronic address</td>
+      <td valign="top">Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).The party's electronic address</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromTaxRegistration()</code><br><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromCommunication()</code></td>
@@ -4038,6 +4045,70 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPostingReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPostingReference()</code></td>
     </tr>
     <tr>
+      <td valign="top"><code>BT-X-291</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Amount of the advance payment</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePayment()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePayment()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-292</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Date on which the advance payment was received</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePayment()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePayment()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-293</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax amount included in the advance payment</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-294</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Coded description of the tax type</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-295</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for tax exemption (free text)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-296</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Coded description of the tax category</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-297</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reason for tax exemption (code)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-298</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Tax rate (percentage)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSpecifiedAdvancePaymentIncludedTradeTax()</code></td>
+    </tr>
+    <tr>
       <td valign="top"><code>BT-X-299</code></td>
       <td valign="top">EXTENDED</td>
       <td valign="top">Additional document description</td>
@@ -4172,6 +4243,14 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-334</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Additional information about the buyer/customer party</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerDescription()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-335</code></td>
@@ -4456,7 +4535,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-403</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Quotation number</td>
+      <td valign="top">Quotation numberquotation number</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
@@ -4464,7 +4543,7 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     <tr>
       <td valign="top"><code>BT-X-404</code></td>
       <td valign="top">EXTENDED</td>
-      <td valign="top">Quotation date</td>
+      <td valign="top">Quotation datequotation date</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentQuotationReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentQuotationReference()</code></td>
@@ -4654,6 +4733,14 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentAddress()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentAddress()</code></td>
     </tr>
     <tr>
+      <td valign="top"><code>BT-X-468</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayeeRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayeeRoleCode()</code></td>
+    </tr>
+    <tr>
       <td valign="top"><code>BT-X-476</code></td>
       <td valign="top">EXTENDED</td>
       <td valign="top">The full formal name under which the party is registered</td>
@@ -4724,6 +4811,14 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerCommunication()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerCommunication()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-483</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPayerRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPayerRoleCode()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-484</code></td>
@@ -4886,12 +4981,148 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionInvoiceReference()</code></td>
     </tr>
     <tr>
+      <td valign="top"><code>BT-X-541</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionShipToRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionShipToRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-542</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionUltimateShipToRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionUltimateShipToRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-543</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-544</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-545</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSalesAgentRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSalesAgentRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-546</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerTaxRepresentativeRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerTaxRepresentativeRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-547</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerTaxRepresentativeRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerTaxRepresentativeRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-548</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentProductEndUserRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentProductEndUserRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-549</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerAgentRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerAgentRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-550</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipToRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipToRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-551</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentUltimateShipToRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentUltimateShipToRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-552</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentShipFromRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentShipFromRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-553</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoicerRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoicerRoleCode()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-554</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Party role code (UNTDID 3035)</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceeRoleCode()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceeRoleCode()</code></td>
+    </tr>
+    <tr>
       <td valign="top"><code>BT-X-555</code></td>
       <td valign="top">EXTENDED</td>
       <td valign="top">Type code of previous invoice</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentInvoiceReference()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-558</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Reference number</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-559</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Type of the referenced document</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentInvoiceReference()</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><code>BT-X-560</code></td>
+      <td valign="top">EXTENDED</td>
+      <td valign="top">Issue date of the reference</td>
+    </tr>
+    <tr>
+      <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSpecifiedAdvancePaymentInvoiceReference()</code></td>
     </tr>
     <tr>
       <td valign="top"><code>BT-X-561</code></td>
@@ -4911,17 +5142,9 @@ The following table lists all annotated `BT-X-*` rules currently found in the co
     </tr>
   </tbody>
 </table>
-
 # Profile support matrix
 
-The following matrix summarizes in which Factur-X / ZUGFeRD profile a BT rule is available.
-
-The matrix is derived from the minimum profile stated in the mapping above:
-
-- `:white_check_mark:` = supported in the profile
-- `:x:` = not supported in the profile
-
-If a rule starts with `BT-X-*`, it is an extended rule and is generally only available in the `EXTENDED` profile.
+The following matrices show from which ZUGFeRD / Factur-X profile level each annotated BT rule is available. A check mark means that the rule is available in that profile and all higher profiles.
 
 ## Standard BT rules matrix
 
@@ -5122,6 +5345,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-163` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-164` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | `BT-165` | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| `BT-216` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-340` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-340-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-348` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -5140,7 +5364,6 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-379` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-380` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-381` | :x: | :x: | :x: | :x: | :white_check_mark: |
-
 ## Extended BT rules matrix
 
 | BT rule | MINIMUM | BASIC WL | BASIC | EN 16931 | EXTENDED |
@@ -5423,6 +5646,14 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-286` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-287` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-290` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-291` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-292` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-293` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-294` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-295` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-296` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-297` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-298` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-299` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-301` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-304` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -5440,6 +5671,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-331` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-332` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-333` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-334` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-335` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-336` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-337` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -5500,6 +5732,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-423` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-424` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-425` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-468` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-476` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-477` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-478` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -5509,6 +5742,7 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-480-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-482` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-482-0` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-483` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-484` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-485` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-487` | :x: | :x: | :x: | :x: | :white_check_mark: |
@@ -5529,6 +5763,23 @@ If a rule starts with `BT-X-*`, it is an extended rule and is generally only ava
 | `BT-X-538` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-539` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-540` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-541` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-542` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-543` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-544` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-545` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-546` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-547` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-548` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-549` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-550` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-551` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-552` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-553` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-554` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-555` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-558` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-559` | :x: | :x: | :x: | :x: | :white_check_mark: |
+| `BT-X-560` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-561` | :x: | :x: | :x: | :x: | :white_check_mark: |
 | `BT-X-561-0` | :x: | :x: | :x: | :x: | :white_check_mark: |

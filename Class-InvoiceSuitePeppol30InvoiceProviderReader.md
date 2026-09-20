@@ -9518,6 +9518,176 @@ public function getDocumentSummation(
 
 Returns a value of type __static__
 
+### firstDocumentSpecifiedAdvancePayment
+
+#### Summary
+
+_Go to the first specified advance payment_
+
+#### Signature
+
+```php
+public function firstDocumentSpecifiedAdvancePayment(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSpecifiedAdvancePayment
+
+#### Summary
+
+_Go to the next specified advance payment_
+
+#### Signature
+
+```php
+public function nextDocumentSpecifiedAdvancePayment(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSpecifiedAdvancePayment
+
+#### Summary
+
+_Get the current specified advance payment_
+
+#### Signature
+
+```php
+public function getDocumentSpecifiedAdvancePayment(
+  ?float $newPaidAmount,
+  ?DateTimeInterface $newFormattedReceivedDateTime,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPaidAmount | float | :heavy_check_mark: | Amount of the advance payment
+| newFormattedReceivedDateTime | DateTimeInterface | :heavy_check_mark: | Date on which the advance payment was received
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentSpecifiedAdvancePaymentIncludedTradeTax
+
+#### Summary
+
+_Go to the first tax information in the current specified advance payment_
+
+#### Signature
+
+```php
+public function firstDocumentSpecifiedAdvancePaymentIncludedTradeTax(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentSpecifiedAdvancePaymentIncludedTradeTax
+
+#### Summary
+
+_Go to the next tax information in the current specified advance payment_
+
+#### Signature
+
+```php
+public function nextDocumentSpecifiedAdvancePaymentIncludedTradeTax(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentSpecifiedAdvancePaymentIncludedTradeTax
+
+#### Summary
+
+_Get tax information from the current specified advance payment_
+
+#### Signature
+
+```php
+public function getDocumentSpecifiedAdvancePaymentIncludedTradeTax(
+  ?string $newTaxCategory,
+  ?string $newTaxType,
+  ?float $newTaxAmount,
+  ?float $newTaxPercent,
+  ?string $newExemptionReason,
+  ?string $newExemptionReasonCode,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxCategory | string | :heavy_check_mark: | Coded description of the tax category
+| newTaxType | string | :heavy_check_mark: | Coded description of the tax type
+| newTaxAmount | float | :heavy_check_mark: | Tax amount included in the advance payment
+| newTaxPercent | float | :heavy_check_mark: | Tax rate (percentage)
+| newExemptionReason | string | :heavy_check_mark: | Reason for tax exemption (free text)
+| newExemptionReasonCode | string | :heavy_check_mark: | Reason for tax exemption (code)
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument
+
+#### Summary
+
+_Get the invoice reference from the current specified advance payment_
+
+#### Signature
+
+```php
+public function getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument(
+  ?string $newReferenceNumber,
+  ?DateTimeInterface $newReferenceDate,
+  ?string $newTypeCode,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newReferenceNumber | string | :heavy_check_mark: | Reference number
+| newReferenceDate | DateTimeInterface | :heavy_check_mark: | Issue date of the reference
+| newTypeCode | string | :heavy_check_mark: | Type of the referenced document
+
+#### Returns
+
+Returns a value of type __static__
+
 ### firstDocumentPosition
 
 #### Summary

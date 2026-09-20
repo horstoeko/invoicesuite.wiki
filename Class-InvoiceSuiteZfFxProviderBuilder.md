@@ -10006,6 +10006,164 @@ public function setDocumentSummation(
 
 Returns a value of type __static__
 
+### setDocumentSpecifiedAdvancePayment
+
+#### Summary
+
+_Set the specified advance payment_
+
+#### Signature
+
+```php
+public function setDocumentSpecifiedAdvancePayment(
+  ?float $newPaidAmount = null,
+  ?DateTimeInterface $newFormattedReceivedDateTime = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPaidAmount | float | :heavy_check_mark: | __BT-X-291, From EXTENDED__ Amount of the advance payment
+| newFormattedReceivedDateTime | DateTimeInterface | :heavy_check_mark: | __BT-X-292, From EXTENDED__ Date on which the advance payment was received
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSpecifiedAdvancePayment
+
+#### Summary
+
+_Add a specified advance payment_
+
+#### Signature
+
+```php
+public function addDocumentSpecifiedAdvancePayment(
+  ?float $newPaidAmount = null,
+  ?DateTimeInterface $newFormattedReceivedDateTime = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPaidAmount | float | :heavy_check_mark: | __BT-X-291, From EXTENDED__ Amount of the advance payment
+| newFormattedReceivedDateTime | DateTimeInterface | :heavy_check_mark: | __BT-X-292, From EXTENDED__ Date on which the advance payment was received
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSpecifiedAdvancePaymentIncludedTradeTax
+
+#### Summary
+
+_Set tax information in the last specified advance payment_
+
+#### Signature
+
+```php
+public function setDocumentSpecifiedAdvancePaymentIncludedTradeTax(
+  ?string $newTaxCategory = null,
+  ?string $newTaxType = null,
+  ?float $newTaxAmount = null,
+  ?float $newTaxPercent = null,
+  ?string $newExemptionReason = null,
+  ?string $newExemptionReasonCode = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxCategory | string | :heavy_check_mark: | __BT-X-296, From EXTENDED__ Coded description of the tax category
+| newTaxType | string | :heavy_check_mark: | __BT-X-294, From EXTENDED__ Coded description of the tax type
+| newTaxAmount | float | :heavy_check_mark: | __BT-X-293, From EXTENDED__ Tax amount included in the advance payment
+| newTaxPercent | float | :heavy_check_mark: | __BT-X-298, From EXTENDED__ Tax rate (percentage)
+| newExemptionReason | string | :heavy_check_mark: | __BT-X-295, From EXTENDED__ Reason for tax exemption (free text)
+| newExemptionReasonCode | string | :heavy_check_mark: | __BT-X-297, From EXTENDED__ Reason for tax exemption (code)
+
+#### Returns
+
+Returns a value of type __static__
+
+### addDocumentSpecifiedAdvancePaymentIncludedTradeTax
+
+#### Summary
+
+_Add tax information to the last specified advance payment_
+
+#### Signature
+
+```php
+public function addDocumentSpecifiedAdvancePaymentIncludedTradeTax(
+  ?string $newTaxCategory = null,
+  ?string $newTaxType = null,
+  ?float $newTaxAmount = null,
+  ?float $newTaxPercent = null,
+  ?string $newExemptionReason = null,
+  ?string $newExemptionReasonCode = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxCategory | string | :heavy_check_mark: | __BT-X-296, From EXTENDED__ Coded description of the tax category
+| newTaxType | string | :heavy_check_mark: | __BT-X-294, From EXTENDED__ Coded description of the tax type
+| newTaxAmount | float | :heavy_check_mark: | __BT-X-293, From EXTENDED__ Tax amount included in the advance payment
+| newTaxPercent | float | :heavy_check_mark: | __BT-X-298, From EXTENDED__ Tax rate (percentage)
+| newExemptionReason | string | :heavy_check_mark: | __BT-X-295, From EXTENDED__ Reason for tax exemption (free text)
+| newExemptionReasonCode | string | :heavy_check_mark: | __BT-X-297, From EXTENDED__ Reason for tax exemption (code)
+
+#### Returns
+
+Returns a value of type __static__
+
+### setDocumentSpecifiedAdvancePaymentInvoiceReference
+
+#### Summary
+
+_Set the invoice reference in the last specified advance payment_
+
+#### Signature
+
+```php
+public function setDocumentSpecifiedAdvancePaymentInvoiceReference(
+  ?string $newReferenceNumber = null,
+  ?DateTimeInterface $newReferenceDate = null,
+  ?string $newTypeCode = null,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newReferenceNumber | string | :heavy_check_mark: | __BT-X-558, From EXTENDED__ Reference number
+| newReferenceDate | DateTimeInterface | :heavy_check_mark: | __BT-X-560, From EXTENDED__ Issue date of the reference
+| newTypeCode | string | :heavy_check_mark: | __BT-X-559, From EXTENDED__ Type of the referenced document
+
+#### Returns
+
+Returns a value of type __static__
+
 ### addDocumentPosition
 
 #### Summary
