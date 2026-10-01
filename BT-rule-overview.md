@@ -483,7 +483,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-41</code></td>
       <td valign="top">EN 16931</td>
-      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top">Name of contact person or department or office for the contact point. In CII, PersonName and DepartmentName are alternative representations of BT-41 and must not be used together (CII-SR-465).</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
@@ -491,7 +491,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-41-0</code></td>
       <td valign="top">EN 16931</td>
-      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top">Name of the department for the contact point. In CII, this is an alternative representation of BT-41 and must not be used together with PersonName (CII-SR-465).</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentSellerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentSellerContact()</code></td>
@@ -651,7 +651,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-56</code></td>
       <td valign="top">EN 16931</td>
-      <td valign="top">Name of contact person or department or office for the contact point</td>
+      <td valign="top">Name of contact person or department or office for the contact point. In CII, PersonName and DepartmentName are alternative representations of BT-56 and must not be used together (CII-SR-466).</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>
@@ -659,7 +659,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-56-0</code></td>
       <td valign="top">EN 16931</td>
-      <td valign="top">Name of the department for the contact point</td>
+      <td valign="top">Name of the department for the contact point. In CII, this is an alternative representation of BT-56 and must not be used together with PersonName (CII-SR-466).</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentBuyerContact()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentBuyerContact()</code></td>

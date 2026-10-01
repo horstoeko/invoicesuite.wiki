@@ -166,6 +166,8 @@ $documentBuilder->setDocumentBuyerAddress(
 $documentBuilder->addDocumentBuyerCommunication('EM', 'info@buyer.de');
 ```
 
+For EN 16931-compliant CII output, the person name and department name of a contact are alternatives, not cumulative fields. For the seller, `newPersonName` and `newDepartmentName` both represent the seller contact point (BT-41) and must not be populated together (CII-SR-465). The same applies to the buyer contact point (BT-56) under CII-SR-466. InvoiceSuite deliberately does not choose a precedence between the two values; the application must decide which representation is appropriate.
+
 These snippets show how InvoiceSuite groups party information into logical building blocks:
 
 - identifiers
