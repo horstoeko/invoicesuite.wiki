@@ -188,6 +188,8 @@ The `-o` option is not required for directories explicitly listed under `autoloa
 
 The provider must also be instantiable without constructor arguments. The discovery code creates providers with `new $className()`. A provider constructor with required parameters will therefore break discovery. Put stable configuration into `getParameters()` instead of constructor arguments.
 
+If the application configures `InvoiceSuiteSettings::setDiscoveryNamespaces()`, also include the custom provider's namespace in that list. Keep the built-in provider namespace when those providers should remain discoverable. The default empty list applies no namespace restriction.
+
 If the provider does not appear, first check that its directory is part of Composer's class map. A perfectly written provider cannot be discovered when it is only available through PSR-4.
 
 `InvoiceSuiteClassFinder` also caches subclass lookups. Clearing the cache after autoload changes avoids confusing old results:

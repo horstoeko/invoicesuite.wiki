@@ -12,6 +12,8 @@
   - [Special decimal-place mappings](#special-decimal-place-mappings)
   - [The unit-price helper](#the-unit-price-helper)
   - [Serializer cache directory](#serializer-cache-directory)
+  - [Provider discovery namespaces](#provider-discovery-namespaces)
+  - [PDF parser configuration](#pdf-parser-configuration)
   - [Package path helpers](#package-path-helpers)
 - [How the settings are used internally](#how-the-settings-are-used-internally)
 - [Provider support and limitations](#provider-support-and-limitations)
@@ -62,6 +64,8 @@ Out of the box, the class defines these defaults:
 - thousands separator: empty string
 - special decimal-place maps: empty array
 - serializer cache directory: empty string
+- discovery namespaces: empty array (no namespace restriction)
+- PDF parser configuration: `null`
 
 Those defaults are deliberately conservative and are suitable for many structured invoice generation scenarios.
 
@@ -179,7 +183,7 @@ A very practical convenience method is:
 
 - `setUnitAmountDecimals(int $decimals)`
 
-Instead of registering the most common unit-price paths manually, this helper adds special decimal mappings for the important XML-based CII and UBL unit-price paths used by the library.
+This helper registers CII gross- and net-price `ChargeAmount` paths and UBL Invoice `PriceAmount` paths. The current implementation does not register CreditNote price paths or `AllowanceCharge/Amount` and `AllowanceCharge/BaseAmount`. Add those paths explicitly with `addSpecialDecimalPlacesMap()` when they need a different precision. Keep the serialized net price, gross price and price discount consistent.
 
 Example:
 
@@ -226,6 +230,16 @@ if (InvoiceSuiteSettings::hasSerializerCacheDirectory()) {
 
 If no cache directory is configured explicitly, InvoiceSuite falls back to its internal default serializer-cache behavior.
 
+## Provider discovery namespaces
+
+`setDiscoveryNamespaces(array $discoveryNamespaces)` limits provider discovery to classes below the supplied namespace prefixes. `getDiscoveryNamespaces()` returns the configured list. The default empty array applies no namespace filter.
+
+Configure this before creating readers or builders. Include both the built-in namespace `horstoeko\invoicesuite\documents\providers` and your custom namespace when both should be available. This filter does not replace Composer's `autoload.classmap` registration.
+
+## PDF parser configuration
+
+`setPdfParserConfig(?object $config)` and `getPdfParserConfig()` configure PDF attachment extraction. When `smalot/pdfparser` is installed, the extractor uses Smalot and applies a `Smalot\PdfParser\Config` instance supplied here. Otherwise it uses `prinsfrank/pdfparser`; this setting does not configure that backend. Pass `null` to reset it.
+
 ## Package path helpers
 
 The class also includes two helper methods:
@@ -251,7 +265,7 @@ These methods are mainly useful in infrastructure code, debugging, testing, or e
 
 # How the settings are used internally
 
-There are two main internal usage paths.
+Numeric formatting and serializer setup are two internal usage paths; provider discovery and PDF attachment extraction also consume their respective settings.
 
 First, supported serializer handlers read the numeric formatting settings when values are converted to their serialized string representation. This means the settings mainly affect **document generation**, for example when you call:
 

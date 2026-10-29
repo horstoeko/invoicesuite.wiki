@@ -46,7 +46,9 @@ php examples/02_ReadInvoice.php
 php examples/03_BuildPdfInvoice.php
 ```
 
-Some examples depend on output from another example or on local files in `tests/assets`.
+Some examples depend on output from another example or on local files in `tests/assets`. `04_ReadPdfInvoice.php` reads `examples/04_Invoice.pdf`; copy the generated `03_Invoice.pdf` to that filename before running it, or adjust its input path.
+
+`01_BuildInvoiceFromDTO.php` also calls the validation helper after writing its XML. The remote KoSIT host and port are hard-coded in `00_ExampleHelpers.php`. Adjust that helper for your environment or omit the validation call if you only want to generate the file.
 
 Typical sequence:
 

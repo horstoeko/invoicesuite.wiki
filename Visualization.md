@@ -314,7 +314,7 @@ You are not limited to the built-in renderer implementations. If your project ne
 The base class for custom renderers is:
 
 ```php
-use horstoeko\invoicesuite\visualizers\renderers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
+use horstoeko\invoicesuite\visualizers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
 ```
 
 A custom renderer is useful when, for example, you want to:
@@ -324,15 +324,26 @@ A custom renderer is useful when, for example, you want to:
 - preprocess the reader data before rendering
 - enforce application-specific rendering conventions
 
-A minimal custom renderer can extend the abstract base class and implement the required rendering method. Conceptually, it can look like this:
+A custom renderer implements both `templateExists(string $template): bool` and `render(InvoiceSuiteDocumentReader $documentReader, string $template): string`. This example accepts the template identifier `invoice-preview`:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
-use horstoeko\invoicesuite\visualizers\renderers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
+use horstoeko\invoicesuite\visualizers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
 
 class MyCustomRenderer extends InvoiceSuiteVisualizerAbstractRenderer
 {
-    public function render(InvoiceSuiteDocumentReader $documentReader, mixed $template): string
+    /**
+     * {@inheritDoc}
+     */
+    public function templateExists(string $template): bool
+    {
+        return 'invoice-preview' === $template;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function render(InvoiceSuiteDocumentReader $documentReader, string $template): string
     {
         $documentReader->getDocumentNo($documentNo);
 
@@ -354,7 +365,7 @@ $reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
 
 $html = InvoiceSuiteVisualizer::createFromDocumentReader($reader)
     ->setRenderer(new MyCustomRenderer())
-    ->setTemplate(null)
+    ->setTemplate('invoice-preview')
     ->renderMarkup();
 ```
 

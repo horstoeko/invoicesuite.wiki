@@ -1443,7 +1443,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-147</code></td>
       <td valign="top">BASIC</td>
-      <td valign="top">Discount amount or charge amount on the item price</td>
+      <td valign="top">Discount amount or charge amount on the item price. The UBL price mapping supports one discount with <code>newIsCharge=false</code>; <code>add...</code> replaces it rather than accumulating discounts.</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPriceAllowanceCharge()</code><br><code>InvoiceSuiteZfFxProviderBuilder::addDocumentPositionGrossPriceAllowanceCharge()</code></td>
@@ -1459,7 +1459,7 @@ The following table lists all annotated standard BT rules currently found in the
     <tr>
       <td valign="top"><code>BT-148</code></td>
       <td valign="top">BASIC</td>
-      <td valign="top">Unit price excluding sales tax before deduction of the discount on the item price</td>
+      <td valign="top">Unit price excluding sales tax before deduction of the discount on the item price. UBL stores it in <code>Price/AllowanceCharge/BaseAmount</code>; set the net price before the gross price and the price discount.</td>
     </tr>
     <tr>
       <td colspan="3" valign="top"><code>InvoiceSuiteZfFxProviderBuilder::setDocumentPositionGrossPrice()</code></td>

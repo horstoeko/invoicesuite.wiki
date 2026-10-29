@@ -300,7 +300,17 @@ Document-level tax rows are read like this:
 
 ```php
 while ($reader->nextDocumentTax()) {
-    $reader->getDocumentTax($taxAmount, $taxType, $basisAmount, $category, $percent);
+    $reader->getDocumentTax(
+        $category,
+        $taxType,
+        $basisAmount,
+        $taxAmount,
+        $percent,
+        $exemptionReason,
+        $exemptionReasonCode,
+        $taxDueDate,
+        $taxDueCode
+    );
 
     echo sprintf(
         "Tax: %s on %0.2f with %0.2f%% => %0.2f\n",
@@ -318,18 +328,20 @@ Document-level payment means are read like this:
 while ($reader->nextDocumentPaymentMean()) {
     $reader->getDocumentPaymentMean(
         $typeCode,
+        $paymentMeansName,
+        $financialCardId,
+        $financialCardHolder,
+        $buyerIban,
         $payeeIban,
         $payeeAccountName,
+        $payeeProprietaryId,
         $payeeBic,
-        $paymentCardNumber,
-        $payerIban,
-        $payerAccountName,
-        $payerBic,
-        $payerCardNumber,
-        $mandate
+        $paymentReference,
+        $mandate,
+        $buyerAccountName
     );
 
-    echo sprintf("Payment mean %s / IBAN %s / mandate %s\n", $typeCode, $payerIban, $mandate);
+    echo sprintf("Payment mean %s / IBAN %s / mandate %s\n", $typeCode, $buyerIban, $mandate);
 }
 ```
 
@@ -339,7 +351,7 @@ Example:
 
 ```php
 while ($reader->nextDocumentPaymentTerm()) {
-    $reader->getDocumentPaymentTerm($description, $dueDate);
+    $reader->getDocumentPaymentTerm($description, $dueDate, $mandate);
     echo sprintf("Payment term: %s (%s)\n", $description, $dueDate?->format('Y-m-d') ?? '');
 }
 ```
@@ -371,20 +383,36 @@ The basic loop is:
 
 ```php
 while ($reader->nextDocumentPosition()) {
-    $reader->getDocumentPosition($lineId, $lineStatusCode);
+    $reader->getDocumentPosition($lineId, $parentLineId, $lineStatusCode, $lineStatusReasonCode);
 
     $reader->getDocumentPositionProductDetails(
+        $productId,
         $productName,
         $productDescription,
         $sellerAssignedId,
         $buyerAssignedId,
         $globalId,
-        $globalIdScheme
+        $globalIdScheme,
+        $industryId,
+        $modelId,
+        $batchId,
+        $brandName,
+        $modelName,
+        $originTradeCountry
     );
 
-    $reader->getDocumentPositionNetPrice($netPrice);
-    $reader->getDocumentPositionQuantities($billedQuantity, $unitCode, $packageQuantity, $packageUnitCode);
-    $reader->getDocumentPositionSummation($lineNetAmount);
+    $reader->getDocumentPositionNetPrice($netPrice, $netPriceBasisQuantity, $netPriceBasisQuantityUnit);
+    $reader->getDocumentPositionQuantities(
+        $billedQuantity,
+        $unitCode,
+        $chargeFreeQuantity,
+        $chargeFreeUnitCode,
+        $packageQuantity,
+        $packageUnitCode,
+        $perPackageQuantity,
+        $perPackageUnitCode
+    );
+    $reader->getDocumentPositionSummation($lineNetAmount, $lineChargeTotal, $lineDiscountTotal, $lineTaxTotal, $lineGrossAmount);
 
     echo sprintf(
         "Line %s: %s / qty %s %s / net price %0.4f / line total %0.2f\n",
@@ -408,11 +436,13 @@ Within each active position, you can continue reading nested structures such as:
 - referenced products
 - position-level order references
 - position-level invoice references
-- gross price allowances or charges
+- gross prices and price allowances or charges (one price discount in UBL)
 - position taxes
 - position allowances or charges
 - position billing periods
 - position shipping information
+
+Read an optional gross price with `firstDcumentPositionGrossPrice()` and `getDocumentPositionGrossPrice($grossPrice, $priceBasisQuantity, $priceBasisUnit)`. The spelling `firstDcument...` is the existing API name. After `firstDocumentPositionGrossPriceAllowanceCharge()`, use `getDocumentPositionGrossPriceAllowanceCharge($priceDiscount, $isCharge, $percent, $basisAmount, $reason, $reasonCode)`. In UBL, the amount output is BT-147; the generic percentage and allowance-basis outputs remain zero and the reason outputs remain empty. Check the two sections separately: BT-147 can be present without the optional BT-148.
 
 This is one of the strongest design choices in InvoiceSuite. A line is not treated as a single flat record. Instead, it can contain its own structured sub-sections, which makes the reader suitable for more advanced invoice content as well.
 

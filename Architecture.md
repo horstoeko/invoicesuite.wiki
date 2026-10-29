@@ -19,7 +19,7 @@
 - [Current format families](#current-format-families)
 - [Supporting layers](#supporting-layers)
 - [Why the architecture is structured this way](#why-the-architecture-is-structured-this-way)
-- [Class diagram](#class-diagram)
+- [Shared implementation classes](#shared-implementation-classes)
 - [Related documentation](#related-documentation)
 
 # Overview
@@ -274,6 +274,8 @@ The general idea is:
 
 Custom providers must therefore be included in an `autoload.classmap` entry of the application or of the Composer package that provides them. A PSR-4 entry alone can autoload a known class, but it does not make that class enumerable for provider discovery.
 
+`InvoiceSuiteSettings::setDiscoveryNamespaces()` can restrict the class-map scan to selected namespace prefixes. The default empty list does not filter by namespace. A custom provider must belong to an included namespace when that filter is configured.
+
 Once the providers are known, the reader can use their recognition logic.
 
 The decisive method is:
@@ -436,11 +438,18 @@ The provider-based design makes that possible.
 
 In short, InvoiceSuite is not just a collection of invoice models. It is a deliberately structured processing platform for multiple electronic invoice syntaxes and profiles.
 
-# Class diagram
+# Shared implementation classes
 
-![Class diagram](ClassDependencies.png)
+The format-specific reader and builder implementations in the current code are:
 
-The diagram focuses on the central delegation model and representative CII and UBL inheritance paths. The exhaustive provider list is maintained in [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers).
+| Syntax family | Shared builder | Shared reader |
+|:--|:--|:--|
+| CII (ZUGFeRD / Factur-X and XRechnung CII) | `InvoiceSuiteZfFxProviderBuilder` | `InvoiceSuiteZfFxProviderReader` |
+| UBL Invoice | `InvoiceSuitePeppol30InvoiceProviderBuilder` | `InvoiceSuitePeppol30InvoiceProviderReader` |
+| UBL CreditNote | `InvoiceSuitePeppol30CreditNoteProviderBuilder` | `InvoiceSuitePeppol30CreditNoteProviderReader` |
+| FatturaPA | `InvoiceSuiteFatturaPaProviderBuilder` | `InvoiceSuiteFatturaPaProviderReader` |
+
+The UBL adapters for XRechnung, Self-Billing, PINT-EU and CTC-FR inherit from the corresponding Invoice or CreditNote implementation. The provider supplies the concrete context, recognition logic and serializer settings. The exhaustive provider list is maintained in [Available providers](https://github.com/horstoeko/invoicesuite/wiki/Available-providers).
 
 # Related documentation
 

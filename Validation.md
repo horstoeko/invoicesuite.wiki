@@ -151,7 +151,7 @@ Factory and configuration methods can still throw exceptions before a usable val
 
 ## Validators work on XML content, not on PDF containers
 
-All three validators check XML content. They are intentionally not generic validators for every possible structured invoice content type. If you work with a hybrid PDF invoice, extract the invoice XML first and validate that XML.
+All three validator classes check XML content. They are intentionally not generic validators for every possible structured invoice content type. In the PHP API, extract the invoice XML from a hybrid PDF first and validate that XML. The console command `invoicesuite:validate` performs this extraction automatically for PDF input.
 
 A practical pattern looks like this:
 
@@ -280,7 +280,7 @@ For XRechnung-related workflows, this is usually the more meaningful final valid
 
 In local mode, the validator currently works with these built-in defaults:
 
-- validator application ZIP download URL
+- validator application download URL (standalone JAR by default; ZIP downloads are also supported)
 - validator scenario ZIP download URL
 - validator JAR filename
 - validator scenario filename
@@ -290,7 +290,7 @@ The shipped defaults currently point to:
 - KoSIT validator distribution `1.6.2`
 - XRechnung validation configuration `3.0.2` from release `2026-01-31`
 
-These defaults come directly from the current class implementation.
+These defaults come directly from the current class implementation. The application JAR is downloaded directly and saved under the configured local JAR filename. That filename currently defaults to `validator-1.6.1-standalone.jar`; it does not change the downloaded version `1.6.2`.
 
 ## Local mode requirements
 
@@ -308,9 +308,9 @@ The local validator workflow is roughly this:
 
 1. check whether the content is XML
 2. check local requirements
-3. download the validator ZIP archive
+3. download the validator application (a standalone JAR by default, or a ZIP when configured)
 4. download the scenario ZIP archive
-5. unpack both archives
+5. unpack the scenario archive and, for a ZIP application download, the application archive
 6. write the XML to a temporary file
 7. run the Java validator
 8. parse the validator XML report

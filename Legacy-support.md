@@ -214,11 +214,15 @@ $reader->getDocumentInformation(
     $documentNo,
     $documentType,
     $documentDate,
-    $currency
+    $currency,
+    $taxCurrency,
+    $documentName,
+    $documentLanguage,
+    $effectiveSpecifiedPeriod
 );
 
-$reader->getDocumentSeller($sellerName);
-$reader->getDocumentBuyer($buyerName);
+$reader->getDocumentSeller($sellerName, $sellerIds, $sellerDescription);
+$reader->getDocumentBuyer($buyerName, $buyerIds, $buyerDescription);
 
 echo $documentNo . PHP_EOL;
 echo $sellerName . PHP_EOL;
@@ -274,7 +278,16 @@ The legacy PDF reader is still available as well.
 use horstoeko\zugferd\ZugferdDocumentPdfReader;
 
 $reader = ZugferdDocumentPdfReader::readAndGuessFromFile(__DIR__ . '/invoice-hybrid.pdf');
-$reader->getDocumentInformation($documentNo, $documentType, $documentDate, $currency);
+$reader->getDocumentInformation(
+    $documentNo,
+    $documentType,
+    $documentDate,
+    $currency,
+    $taxCurrency,
+    $documentName,
+    $documentLanguage,
+    $effectiveSpecifiedPeriod
+);
 ```
 
 You can also extract only the embedded XML as a string:
@@ -360,6 +373,7 @@ The settings facade still exposes:
 - special decimal overrides for XML node paths
 - unit amount precision helper
 - serializer cache directory
+- PDF parser configuration through `setPdfParserConfig()` / `getPdfParserConfig()`
 - compatibility path helpers for assets, YAML, schema, schematron, and XSLT locations
 - ICC profile and XMP metadata filenames
 
@@ -533,7 +547,7 @@ if ($validator->hasValidationErrors()) {
 }
 ```
 
-The constructor accepts either legacy builder or reader objects. Internally, it creates the corresponding native InvoiceSuite XSD validator.
+The constructor accepts XML content or a legacy builder or reader object. Internally, it creates the corresponding native InvoiceSuite XSD validator.
 
 ## KoSIT validation
 
@@ -599,9 +613,34 @@ use horstoeko\zugferd\quick\ZugferdQuickDescriptorEn16931;
 
 $descriptor = ZugferdQuickDescriptorEn16931::doCreateNew()
     ->doCreateInvoice('RE-2026-0001', new DateTime('2026-04-03'), 'EUR')
-    ->doSetSeller('Supplier Ltd.', 'SUP-1')
-    ->doSetBuyer('Customer Inc.', 'CUST-1')
-    ->doAddTradeLineItem('Product A', 'P-1', 1.0, 'H87', 100.00, 19.0);
+    ->doSetSeller(
+        name: 'Supplier Ltd.',
+        postcode: '10115',
+        city: 'Berlin',
+        street: 'Supplier Street 1',
+        country: 'DE',
+        id: 'SUP-1'
+    )
+    ->doSetBuyer(
+        name: 'Customer Inc.',
+        postcode: '20095',
+        city: 'Hamburg',
+        street: 'Customer Street 10',
+        country: 'DE',
+        id: 'CUST-1'
+    )
+    ->doAddTradeLineItem(
+        lineId: '1',
+        productName: 'Product A',
+        unitPrice: 100.00,
+        quantity: 1.0,
+        unitCode: 'H87',
+        allowanceChargeAmount: 0.0,
+        allowanceChargeReason: '',
+        taxCategoryCode: 'S',
+        taxTypeCode: 'VAT',
+        taxPercent: 19.0
+    );
 
 $descriptor->writeFile(__DIR__ . '/invoice.xml');
 ```

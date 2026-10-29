@@ -314,8 +314,8 @@ $documentBuilder->setDocumentPositionProductDetails(
     newProductName: 'Trennblätter A4'
 );
 
-$documentBuilder->setDocumentPositionGrossPrice(9.9000);
 $documentBuilder->setDocumentPositionNetPrice(9.9000);
+$documentBuilder->setDocumentPositionGrossPrice(9.9000);
 $documentBuilder->setDocumentPositionQuantities(20.0000, 'H87');
 $documentBuilder->setDocumentPositionTax(
     newTaxCategory: 'S',
@@ -329,11 +329,16 @@ This line already illustrates the typical structure of an invoice line in Invoic
 
 - `addDocumentPosition()` → **BT-126**
 - `setDocumentPositionProductDetails()` → **BT-153**, **BT-155**, **BT-157**
-- `setDocumentPositionGrossPrice()` → **BT-148**
+- `setDocumentPositionGrossPrice()` → **BT-148** (price before the item price discount, excluding VAT)
+- `setDocumentPositionGrossPriceAllowanceCharge()` / `addDocumentPositionGrossPriceAllowanceCharge()` → **BT-147**
 - `setDocumentPositionNetPrice()` → **BT-146**
 - `setDocumentPositionQuantities()` → **BT-129**, **BT-130**
 - `setDocumentPositionTax()` → **BT-151**, **BT-152**
 - `setDocumentPositionSummation()` → **BT-131**
+
+Set the net price first, then the optional gross price, then any price discount. In the UBL builders, the net-price setter recreates the native price structure and removes previously written gross-price and discount data; the gross-price setter initializes its discount to zero. Gross and net prices share the same price-basis quantity and unit. The supplied net price must equal gross price minus discount; these methods do not calculate that relationship automatically.
+
+On UBL price level, `AllowanceCharge` is `0..1` and its charge indicator is `false`. Both allowance/charge methods set or replace that single discount. The generic percentage, allowance-basis and reason parameters are not mapped there. BT-148 is set with `setDocumentPositionGrossPrice()`, not with the discount-basis parameter. Price discounts are distinct from position-level and document-level allowances or charges.
 
 Second line item:
 
@@ -347,8 +352,8 @@ $documentBuilder->setDocumentPositionProductDetails(
     newProductName: 'Joghurt Banane'
 );
 
-$documentBuilder->setDocumentPositionGrossPrice(5.5000);
 $documentBuilder->setDocumentPositionNetPrice(5.5000);
+$documentBuilder->setDocumentPositionGrossPrice(5.5000);
 $documentBuilder->setDocumentPositionQuantities(50.0000, 'H87');
 $documentBuilder->setDocumentPositionTax(
     newTaxCategory: 'S',
@@ -479,6 +484,8 @@ $documentBuilder->saveContentToFile(__DIR__ . '/01_SimpleInvoice_2.xml');
 ```
 
 This is the core reason why the DTO approach is attractive: most of the business complexity is captured in the DTO graph, while the final builder call remains small and format-focused.
+
+`createFromDTO()` applies the selected provider's mapping. The UBL builders write the net price first, then the optional gross price and the first entry in its allowance/charge collection. Further price-discount entries are not mapped. Supply consistent net, gross, discount, and price-basis values in the DTO.
 
 # How to read the BT annotations in the Factur-X / ZUGFeRD builder
 

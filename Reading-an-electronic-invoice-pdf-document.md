@@ -63,6 +63,8 @@ This is the right entry point for scenarios such as:
 
 Once the PDF reader has been created successfully, it already means that InvoiceSuite found a supported invoice attachment inside the PDF and was able to initialize the matching provider reader.
 
+Attachment extraction uses the optional `smalot/pdfparser` backend when it is installed; otherwise it uses the required `prinsfrank/pdfparser` dependency. `InvoiceSuiteSettings::setPdfParserConfig()` accepts a Smalot `Config` object for the Smalot backend; see [Configuration](https://github.com/horstoeko/invoicesuite/wiki/Configuration).
+
 # How PDF invoice detection works
 
 Internally, `InvoiceSuitePdfDocumentReader` uses the PDF extractor to enumerate embedded attachments.
@@ -112,6 +114,8 @@ The providers that do **not** currently support PDF-integrated reading are:
 - `peppol30selfbillingcreditnote`
 - `pinteuinvoice`
 - `pinteucreditnote`
+- `ctcfrublinvoice`
+- `ctcfrublcreditnote`
 - `xrechnungublinvoice`
 - `xrechnungublcreditnote`
 - `fatturapa`
@@ -126,7 +130,7 @@ After creating the PDF reader, the next step is to retrieve the embedded invoice
 $documentReader = $pdfReader->getDocumentReader();
 ```
 
-This returned object is the actual provider-specific invoice reader that was initialized from the embedded invoice document attachment.
+This returns an `InvoiceSuiteDocumentReader` initialized from the embedded invoice attachment. That facade delegates invoice-data access to the detected provider's concrete reader.
 
 From that point on, you use the same reading API that you already know from `InvoiceSuiteDocumentReader`.
 
@@ -170,16 +174,23 @@ Reading line items is also identical:
 
 ```php
 while ($documentReader->nextDocumentPosition()) {
-    $documentReader->getDocumentPosition($lineId, $lineStatusCode);
+    $documentReader->getDocumentPosition($lineId, $parentLineId, $lineStatusCode, $lineStatusReasonCode);
     $documentReader->getDocumentPositionProductDetails(
+        $productId,
         $productName,
         $productDescription,
         $sellerAssignedId,
         $buyerAssignedId,
         $globalId,
-        $globalIdScheme
+        $globalIdScheme,
+        $industryId,
+        $modelId,
+        $batchId,
+        $brandName,
+        $modelName,
+        $originTradeCountry
     );
-    $documentReader->getDocumentPositionSummation($lineNetAmount);
+    $documentReader->getDocumentPositionSummation($lineNetAmount, $lineChargeTotal, $lineDiscountTotal, $lineTaxTotal, $lineGrossAmount);
 
     echo sprintf("Line %s: %s => %0.2f\n", $lineId, $productName, $lineNetAmount);
 }

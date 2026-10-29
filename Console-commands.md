@@ -93,7 +93,7 @@ Commands that initialize a reader or visualizer can also set the JMS serializer 
 | `invoicesuite:detect` | Detects the format of a given file. |
 | `invoicesuite:merge` | Embeds an XML or JSON invoice document into a PDF file. |
 | `invoicesuite:pdfattachmentsexport` | Exports attachments from a hybrid PDF invoice document. |
-| `invoicesuite:validate` | Validates an XML invoice document by XSD, KoSIT, and/or Docuflair validator. |
+| `invoicesuite:validate` | Validates XML invoices or the embedded invoice XML from PDF documents with XSD, KoSIT, and/or Docuflair. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
 | `invoicesuite:cache:clear` | Clears InvoiceSuite cache files. |
 | `invoicesuite:cache:rebuild` | Rebuilds InvoiceSuite class finder cache files. |
@@ -486,9 +486,9 @@ vendor/bin/invoicesuite invoicesuite:pdfattachmentsexport invoice.pdf var/attach
 
 # `invoicesuite:validate`
 
-Validates an XML invoice document with XSD, KoSIT, and/or Docuflair validation.
+Validates an XML invoice document or the embedded invoice XML from a supported hybrid PDF with XSD, KoSIT, and/or Docuflair validation.
 
-This command is intentionally XML-focused because XSD, KoSIT, and Docuflair validation operate on XML documents. For JSON-based custom formats, use a format-specific validation path outside this command unless the provider exposes a compatible XML validation workflow.
+For PDF input, the command extracts the invoice XML through `InvoiceSuitePdfDocumentReader` before validating it. The bundled validators remain XML-focused; recognizing JSON input does not provide JSON validation. For JSON-based custom formats, use a format-specific validation path outside this command unless the provider exposes a compatible XML validation workflow.
 
 The command treats messages with severity `ERROR` and `INTERNALERROR` as blocking. A validator result is successful only when its message bag contains neither severity. If any selected validator reports an `ERROR` or `INTERNALERROR`, the command marks that validator as `invalid` and returns a failure exit code.
 
@@ -509,7 +509,7 @@ vendor/bin/invoicesuite invoicesuite:validate [options] [--] <input-file>
 
 | Argument | Required | Description |
 |:--|:--:|:--|
-| `input-file` | yes | XML file to validate. |
+| `input-file` | yes | XML invoice or PDF with an embedded XML invoice. JSON input is recognized, but the bundled validators require XML. |
 
 ## Options
 
