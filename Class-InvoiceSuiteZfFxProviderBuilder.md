@@ -1675,6 +1675,8 @@ Returns a value of type __static__
 
 _Set the contact information of the seller/supplier party_
 
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the seller contact point (BT-41) and must not both be populated (CII-SR-465). The builder does not apply any precedence._
+
 #### Signature
 
 ```php
@@ -1708,6 +1710,8 @@ Returns a value of type __static__
 #### Summary
 
 _Add contact information of the seller/supplier party_
+
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the seller contact point (BT-41) and must not both be populated (CII-SR-465). The builder does not apply any precedence._
 
 #### Signature
 
@@ -2227,6 +2231,8 @@ Returns a value of type __static__
 
 _Set the contact information of the buyer/customer party_
 
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the buyer contact point (BT-56) and must not both be populated (CII-SR-466). The builder does not apply any precedence._
+
 #### Signature
 
 ```php
@@ -2260,6 +2266,8 @@ Returns a value of type __static__
 #### Summary
 
 _Add contact information of the buyer/customer party_
+
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the buyer contact point (BT-56) and must not both be populated (CII-SR-466). The builder does not apply any precedence._
 
 #### Signature
 

@@ -1957,6 +1957,8 @@ Returns a value of type __static__
 
 _Set the contact information of the seller/supplier party_
 
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the seller contact point (BT-41) and must not both be populated (CII-SR-465). The builder does not apply any precedence._
+
 #### Signature
 
 ```php
@@ -1990,6 +1992,8 @@ Returns a value of type __static__
 #### Summary
 
 _Add contact information of the seller/supplier party_
+
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the seller contact point (BT-41) and must not both be populated (CII-SR-465). The builder does not apply any precedence._
 
 #### Signature
 
@@ -2509,6 +2513,8 @@ Returns a value of type __static__
 
 _Set the contact information of the buyer/customer party_
 
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the buyer contact point (BT-56) and must not both be populated (CII-SR-466). The builder does not apply any precedence._
+
 #### Signature
 
 ```php
@@ -2542,6 +2548,8 @@ Returns a value of type __static__
 #### Summary
 
 _Add contact information of the buyer/customer party_
+
+_For EN 16931-compliant CII output, `$newPersonName` and `$newDepartmentName` are alternative CII representations<br/>of the buyer contact point (BT-56) and must not both be populated (CII-SR-466). The builder does not apply any precedence._
 
 #### Signature
 
@@ -10278,7 +10286,7 @@ public function setDocumentSummation(
 | newDiscountTotalAmount | float | :heavy_check_mark: | Sum of the discounts
 | newTaxBasisAmount | float | :heavy_check_mark: | Total invoice amount excluding sales tax
 | newTaxTotalAmount | float | :heavy_check_mark: | Total amount of the invoice sales tax (in the invoice currency)
-| newTaxTotalAmount2 | float | :heavy_check_mark: |
+| newTaxTotalAmount2 | float | :heavy_check_mark: | VAT total in the tax accounting currency
 | newGrossAmount | float | :heavy_check_mark: | Total invoice amount including sales tax
 | newDueAmount | float | :heavy_check_mark: | Payment amount due
 | newPrepaidAmount | float | :heavy_check_mark: | Prepayment amount

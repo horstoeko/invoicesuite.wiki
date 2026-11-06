@@ -9088,7 +9088,7 @@ public function getDocumentPaymentTerm(
 | :------ | :------ | :-----: | :------
 | newDescription | string | :heavy_check_mark: | Text description of the payment terms
 | newDueDate | DateTimeInterface | :heavy_check_mark: | Date by which payment is due
-| newMandate | string | :heavy_check_mark: |
+| newMandate | string | :heavy_check_mark: | Direct debit mandate identifier
 
 #### Returns
 
@@ -9508,7 +9508,7 @@ public function getDocumentSummation(
 | newDiscountTotalAmount | float | :heavy_check_mark: | Sum of the discounts
 | newTaxBasisAmount | float | :heavy_check_mark: | Total invoice amount excluding sales tax
 | newTaxTotalAmount | float | :heavy_check_mark: | Total amount of the invoice sales tax (in the invoice currency)
-| newTaxTotalAmount2 | float | :heavy_check_mark: |
+| newTaxTotalAmount2 | float | :heavy_check_mark: | VAT total in the tax accounting currency
 | newGrossAmount | float | :heavy_check_mark: | Total invoice amount including sales tax
 | newDueAmount | float | :heavy_check_mark: | Payment amount due
 | newPrepaidAmount | float | :heavy_check_mark: | Prepayment amount
