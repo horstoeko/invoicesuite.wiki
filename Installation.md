@@ -3,7 +3,6 @@
 
 - [Overview](#overview)
 - [Installation](#installation)
-  - [Using the PHAR as a library](#using-the-phar-as-a-library)
 - [Requirements](#requirements)
 - [Autoloading and first usage](#autoloading-and-first-usage)
 - [What to install next](#what-to-install-next)
@@ -20,8 +19,6 @@ Install InvoiceSuite and its dependencies with Composer.
 ```sh
 composer require horstoeko/invoicesuite
 ```
-
-## Using the PHAR as a library
 
 For projects without Composer, download `invoicesuite.phar` from the [GitHub releases](https://github.com/horstoeko/invoicesuite/releases). The PHAR bundles InvoiceSuite and its production dependencies.
 
