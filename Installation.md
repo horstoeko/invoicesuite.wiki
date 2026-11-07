@@ -3,6 +3,7 @@
 
 - [Overview](#overview)
 - [Installation](#installation)
+  - [Using the PHAR as a library](#using-the-phar-as-a-library)
 - [Requirements](#requirements)
 - [Autoloading and first usage](#autoloading-and-first-usage)
 - [What to install next](#what-to-install-next)
@@ -10,23 +11,35 @@
 
 # Overview
 
-InvoiceSuite is installed via Composer.
-
-After installation, the library is available through Composer autoloading and can immediately be used to read, build, validate, visualize, or further process supported electronic invoice formats.
+InvoiceSuite is available as a Composer package and as a standalone PHAR. Either distribution can be used to read, build, validate, visualize, or further process supported electronic invoice formats.
 
 # Installation
 
-Run the following Composer command in your project:
+Install InvoiceSuite and its dependencies with Composer.
 
 ```sh
 composer require horstoeko/invoicesuite
 ```
 
-That installs the package and its required dependencies.
+## Using the PHAR as a library
+
+For projects without Composer, download `invoicesuite.phar` from the [GitHub releases](https://github.com/horstoeko/invoicesuite/releases). The PHAR bundles InvoiceSuite and its production dependencies.
+
+Place the PHAR next to your PHP script and load its bundled autoloader.
+
+```php
+<?php
+
+use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+
+require_once 'phar://' . __DIR__ . '/invoicesuite.phar/vendor/autoload.php';
+
+$reader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/invoice.xml');
+```
 
 # Requirements
 
-The current package definition requires PHP `>=8.2`. It also requires these PHP extensions:
+The Composer package declares PHP `>=8.2` and the following PHP extensions.
 
 - `ext-dom`
 - `ext-fileinfo`
@@ -37,15 +50,17 @@ The current package definition requires PHP `>=8.2`. It also requires these PHP 
 
 PDF, console, serializer, validation, and visualization support are installed through Composer dependencies of the package. If Composer reports a missing PHP extension, install or enable that extension in the PHP runtime used by your project and then run Composer again.
 
+The PHAR requires PHP's `phar` extension and a PHP runtime that meets the requirements of its bundled dependencies.
+
 # Autoloading and first usage
 
-After installation, make sure your script loads Composer's autoloader:
+For a Composer installation, load your project's autoloader.
 
 ```php
 require __DIR__ . '/../vendor/autoload.php';
 ```
 
-A very small first-use example looks like this:
+With either autoloader loaded, you can create a document builder.
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
