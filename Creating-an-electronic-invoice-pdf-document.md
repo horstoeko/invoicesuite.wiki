@@ -20,6 +20,7 @@
   - [Methods for additional attachments](#methods-for-additional-attachments)
   - [Deterministic mode and metadata templates](#deterministic-mode-and-metadata-templates)
   - [Attachment pane visibility](#attachment-pane-visibility)
+  - [Transparency groups for imported PDF pages](#transparency-groups-for-imported-pdf-pages)
 - [Invoice document attachment versus additional attachments](#invoice-document-attachment-versus-additional-attachments)
   - [The embedded invoice document attachment](#the-embedded-invoice-document-attachment)
   - [Additional attachments in the same PDF](#additional-attachments-in-the-same-pdf)
@@ -416,6 +417,18 @@ $pdfBuilder->setAttachmentPaneVisibility(true);
 ```
 
 This does not change the invoice document itself. It only affects the viewer presentation behavior.
+
+## Transparency groups for imported PDF pages
+
+By default, FPDI adds a transparency group for each imported PDF page. If a PDF viewer or printer driver renders colors incorrectly, you can disable these groups before generating the final PDF.
+
+- `setImportPagesAsTransparencyGroup(bool $importPagesAsTransparencyGroup)`
+
+```php
+$pdfBuilder->setImportPagesAsTransparencyGroup(false);
+```
+
+Pass `true` to enable transparency groups again.
 
 # Invoice document attachment versus additional attachments
 
