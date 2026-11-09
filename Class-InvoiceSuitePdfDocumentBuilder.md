@@ -475,6 +475,30 @@ public function setPdfAConformanceLevelToUnicode(): static
 
 Returns a value of type __static__
 
+### setImportPagesAsTransparencyGroup
+
+#### Summary
+
+_Set whether imported PDF pages use transparency groups_
+
+#### Signature
+
+```php
+public function setImportPagesAsTransparencyGroup(bool $importPagesAsTransparencyGroup): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| importPagesAsTransparencyGroup | bool | :x: |
+
+#### Returns
+
+Returns a value of type __static__
+
 ### getAdditionalDocuments
 
 #### Summary
