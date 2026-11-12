@@ -478,7 +478,7 @@ $validator->validate();
 The Docuflair response is mapped to the InvoiceSuite message bag as follows:
 
 - If the service cannot auto-detect the document, the validator adds an `ERROR` message.
-- If the response marks the document as invalid, every returned finding is added as an `ERROR` message. The finding is retained as additional message data.
+- If the response marks the document as invalid, every returned finding is added as an `ERROR` message. Each finding carries the [common metadata fields](#validation-finding-metadata).
 - If the response marks the document as valid, the validator does not add a validation error.
 - Technical failures are added as `INTERNALERROR` messages.
 
@@ -580,6 +580,33 @@ foreach ($validator->getErrorOrInternalErrorMessagesInMessageBag() as $message) 
 
 Prefer the separate getters when application behavior differs between an invalid document and an inconclusive validation run.
 
+## Validation finding metadata
+
+Read a finding's structured details with `getMessageAdditionalData()` on the message bag item. Individual findings from XSD, KoSIT, and Docuflair always contain the same six keys.
+
+| Key | PHP type | Value |
+| --- | --- | --- |
+| `source` | `string` | Validator identifier: `xsd`, `kosit`, or `docuflair`. |
+| `ruleId` | `string` | Business-rule identifier when available. |
+| `location` | `string` | Location supplied by the validator, such as an XPath from a KoSIT report. |
+| `line` | `int` | Line number supplied by the validator. |
+| `column` | `int` | Column number supplied by the validator. |
+| `code` | `string` | Code supplied by the validator, including numeric libxml codes represented as strings. |
+
+Unavailable text values are `''`. Unavailable line and column numbers are `0`. KoSIT's `UNSPECIFIC` code is preserved in `code` and leaves `ruleId` empty.
+
+For an XSD validation error, you can read the line and code directly.
+
+```php
+foreach ($xsdValidator->getErrorMessagesInMessageBag() as $message) {
+    $finding = $message->getMessageAdditionalData();
+
+    printf("[%s, line %d] %s\n", $finding['code'], $finding['line'], $message->getMessageContent());
+}
+```
+
+Technical errors, process messages, and summary messages may carry different additional data or an empty array.
+
 ## Typical result behavior
 
 In practice, the results usually look like this:
@@ -594,7 +621,7 @@ In practice, the results usually look like this:
   - adds internal errors for environment, download, configuration, process, temporary-file, and connectivity failures
 - **Docuflair validator**
   - adds errors when the service cannot auto-detect the document or reports an invalid document
-  - retains returned findings as additional message data
+  - maps the returned rule ID, location, and code to the common finding metadata
   - adds internal errors for missing API configuration, connectivity, HTTP/API, and response-processing failures
 
 # Practical examples

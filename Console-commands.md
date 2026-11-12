@@ -583,6 +583,8 @@ Each validator result contains these fields:
 | `warningmessages` | Warning message list. |
 | `infomessages` | Info message list. |
 
+Each JSON message exposes its additional data as `messageAdditionalData`. Individual validation findings from XSD, KoSIT, and Docuflair use the same six fields and type-specific defaults. See [Validation finding metadata](https://github.com/horstoeko/invoicesuite/wiki/Validation#validation-finding-metadata).
+
 For automated processing, evaluate `status` or the process exit code first. When the result is `invalid`, use `errors` and `internalerrors` to decide whether the document failed validation, the validation run failed technically, or both conditions occurred. The corresponding message lists provide the details for logging or diagnostics.
 
 ## XSD examples
