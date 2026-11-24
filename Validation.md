@@ -486,7 +486,7 @@ The current implementation does not convert the API's `warningCount` into Invoic
 
 `InvoiceSuiteCompositeDocumentValidator` discovers validators derived from `InvoiceSuiteAbstractDocumentValidator`, runs the enabled validators and copies their messages into one message bag. It is a separate coordinator and provides the same six `createFrom...` entry points described above.
 
-Discovery uses `InvoiceSuiteSettings::getDiscoveryNamespaces()`, which defaults to `['horstoeko\invoicesuite']`. Include external validator namespaces before creating the composite validator. To refresh an existing instance after changing the namespace list, call `init()`. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces).
+Discovery uses `InvoiceSuiteSettings::getDiscoveryNamespaces()`, which defaults to `['horstoeko\invoicesuite']`. Add external validator namespaces with `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()` before creating the composite validator. Both methods preserve the current namespace list; `setDiscoveryNamespaces()` replaces it. To refresh an existing instance after changing the namespace list, call `init()`. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces).
 
 All discovered validators are enabled by default. Their individual requirements still apply, including Java for local KoSIT validation and an API key for Docuflair. Disable validators that are not part of the intended validation run.
 

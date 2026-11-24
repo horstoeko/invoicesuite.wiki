@@ -32,7 +32,7 @@ When reading an invoice, provider detection is content-based. If detection fails
 
 For standalone structured invoice files, use `InvoiceSuiteDocumentReader`. For hybrid PDFs with an embedded structured invoice document, use `InvoiceSuitePdfDocumentReader`.
 
-If a custom provider is missing from `invoicesuite:providers:list`, verify that its classes are present in Composer's class map. Registering the provider directory under `autoload.classmap` ensures this without requiring an optimized autoloader. Discovery is restricted to `horstoeko\invoicesuite` by default, so include the external namespace explicitly with `InvoiceSuiteSettings::setDiscoveryNamespaces()` or CLI `--discovery-namespace`. Then run, replacing the example namespace with your provider namespace:
+If a custom provider is missing from `invoicesuite:providers:list`, verify that its classes are present in Composer's class map. Registering the provider directory under `autoload.classmap` ensures this without requiring an optimized autoloader. Discovery is restricted to `horstoeko\invoicesuite` by default. In PHP, add external namespaces with `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()`. For CLI invocations, supply `--discovery-namespace` as below, replacing the example namespace with your provider namespace:
 
 ```sh
 composer dump-autoload
@@ -40,7 +40,7 @@ vendor/bin/invoicesuite invoicesuite:cache:rebuild --discovery-namespace='horsto
 vendor/bin/invoicesuite invoicesuite:providers:list --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='MyCompany\InvoiceSuiteExtensions'
 ```
 
-Supply the namespace options on each CLI invocation that needs the external provider. The same namespace setting also controls validator discovery in `InvoiceSuiteCompositeDocumentValidator`. Keep `horstoeko\invoicesuite` in the list for built-in providers and validators. To restore the default list in PHP, call `InvoiceSuiteSettings::setDefaultDiscoveryNamespaces()`; passing `[]` instead disables namespace filtering. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces).
+Supply the namespace options on each CLI invocation that needs the external provider. The same namespace setting also controls validator discovery in `InvoiceSuiteCompositeDocumentValidator`. When using `setDiscoveryNamespaces()` or CLI namespace options, keep `horstoeko\invoicesuite` in the list for built-in providers and validators. To restore the default list in PHP, call `InvoiceSuiteSettings::setDefaultDiscoveryNamespaces()`; `setDiscoveryNamespaces([])` instead disables namespace filtering. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces).
 
 # PDF creation
 

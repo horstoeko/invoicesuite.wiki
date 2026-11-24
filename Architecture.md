@@ -274,7 +274,7 @@ The general idea is:
 
 Custom providers must therefore be present in Composer's class map. An explicit `autoload.classmap` entry in the application or provider package ensures this without requiring an optimized autoloader. A PSR-4 entry can autoload a known class, but does not by itself guarantee that it is listed in the class map.
 
-The scan is restricted to `horstoeko\invoicesuite` by default. Include external provider namespaces explicitly with `InvoiceSuiteSettings::setDiscoveryNamespaces()`, keeping `horstoeko\invoicesuite` in the list when built-in providers and validators should remain available. The same setting controls validator discovery in `InvoiceSuiteCompositeDocumentValidator`.
+The scan is restricted to `horstoeko\invoicesuite` by default. Add external provider namespaces with `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()`. Both methods preserve the current namespace list, including the built-in default. Use `setDiscoveryNamespaces()` to replace the list. The same setting controls validator discovery in `InvoiceSuiteCompositeDocumentValidator`.
 
 `setDefaultDiscoveryNamespaces()` restores the built-in namespace list. Passing `[]` to `setDiscoveryNamespaces()` explicitly disables namespace filtering. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for configuration and migration details.
 

@@ -232,13 +232,32 @@ If no cache directory is configured explicitly, InvoiceSuite falls back to its i
 
 ## Provider discovery namespaces
 
-`setDiscoveryNamespaces(array $discoveryNamespaces)` limits class discovery to the supplied namespace prefixes. `getDiscoveryNamespaces()` returns the configured list. By default, discovery is restricted to `horstoeko\invoicesuite`, which keeps unrelated application and dependency classes out of the scan.
+`getDiscoveryNamespaces()` returns the configured namespace prefixes. By default, discovery is restricted to `horstoeko\invoicesuite`, which keeps unrelated application and dependency classes out of the scan.
 
-The same setting controls format provider discovery and validator discovery in `InvoiceSuiteCompositeDocumentValidator`. Applications with external providers or validators must include their namespaces explicitly. Configure this before creating readers, builders or composite validators:
+The same setting controls format provider discovery and validator discovery in `InvoiceSuiteCompositeDocumentValidator`. Applications with external providers or validators must include their namespaces explicitly. Configure this before creating readers, builders or composite validators.
+
+To add one namespace without replacing the configured list:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 
+InvoiceSuiteSettings::addDiscoveryNamespace('MyCompany\InvoiceSuiteExtensions');
+```
+
+For several namespace prefixes, use the array variant:
+
+```php
+InvoiceSuiteSettings::addDiscoveryNamespaces([
+    'MyCompany\InvoiceProviders',
+    'MyCompany\InvoiceValidators',
+]);
+```
+
+`addDiscoveryNamespace(?string $discoveryNamespace)` ignores `null` and empty strings. `addDiscoveryNamespaces(array $discoveryNamespaces)` accepts an array of strings or `null` values and applies the same check to each entry. Passing `[]` to `addDiscoveryNamespaces()` leaves the list unchanged. Both methods preserve the current namespace list and return `void`.
+
+To replace the entire list instead, use `setDiscoveryNamespaces(array $discoveryNamespaces)`:
+
+```php
 InvoiceSuiteSettings::setDiscoveryNamespaces([
     'horstoeko\invoicesuite',
     'MyCompany\InvoiceSuiteExtensions',
@@ -253,7 +272,7 @@ To restore the built-in discovery namespace, use:
 InvoiceSuiteSettings::setDefaultDiscoveryNamespaces();
 ```
 
-This resets the list to `['horstoeko\invoicesuite']`. It is different from `setDiscoveryNamespaces([])`, which explicitly disables namespace filtering. Unrestricted discovery can autoload unrelated classes with missing optional dependencies.
+This resets the list to `['horstoeko\invoicesuite']`. It is different from `setDiscoveryNamespaces([])`, which explicitly disables namespace filtering. Unrestricted discovery can autoload unrelated classes with missing optional dependencies. Adding a non-empty namespace after `setDiscoveryNamespaces([])` enables filtering for the added namespace prefixes.
 
 Namespace filters apply to subsequent discovery calls. Already-created readers and builders keep their registered providers; call `init()` on an existing composite validator to refresh its registered validator list. Namespace-specific cache entries are selected automatically.
 

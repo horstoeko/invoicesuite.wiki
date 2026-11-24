@@ -193,13 +193,10 @@ Discovery is restricted to `horstoeko\invoicesuite` by default. Include your cus
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 
-InvoiceSuiteSettings::setDiscoveryNamespaces([
-    'horstoeko\invoicesuite',
-    'MyCompany\InvoiceSuiteExtensions',
-]);
+InvoiceSuiteSettings::addDiscoveryNamespace('MyCompany\InvoiceSuiteExtensions');
 ```
 
-Replace the example namespace with your provider namespace. The setter replaces the list; keep `horstoeko\invoicesuite` when built-in providers and validators should remain discoverable. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces), including `setDefaultDiscoveryNamespaces()` for restoring the built-in default.
+Replace the example namespace with your provider namespace. For several namespaces, use `addDiscoveryNamespaces()` with an array. Both methods preserve the configured namespace list and ignore `null` and empty strings. Use `setDiscoveryNamespaces()` to replace the list or `setDefaultDiscoveryNamespaces()` to restore the built-in default. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for details.
 
 If the provider does not appear, check both its Composer class-map entry and the configured discovery namespaces. A class that is only available through a PSR-4 lookup is not enumerated by the ClassFinder.
 

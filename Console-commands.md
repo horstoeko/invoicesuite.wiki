@@ -83,7 +83,7 @@ vendor/bin/invoicesuite invoicesuite:providers:list \
     --discovery-namespace='Acme\InvoiceSuite\Providers'
 ```
 
-Supplied namespaces replace the configured list. Keep `horstoeko\invoicesuite` when built-in providers and validators should remain available, and supply these options on each CLI invocation that needs the external namespace. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for PHP configuration and resetting the default.
+Supplied namespaces replace the configured list. Keep `horstoeko\invoicesuite` when built-in providers and validators should remain available, and supply these options on each CLI invocation that needs the external namespace. In application PHP code, use `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()` to extend the current list instead. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for PHP configuration and resetting the default.
 
 Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work.
 
