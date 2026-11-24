@@ -6,6 +6,7 @@
 - [XSD validation](#xsd-validation)
 - [KoSIT validation](#kosit-validation)
 - [Docuflair validation](#docuflair-validation)
+- [Composite validation](#composite-validation)
 - [Working with validation results](#working-with-validation-results)
 - [Practical examples](#practical-examples)
 - [Recommendations](#recommendations)
@@ -13,11 +14,13 @@
 
 # Overview
 
-InvoiceSuite currently provides three validation entry points:
+InvoiceSuite currently provides three concrete validators:
 
 - `InvoiceSuiteXsdDocumentValidator`
 - `InvoiceSuiteKositDocumentValidator`
 - `InvoiceSuiteDocuflairDocumentValidator`
+
+`InvoiceSuiteCompositeDocumentValidator` combines the available validators and their messages. See [Composite validation](#composite-validation).
 
 The general document layer can work with structured invoice documents such as XML and JSON. The validators described on this page are XML-focused. They do not validate the visual PDF layer itself. If you work with a PDF document that contains an embedded invoice, you must first extract the embedded invoice document and then validate its XML content when the selected validator requires XML.
 
@@ -34,7 +37,7 @@ In practice, this means:
 - use **Docuflair validation** when you intentionally want to use the external Docuflair validation service
 - combine the validators that fit your workflow when you want stronger confidence in document correctness
 
-All three validators inherit from the same abstract validation base and therefore share the same basic factory pattern:
+The three concrete validators inherit from the same abstract validation base and therefore share the same basic factory pattern:
 
 ```php
 use horstoeko\invoicesuite\validators\InvoiceSuiteDocuflairDocumentValidator;
@@ -61,14 +64,16 @@ Before looking at the validators separately, it helps to understand the common v
 
 ## Factory methods
 
-All validators can be created in four different ways:
+The concrete validators provide these factory methods:
 
 - `createFromFile(string $fromFilename)`
 - `createFromContent(string $fromDocumentContent)`
 - `createFromDocumentReader(InvoiceSuiteDocumentReader $fromDocumentReader)`
 - `createFromDocumentBuilder(InvoiceSuiteDocumentBuilder $fromDocumentBuilder)`
+- `createFromPdfDocumentReader(InvoiceSuitePdfDocumentReader $fromPdfDocumentReader)`
+- `createFromVariableContent(string $fromDocumentContent)`
 
-That gives you a lot of flexibility.
+`createFromPdfDocumentReader(...)` extracts the structured invoice through an existing PDF reader. `createFromVariableContent(...)` accepts XML, JSON or PDF content and selects the corresponding reader. XML and JSON still require a matching format provider, and the selected validator must support the document type. Other content types raise `InvoiceSuiteUnknownContentException`.
 
 Use `createFromFile(...)` if you already have an XML file on disk:
 
@@ -151,7 +156,7 @@ Factory and configuration methods can still throw exceptions before a usable val
 
 ## Validators work on XML content, not on PDF containers
 
-All three validator classes check XML content. They are intentionally not generic validators for every possible structured invoice content type. In the PHP API, extract the invoice XML from a hybrid PDF first and validate that XML. The console command `invoicesuite:validate` performs this extraction automatically for PDF input.
+The three built-in validators are XML-focused. For hybrid PDFs, `createFromPdfDocumentReader(...)` and `createFromVariableContent(...)` extract the embedded invoice before validation. These methods validate the structured invoice, not the visible PDF layout. The console command `invoicesuite:validate` also extracts the invoice automatically for PDF input.
 
 A practical pattern looks like this:
 
@@ -160,15 +165,8 @@ use horstoeko\invoicesuite\InvoiceSuitePdfDocumentReader;
 use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
 
 $pdfReader = InvoiceSuitePdfDocumentReader::createFromFile(__DIR__ . '/invoice-with-xml.pdf');
-$invoiceAttachment = $pdfReader->getInvoiceDocumentAttachment();
-
-if ($invoiceAttachment !== null) {
-    $validator = InvoiceSuiteXsdDocumentValidator::createFromContent(
-        $invoiceAttachment->getAttachmentContent()
-    );
-
-    $validator->validate();
-}
+$validator = InvoiceSuiteXsdDocumentValidator::createFromPdfDocumentReader($pdfReader)
+    ->validate();
 ```
 
 # XSD validation
@@ -483,6 +481,41 @@ The Docuflair response is mapped to the InvoiceSuite message bag as follows:
 - Technical failures are added as `INTERNALERROR` messages.
 
 The current implementation does not convert the API's `warningCount` into InvoiceSuite `WARNING` messages. When `isValid` is `false`, all returned findings are represented as `ERROR` messages regardless of their API-level finding value.
+
+# Composite validation
+
+`InvoiceSuiteCompositeDocumentValidator` discovers validators derived from `InvoiceSuiteAbstractDocumentValidator`, runs the enabled validators and copies their messages into one message bag. It is a separate coordinator and provides the same six `createFrom...` entry points described above.
+
+Discovery uses `InvoiceSuiteSettings::getDiscoveryNamespaces()`, which defaults to `['horstoeko\invoicesuite']`. Include external validator namespaces before creating the composite validator. To refresh an existing instance after changing the namespace list, call `init()`. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces).
+
+All discovered validators are enabled by default. Their individual requirements still apply, including Java for local KoSIT validation and an API key for Docuflair. Disable validators that are not part of the intended validation run.
+
+The following example uses only XSD validation with an explicit local schema:
+
+```php
+use horstoeko\invoicesuite\validators\InvoiceSuiteCompositeDocumentValidator;
+use horstoeko\invoicesuite\validators\InvoiceSuiteDocuflairDocumentValidator;
+use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
+use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
+
+$validator = InvoiceSuiteCompositeDocumentValidator::createFromFile(__DIR__ . '/invoice.xml');
+$validator->setDisabledValidators([
+    InvoiceSuiteKositDocumentValidator::class,
+    InvoiceSuiteDocuflairDocumentValidator::class,
+]);
+$validator->setValidatorOptions(InvoiceSuiteXsdDocumentValidator::class, [
+    'setXsdFilename' => [__DIR__ . '/invoice.xsd'],
+]);
+$validator->validate();
+
+foreach ($validator->getMessageBag() as $message) {
+    echo $message->getMessageContent() . PHP_EOL;
+}
+```
+
+`setValidatorOptions()` maps public configuration method names to their positional arguments. Methods run in array order before validation; use `[]` for a method without arguments. Calling the setter again replaces the options for that validator class. `getValidatorOptions()` returns them. Invalid method names raise `InvoiceSuiteInvalidArgumentException`.
+
+`setDisabledValidators()` replaces the disabled-class list; `getDisabledValidators()` returns it. Each `validate()` call creates fresh concrete validator instances and clears the combined message bag. If every discovered validator is disabled, the result contains an internal error. Inspect internal errors as well as validation errors, as described below.
 
 # Working with validation results
 

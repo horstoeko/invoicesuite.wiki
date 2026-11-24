@@ -64,7 +64,7 @@ Out of the box, the class defines these defaults:
 - thousands separator: empty string
 - special decimal-place maps: empty array
 - serializer cache directory: empty string
-- discovery namespaces: empty array (no namespace restriction)
+- discovery namespaces: `['horstoeko\invoicesuite']`
 - PDF parser configuration: `null`
 
 Those defaults are deliberately conservative and are suitable for many structured invoice generation scenarios.
@@ -232,9 +232,30 @@ If no cache directory is configured explicitly, InvoiceSuite falls back to its i
 
 ## Provider discovery namespaces
 
-`setDiscoveryNamespaces(array $discoveryNamespaces)` limits provider discovery to classes below the supplied namespace prefixes. `getDiscoveryNamespaces()` returns the configured list. The default empty array applies no namespace filter.
+`setDiscoveryNamespaces(array $discoveryNamespaces)` limits class discovery to the supplied namespace prefixes. `getDiscoveryNamespaces()` returns the configured list. By default, discovery is restricted to `horstoeko\invoicesuite`, which keeps unrelated application and dependency classes out of the scan.
 
-Configure this before creating readers or builders. Include both the built-in namespace `horstoeko\invoicesuite\documents\providers` and your custom namespace when both should be available. This filter does not replace Composer's `autoload.classmap` registration.
+The same setting controls format provider discovery and validator discovery in `InvoiceSuiteCompositeDocumentValidator`. Applications with external providers or validators must include their namespaces explicitly. Configure this before creating readers, builders or composite validators:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::setDiscoveryNamespaces([
+    'horstoeko\invoicesuite',
+    'MyCompany\InvoiceSuiteExtensions',
+]);
+```
+
+The setter replaces the list. Keep `horstoeko\invoicesuite` when built-in providers and validators should remain available. Custom classes must also be present in Composer's class map; an explicit `autoload.classmap` entry ensures this without requiring an optimized autoloader.
+
+To restore the built-in discovery namespace, use:
+
+```php
+InvoiceSuiteSettings::setDefaultDiscoveryNamespaces();
+```
+
+This resets the list to `['horstoeko\invoicesuite']`. It is different from `setDiscoveryNamespaces([])`, which explicitly disables namespace filtering. Unrestricted discovery can autoload unrelated classes with missing optional dependencies.
+
+Namespace filters apply to subsequent discovery calls. Already-created readers and builders keep their registered providers; call `init()` on an existing composite validator to refresh its registered validator list. Namespace-specific cache entries are selected automatically.
 
 ## PDF parser configuration
 

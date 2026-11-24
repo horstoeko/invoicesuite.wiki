@@ -267,14 +267,16 @@ Providers are not hard-coded in one central registry. Instead, InvoiceSuite disc
 
 The general idea is:
 
-1. inspect the Composer class map
+1. inspect the Composer class map below the configured namespace prefixes
 2. find all subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`
 3. register them as available providers
 4. cache the result
 
-Custom providers must therefore be included in an `autoload.classmap` entry of the application or of the Composer package that provides them. A PSR-4 entry alone can autoload a known class, but it does not make that class enumerable for provider discovery.
+Custom providers must therefore be present in Composer's class map. An explicit `autoload.classmap` entry in the application or provider package ensures this without requiring an optimized autoloader. A PSR-4 entry can autoload a known class, but does not by itself guarantee that it is listed in the class map.
 
-`InvoiceSuiteSettings::setDiscoveryNamespaces()` can restrict the class-map scan to selected namespace prefixes. The default empty list does not filter by namespace. A custom provider must belong to an included namespace when that filter is configured.
+The scan is restricted to `horstoeko\invoicesuite` by default. Include external provider namespaces explicitly with `InvoiceSuiteSettings::setDiscoveryNamespaces()`, keeping `horstoeko\invoicesuite` in the list when built-in providers and validators should remain available. The same setting controls validator discovery in `InvoiceSuiteCompositeDocumentValidator`.
+
+`setDefaultDiscoveryNamespaces()` restores the built-in namespace list. Passing `[]` to `setDiscoveryNamespaces()` explicitly disables namespace filtering. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for configuration and migration details.
 
 Once the providers are known, the reader can use their recognition logic.
 

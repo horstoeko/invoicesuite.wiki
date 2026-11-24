@@ -144,7 +144,7 @@ The names should explain the purpose. Avoid names such as `Helper`, `Manager`, o
 
 InvoiceSuite discovers providers through Composer's registered class map. `InvoiceSuiteClassFinder` looks there for classes that are subclasses of `InvoiceSuiteAbstractDocumentFormatProvider`.
 
-A PSR-4 mapping alone makes a known class autoloadable, but it does not provide InvoiceSuite with a complete list of available classes. Therefore, the directory containing custom providers must also be registered under `autoload.classmap`.
+A PSR-4 mapping makes a known class autoloadable. InvoiceSuite enumerates class-map entries, so register the provider directory explicitly under `autoload.classmap` to ensure discovery also works without an optimized autoloader.
 
 When InvoiceSuite is installed as a dependency, add the provider directory to the `composer.json` of the application:
 
@@ -188,15 +188,26 @@ The `-o` option is not required for directories explicitly listed under `autoloa
 
 The provider must also be instantiable without constructor arguments. The discovery code creates providers with `new $className()`. A provider constructor with required parameters will therefore break discovery. Put stable configuration into `getParameters()` instead of constructor arguments.
 
-If the application configures `InvoiceSuiteSettings::setDiscoveryNamespaces()`, also include the custom provider's namespace in that list. Keep the built-in provider namespace when those providers should remain discoverable. The default empty list applies no namespace restriction.
+Discovery is restricted to `horstoeko\invoicesuite` by default. Include your custom namespace before creating readers or builders:
 
-If the provider does not appear, first check that its directory is part of Composer's class map. A perfectly written provider cannot be discovered when it is only available through PSR-4.
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::setDiscoveryNamespaces([
+    'horstoeko\invoicesuite',
+    'MyCompany\InvoiceSuiteExtensions',
+]);
+```
+
+Replace the example namespace with your provider namespace. The setter replaces the list; keep `horstoeko\invoicesuite` when built-in providers and validators should remain discoverable. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces), including `setDefaultDiscoveryNamespaces()` for restoring the built-in default.
+
+If the provider does not appear, check both its Composer class-map entry and the configured discovery namespaces. A class that is only available through a PSR-4 lookup is not enumerated by the ClassFinder.
 
 `InvoiceSuiteClassFinder` also caches subclass lookups. Clearing the cache after autoload changes avoids confusing old results:
 
 ```bash
 vendor/bin/invoicesuite invoicesuite:cache:clear
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
+vendor/bin/invoicesuite invoicesuite:cache:rebuild --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='MyCompany\InvoiceSuiteExtensions'
 ```
 
 A project can also wire cache clearing into Composer:
@@ -1189,11 +1200,11 @@ After adding or changing a provider, run:
 ```bash
 composer dump-autoload
 vendor/bin/invoicesuite invoicesuite:cache:clear
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
-vendor/bin/invoicesuite invoicesuite:providers:list
+vendor/bin/invoicesuite invoicesuite:cache:rebuild --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='MyCompany\InvoiceSuiteExtensions'
+vendor/bin/invoicesuite invoicesuite:providers:list --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='MyCompany\InvoiceSuiteExtensions'
 ```
 
-Then test the provider through the public facade classes, not only by instantiating the reader or builder directly.
+Replace the example namespace with your provider namespace. Each CLI invocation needs its own options. In the application, configure discovery as shown in Step 1 before testing the provider through the public facade classes.
 
 For building:
 
@@ -1258,6 +1269,7 @@ Use this checklist before considering a custom provider complete.
 ## Provider
 
 - The provider directory is registered under Composer's `autoload.classmap`.
+- The provider namespace is included in the configured discovery namespaces.
 - The provider is autoloadable by Composer.
 - The provider can be instantiated without constructor arguments.
 - `getUniqueId()` is stable and unique.

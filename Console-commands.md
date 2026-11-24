@@ -75,7 +75,15 @@ All commands also support the standard Symfony Console options.
 
 # InvoiceSuite settings options
 
-Commands that discover document format providers can restrict discovery with `-N` / `--discovery-namespace`. The option is repeatable; every supplied namespace is passed to `InvoiceSuiteSettings::setDiscoveryNamespaces()`. Without this option, provider discovery is not restricted.
+Commands that discover document format providers use the namespace list from `InvoiceSuiteSettings`, which defaults to `['horstoeko\invoicesuite']`. Without `-N` / `--discovery-namespace`, the configured list is retained. To include external providers or validators, supply the repeatable option:
+
+```sh
+vendor/bin/invoicesuite invoicesuite:providers:list \
+    --discovery-namespace='horstoeko\invoicesuite' \
+    --discovery-namespace='Acme\InvoiceSuite\Providers'
+```
+
+Supplied namespaces replace the configured list. Keep `horstoeko\invoicesuite` when built-in providers and validators should remain available, and supply these options on each CLI invocation that needs the external namespace. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for PHP configuration and resetting the default.
 
 Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work.
 
@@ -230,7 +238,7 @@ vendor/bin/invoicesuite invoicesuite:providers:make \
     --force
 ```
 
-The generated provider directory must be registered in the application's Composer class map. A PSR-4 entry alone is not sufficient for automatic provider discovery. For the example above, the application's `composer.json` can contain:
+The generated provider classes must be present in the application's Composer class map. An explicit class-map entry ensures discovery without requiring an optimized autoloader. For the example above, the application's `composer.json` can contain:
 
 ```json
 {
@@ -251,13 +259,13 @@ composer dump-autoload
 If you want to rebuild the InvoiceSuite class finder cache immediately, run:
 
 ```sh
-vendor/bin/invoicesuite invoicesuite:cache:rebuild
+vendor/bin/invoicesuite invoicesuite:cache:rebuild --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='Acme\InvoiceSuite\Providers'
 ```
 
 A final provider check is usually helpful:
 
 ```sh
-vendor/bin/invoicesuite invoicesuite:providers:list
+vendor/bin/invoicesuite invoicesuite:providers:list --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='Acme\InvoiceSuite\Providers'
 ```
 
 # `invoicesuite:detect`
