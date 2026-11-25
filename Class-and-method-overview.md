@@ -41,7 +41,7 @@ These are the most important public entry classes for day-to-day work:
 
 # How to read generated class pages
 
-The class reference pages are generated from the public API. They are useful when you need method names, parameters, return types, or a quick summary.
+The class reference pages describe method names, parameters, documented return types and summaries. An `&` before a parameter marks a reference: invoice getters write their output into the supplied variable and return the reader for fluent calls. Class names in generated signatures can be abbreviated; use the namespaces and imports from the corresponding source class when adapting a signature.
 
 Some provider-specific builder and reader classes are intentionally thin adapter classes. If such a class page lists no own public methods, normal application code should still use the central `InvoiceSuiteDocumentBuilder` or `InvoiceSuiteDocumentReader` entry point and select the required provider by unique ID. The actual behavior is inherited from the shared implementation path for the corresponding syntax family.
 

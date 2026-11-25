@@ -69,7 +69,7 @@ The bundled providers are grouped into these families:
 - CTC-FR EXTENDED
 - FatturaPA
 
-The table data below follows the provider definitions in the current codebase. You can also inspect the same information from the command line with `invoicesuite:providers:list`.
+The table data below follows the provider definitions in the current codebase. The `Version` column reports the value returned by each provider's `getVersion()` method. You can also inspect the provider information from the command line with `invoicesuite:providers:list`.
 
 ## Factur-X / ZUGFeRD providers
 

@@ -57,7 +57,7 @@ Returns a value of type __static__
 
 #### Summary
 
-_Get the content as XML string_
+_Get the serialized invoice content as a string_
 
 #### Signature
 
@@ -76,7 +76,7 @@ Returns a value of type __string__
 
 #### Summary
 
-_Save the XML content to a file_
+_Save the serialized invoice content to a file_
 
 #### Signature
 
@@ -404,6 +404,32 @@ public function createFromDTO(
 #### Returns
 
 Returns a value of type __static__
+
+### fromDTO
+
+#### Summary
+
+_Apply a document DTO through the selected provider. Alias for `createFromDTO()`._
+
+#### Signature
+
+```php
+public function fromDTO(
+    \horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO $newDocumentDTO
+): static
+{
+}
+```
+
+#### Parameters
+
+| Name | Type | Allows Null | Description |
+| :------ | :------ | :-----: | :------ |
+| newDocumentDTO | InvoiceSuiteDocumentHeaderDTO | :x: | The document DTO to map to the selected provider. |
+
+#### Returns
+
+Returns the builder for fluent calls.
 
 ### setDocumentNo
 

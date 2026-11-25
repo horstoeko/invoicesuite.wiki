@@ -457,7 +457,25 @@ $dto = null;
 $reader->convertToDTO($dto);
 ```
 
-This is useful when you want to:
+The `toDTO()` convenience method returns the DTO directly:
+
+```php
+$dto = $reader->toDTO();
+```
+
+To serialize and reconstruct that DTO as JSON, use `InvoiceSuiteDocumentDTOSerializer`:
+
+```php
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentDTOSerializer;
+
+$serializer = new InvoiceSuiteDocumentDTOSerializer();
+$dtoJson = $serializer->serialize($dto);
+$restoredDto = $serializer->deserialize($dtoJson);
+```
+
+`deserialize()` returns an `InvoiceSuiteDocumentHeaderDTO`. This JSON represents the neutral DTO graph. To produce a target invoice format, pass the reconstructed DTO to a builder configured for that provider through `createFromDTO()` or its alias `fromDTO()`.
+
+The DTO workflow is useful when you want to:
 
 - normalize multiple input formats into one application model
 - validate and enrich invoice data in your own service layer

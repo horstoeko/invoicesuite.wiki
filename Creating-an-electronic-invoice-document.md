@@ -485,6 +485,8 @@ $documentBuilder->saveContentToFile(__DIR__ . '/01_SimpleInvoice_2.xml');
 
 This is the core reason why the DTO approach is attractive: most of the business complexity is captured in the DTO graph, while the final builder call remains small and format-focused.
 
+`fromDTO($dtoDocumentHeader)` is an alias for `createFromDTO($dtoDocumentHeader)` and returns the builder for fluent calls.
+
 `createFromDTO()` applies the selected provider's mapping. The UBL builders write the net price first, then the optional gross price and the first entry in its allowance/charge collection. Further price-discount entries are not mapped. Supply consistent net, gross, discount, and price-basis values in the DTO.
 
 # How to read the BT annotations in the Factur-X / ZUGFeRD builder

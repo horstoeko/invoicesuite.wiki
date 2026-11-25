@@ -29,9 +29,9 @@
 
 InvoiceSuite exposes a central configuration class named `InvoiceSuiteSettings`.
 
-This class provides **global, static settings** that influence selected parts of the library, especially numeric formatting during serialization and the configuration of the internal JMS serializer. It is an important class, but it is also easy to misunderstand.
+This class provides **global, static settings** for numeric formatting, serializer caching, discovery namespaces and optional PDF parser configuration.
 
-The most important point is this: `InvoiceSuiteSettings` is **not** a universal configuration layer that automatically affects every provider in the same way. Some providers actively use its numeric formatting settings. Some only use the serializer cache part. Some formats use their own formatting logic.
+Numeric formatting support depends on the active provider and its serializer handlers. The shared reader and builder infrastructure uses the serializer-cache and discovery settings across provider families.
 
 # Configuration model
 
@@ -228,7 +228,7 @@ if (InvoiceSuiteSettings::hasSerializerCacheDirectory()) {
 }
 ```
 
-If no cache directory is configured explicitly, InvoiceSuite falls back to its internal default serializer-cache behavior.
+Without an explicit override, `InvoiceSuiteCacheUtils::getSerializerCacheDirectory()` resolves to `<system temporary directory>/invoicesuite/cache/jms`. The ClassFinder cache uses `<system temporary directory>/invoicesuite/cache/classfinder`; the serializer setting does not change that directory. These paths also apply when the library runs from a PHAR. Configure the serializer cache before creating readers or builders, because the directory is applied when their serializer is initialized.
 
 ## Provider discovery namespaces
 

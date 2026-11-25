@@ -32,7 +32,7 @@ A custom format is not implemented by one large class. It is a small format pack
 - a reader derived from `InvoiceSuiteAbstractDocumentFormatReader`
 - a builder derived from `InvoiceSuiteAbstractDocumentFormatBuilder`
 
-Around those three classes you normally also need a root model, child model classes, serializer metadata or annotations, and sometimes a serializer handler. XSD validation and PDF embedding are optional. They should only be declared when the format really supports them.
+Around those three classes you normally also need a root model, child model classes, JMS serializer attributes or external metadata, and sometimes a serializer handler. XSD validation and PDF embedding are optional. They should only be declared when the format really supports them.
 
 The most important rule is simple: keep the provider boring and precise. It should describe the format. The reader should read. The builder should write. The model should represent the serialized structure. When those boundaries stay clean, the format remains maintainable.
 
@@ -72,7 +72,7 @@ A custom implementation becomes much easier to review when every part has a narr
 | Reader | Read values from the deserialized root object and expose them through the neutral reader API. | Guess the provider, rebuild serializer setup, change format rules. |
 | Builder | Fill the root object and serialize it through the base class. | Detect incoming content, validate whole documents as a side effect. |
 | Root model and child models | Represent the serialized document structure. | Hide business logic in model setters. |
-| Serializer handler | Bridge format-specific scalar or value-object serialization that cannot be mapped cleanly with normal annotations. | Become a place for general reader or builder logic. |
+| Serializer handler | Bridge format-specific scalar or value-object serialization that cannot be mapped cleanly with serializer attributes. | Become a place for general reader or builder logic. |
 | MessageBag | Collect diagnostics, trace entries and non-fatal findings. | Replace exceptions or the document model. |
 | Traits | Share focused, reusable behavior. | Become a dumping ground for unrelated helper methods. |
 
@@ -94,7 +94,7 @@ Answer these questions first:
 - Which read methods are expected by the neutral reader API?
 - Can the format be validated by XSD?
 - Can the format be embedded into a PDF document?
-- Are serializer annotations enough, or is a custom handler needed?
+- Are serializer attributes enough, or is a custom handler needed?
 
 For formats with several closely related profiles, prefer several small provider classes that share the same reader and builder when the XML structure is the same. ZUGFeRD / Factur-X providers are a useful reference for that pattern: the provider changes profile parameters, while the reader and builder can stay shared.
 
@@ -210,10 +210,12 @@ vendor/bin/invoicesuite invoicesuite:cache:rebuild --discovery-namespace='horsto
 A project can also wire cache clearing into Composer:
 
 ```json
-"scripts": {
-    "post-autoload-dump": [
-        "horstoeko\\invoicesuite\\utils\\InvoiceSuiteClassFinder::clearCache"
-    ]
+{
+    "scripts": {
+        "post-autoload-dump": [
+            "horstoeko\\invoicesuite\\utils\\InvoiceSuiteClassFinder::clearCache"
+        ]
+    }
 }
 ```
 
@@ -554,19 +556,17 @@ $this->documentSerializer->deserialize(
 );
 ```
 
-That means the root class, model annotations and serializer groups must agree. If one of those three pieces is wrong, the reader may deserialize an incomplete object or the builder may serialize empty XML.
+That means the root class, model attributes and serializer groups must agree. If one of those three pieces is wrong, the reader may deserialize an incomplete object or the builder may serialize empty XML.
 
 ## Root model
 
-A root XML model usually defines the XML root and namespaces:
+A root XML model defines the XML root and namespaces through PHP attributes, as the bundled models do:
 
 ```php
 use JMS\Serializer\Annotation as JMS;
 
-/**
- * @JMS\XmlRoot(name="my:Invoice", namespace="urn:example:myformat:invoice:1")
- * @JMS\XmlNamespace(uri="urn:example:myformat:invoice:1", prefix="my")
- */
+#[JMS\XmlRoot(name: 'Invoice', namespace: 'urn:example:myformat:invoice:1')]
+#[JMS\XmlNamespace(uri: 'urn:example:myformat:invoice:1', prefix: 'my')]
 class MyFormatInvoice extends MyFormatInvoiceType
 {
 }
@@ -576,18 +576,19 @@ The concrete structure often lives in a base type class:
 
 ```php
 use JMS\Serializer\Annotation as JMS;
+use MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\basic\MyFormatIdentifierType;
 
 class MyFormatInvoiceType
 {
     /**
      * @var null|MyFormatIdentifierType
-     * @JMS\Groups({"myformat"})
-     * @JMS\Type("MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\basic\MyFormatIdentifierType")
-     * @JMS\Expose
-     * @JMS\SerializedName("ID")
-     * @JMS\XmlElement(namespace="urn:example:myformat:invoice:1", cdata=false)
-     * @JMS\Accessor(getter="getID", setter="setID")
      */
+    #[JMS\Groups(['myformat'])]
+    #[JMS\Type(MyFormatIdentifierType::class)]
+    #[JMS\Expose]
+    #[JMS\SerializedName('ID')]
+    #[JMS\XmlElement(namespace: 'urn:example:myformat:invoice:1', cdata: false)]
+    #[JMS\Accessor(getter: 'getID', setter: 'setID')]
     private ?MyFormatIdentifierType $iD = null;
 
     public function getID(): ?MyFormatIdentifierType
@@ -615,17 +616,11 @@ class MyFormatInvoiceType
 
 The `get...WithCreate()` pattern is useful for builders. It keeps builder code readable and avoids repeated null checks while creating nested XML structures.
 
-For JMS `@JMS\Type(...)` strings, use normal single namespace separators inside the annotation string, for example:
-
-```php
-@JMS\Type("MyCompany\InvoiceSuiteExtensions\documents\providers\myformat\models\basic\MyFormatIdentifierType")
-```
-
-Do not write doubled namespace separators inside the annotation string.
+Use `#[JMS\Type(MyFormatIdentifierType::class)]` for model-valued properties. Import the model class or use its fully qualified `::class` name. The `JMS\Serializer\Annotation` namespace contains the PHP attribute classes despite its name. DocBlock annotations additionally require a Doctrine annotation reader, which is not part of the package's declared dependencies.
 
 ## Serializer groups
 
-`getSerializerGroups()` must match the groups used in model annotations or metadata.
+`getSerializerGroups()` must match the groups used in model attributes or external metadata.
 
 If the provider returns this:
 
@@ -636,11 +631,7 @@ public function getSerializerGroups(): array
 }
 ```
 
-then the model properties that should be serialized need matching group annotations:
-
-```php
-@JMS\Groups({"myformat"})
-```
+then the model properties that should be serialized need the matching `#[JMS\Groups(['myformat'])]` attribute.
 
 If the group is missing, the property may be skipped even though the object is filled correctly.
 
@@ -661,9 +652,9 @@ Do not put document navigation or business logic into a serializer handler. A ha
 
 Return empty arrays when you do not need these extension points.
 
-Use metadata directories when the format relies on external serializer metadata files instead of annotations.
+Use metadata directories when the format relies on external serializer metadata files instead of attributes.
 
-Use listeners or subscribers when you really need serializer events. They are powerful, but they also make serialization behavior less obvious. Prefer plain annotations and explicit model methods when possible.
+Use listeners or subscribers when you really need serializer events. They are powerful, but they also make serialization behavior less obvious. Prefer model attributes and explicit model methods when possible.
 
 # Step 5: Implement the reader as a stable read API
 
@@ -954,7 +945,7 @@ A normal `traceMethodEnter(__METHOD__)` adds an info message with additional dat
     'reason' => '',
     'guard' => '',
     'istrace' => 'yes',
-]
+];
 ```
 
 A normal `traceMethodExit(__METHOD__)` adds another info message with `event` set to `exit`.
@@ -969,7 +960,7 @@ A normal `traceMethodExit(__METHOD__)` adds another info message with `event` se
     'guard' => 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDocumentNo)',
     'istrace' => 'yes',
     'early_exit' => 'yes',
-]
+];
 ```
 
 That warning is useful when debugging fluent builder calls. It answers the question: why did this method not write anything?
