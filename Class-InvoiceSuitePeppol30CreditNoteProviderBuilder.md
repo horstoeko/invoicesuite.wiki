@@ -9510,7 +9510,7 @@ Returns a value of type __static__
 
 _Set payment term_
 
-_BT-9 is written even when BT-20 is empty, mirroring the CII builders: the two terms are<br/>independent in EN 16931 (BT-9 is 0..1 on its own) and cac:PaymentTerms is only created<br/>when there actually is a note, since Peppol allows no other child there. For credit<br/>notes BT-9 lives in cac:PaymentMeans/cbc:PaymentDueDate, see updateDueDates()._
+_Replaces the payment term description and remembers the supplied due date and mandate.<br/>A due date can be supplied without a description; a mandate on its own is ignored.<br/><br/>The due date is applied immediately to existing payment means and to those added later.<br/>The mandate is applied to existing direct debit payment means (codes 49 and 59) and<br/>to those added later without a mandate.<br/>No payment means are created.<br/><br/>Each call first clears the previous description and remembered values. Dates and mandate<br/>references applied from payment terms are marked internally and removed on replacement or reset.<br/>Independently supplied payment mean values and bank account data are preserved._
 
 #### Signature
 

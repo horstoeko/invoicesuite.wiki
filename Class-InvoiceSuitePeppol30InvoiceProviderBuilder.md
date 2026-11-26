@@ -9510,7 +9510,7 @@ Returns a value of type __static__
 
 _Set payment term_
 
-_BT-9 is written even when BT-20 is empty: the two terms are independent in EN 16931<br/>(BT-9 is 0..1 on its own, and BR-CO-25 asks for either of them) and cac:PaymentTerms is<br/>only created when there actually is a note, since Peppol allows no other child there.<br/>BT-89 stays tied to a non-empty BT-20 on purpose, because updateMandates() writes it<br/>without looking at cbc:PaymentMeansCode, which BR-DE-23-b and BR-DE-24-b forbid outside<br/>a direct debit._
+_Replaces the payment term description and invoice due date, and remembers the supplied mandate.<br/>A due date can be supplied without a description; a mandate on its own is ignored.<br/><br/>The due date is written to the invoice immediately. The mandate is applied to existing<br/>direct debit payment means (codes 49 and 59) and to those added later without a mandate.<br/>No payment means are created.<br/><br/>Each call first clears the previous description, invoice due date and remembered values.<br/>Mandate references applied from payment terms are marked internally and removed on replacement<br/>or reset. Independently supplied mandate references and bank account data are preserved._
 
 #### Signature
 
