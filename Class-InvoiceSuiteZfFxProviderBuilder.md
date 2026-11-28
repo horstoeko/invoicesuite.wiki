@@ -9013,6 +9013,8 @@ Returns a value of type __static__
 
 _Set Payment mean_
 
+_Replaces the payment means and clears the remembered mandate and mandate references<br/>inherited from payment means. Mandates supplied directly with payment terms are preserved._
+
 #### Signature
 
 ```php
@@ -9060,6 +9062,8 @@ Returns a value of type __static__
 #### Summary
 
 _Add Payment mean_
+
+_A supplied mandate replaces the remembered mandate and updates inherited payment term<br/>mandates. Without a mandate, the remembered value is retained._
 
 #### Signature
 
