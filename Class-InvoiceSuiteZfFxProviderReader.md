@@ -11,12 +11,9 @@ _Create a DTO from this document_
 #### Signature
 
 ```php
-public function convertToDTO(
-  ?horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO $newDocumentDTO,
-): static
+public function convertToDTO(?\horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO &$newDocumentDTO): static
 {
 }
-
 ```
 #### Parameters
 
@@ -37,10 +34,9 @@ _Gets the document number (e.g. invoice number)_
 #### Signature
 
 ```php
-public function getDocumentNo(?string $newDocumentNo): static
+public function getDocumentNo(?string &$newDocumentNo): static
 {
 }
-
 ```
 #### Parameters
 
@@ -61,10 +57,9 @@ _Gets the document type code_
 #### Signature
 
 ```php
-public function getDocumentType(?string $newDocumentType): static
+public function getDocumentType(?string &$newDocumentType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -85,10 +80,9 @@ _Gets the document description_
 #### Signature
 
 ```php
-public function getDocumentDescription(?string $newDocumentDescription): static
+public function getDocumentDescription(?string &$newDocumentDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -109,10 +103,9 @@ _Gets the document language_
 #### Signature
 
 ```php
-public function getDocumentLanguage(?string $newDocumentLanguage): static
+public function getDocumentLanguage(?string &$newDocumentLanguage): static
 {
 }
-
 ```
 #### Parameters
 
@@ -133,10 +126,9 @@ _Gets the document date (e.g. invoice date)_
 #### Signature
 
 ```php
-public function getDocumentDate(?DateTimeInterface $newDocumentDate): static
+public function getDocumentDate(?\DateTimeInterface &$newDocumentDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -157,10 +149,9 @@ _Gets the document period_
 #### Signature
 
 ```php
-public function getDocumentCompleteDate(?DateTimeInterface $newCompleteDate): static
+public function getDocumentCompleteDate(?\DateTimeInterface &$newCompleteDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -181,10 +172,9 @@ _Gets the document currency_
 #### Signature
 
 ```php
-public function getDocumentCurrency(?string $newDocumentCurrency): static
+public function getDocumentCurrency(?string &$newDocumentCurrency): static
 {
 }
-
 ```
 #### Parameters
 
@@ -205,10 +195,9 @@ _Gets the new document tax currency_
 #### Signature
 
 ```php
-public function getDocumentTaxCurrency(?string $newDocumentTaxCurrency): static
+public function getDocumentTaxCurrency(?string &$newDocumentTaxCurrency): static
 {
 }
-
 ```
 #### Parameters
 
@@ -229,10 +218,9 @@ _Gets the new status of the copy indicator_
 #### Signature
 
 ```php
-public function getDocumentIsCopy(?bool $newDocumentIsCopy = null): static
+public function getDocumentIsCopy(?bool &$newDocumentIsCopy = null): static
 {
 }
-
 ```
 #### Parameters
 
@@ -253,10 +241,9 @@ _Gets the status of the test indicator_
 #### Signature
 
 ```php
-public function getDocumentIsTest(?bool $newDocumentIsTest): static
+public function getDocumentIsTest(?bool &$newDocumentIsTest): static
 {
 }
-
 ```
 #### Parameters
 
@@ -315,10 +302,13 @@ _Get a note to the document._
 #### Signature
 
 ```php
-public function getDocumentNote(?string $newContent, ?string $newContentCode, ?string $newSubjectCode): static
+public function getDocumentNote(
+    ?string &$newContent,
+    ?string &$newContentCode,
+    ?string &$newSubjectCode
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -380,13 +370,12 @@ _Get the start and/or end date of the billing period_
 
 ```php
 public function getDocumentBillingPeriod(
-  ?DateTimeInterface $newStartDate,
-  ?DateTimeInterface $newEndDate,
-  ?string $newDescription,
+    ?\DateTimeInterface &$newStartDate,
+    ?\DateTimeInterface &$newEndDate,
+    ?string &$newDescription
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -447,10 +436,9 @@ _Get a posting reference_
 #### Signature
 
 ```php
-public function getDocumentPostingReference(?string $newType, ?string $newAccountId): static
+public function getDocumentPostingReference(?string &$newType, ?string &$newAccountId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -510,13 +498,9 @@ _Get the associated seller's order confirmation._
 #### Signature
 
 ```php
-public function getDocumentSellerOrderReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentSellerOrderReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -576,13 +560,9 @@ _Get the associated buyer's order confirmation._
 #### Signature
 
 ```php
-public function getDocumentBuyerOrderReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentBuyerOrderReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -642,13 +622,9 @@ _Get the associated quotation_
 #### Signature
 
 ```php
-public function getDocumentQuotationReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentQuotationReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -708,13 +684,9 @@ _Get the associated contract_
 #### Signature
 
 ```php
-public function getDocumentContractReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentContractReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -775,16 +747,15 @@ _Get an additional associated document_
 
 ```php
 public function getDocumentAdditionalReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-  ?string $newTypeCode,
-  ?string $newReferenceTypeCode,
-  ?string $newDescription,
-  ?horstoeko\invoicesuite\utils\InvoiceSuiteAttachment $newInvoiceSuiteAttachment,
+    ?string &$newReferenceNumber,
+    ?\DateTimeInterface &$newReferenceDate,
+    ?string &$newTypeCode,
+    ?string &$newReferenceTypeCode,
+    ?string &$newDescription,
+    ?\horstoeko\invoicesuite\utils\InvoiceSuiteAttachment &$newInvoiceSuiteAttachment
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -849,13 +820,12 @@ _Get an additional invoice document (reference to preceding invoice)_
 
 ```php
 public function getDocumentInvoiceReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-  ?string $newTypeCode,
+    ?string &$newReferenceNumber,
+    ?\DateTimeInterface &$newReferenceDate,
+    ?string &$newTypeCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -916,10 +886,9 @@ _Get an additional project reference_
 #### Signature
 
 ```php
-public function getDocumentProjectReference(?string $newReferenceNumber, ?string $newName): static
+public function getDocumentProjectReference(?string &$newReferenceNumber, ?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -979,13 +948,9 @@ _Get an additional ultimate customer order reference_
 #### Signature
 
 ```php
-public function getDocumentUltimateCustomerOrderReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentUltimateCustomerOrderReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1045,13 +1010,9 @@ _Get an additional despatch advice reference_
 #### Signature
 
 ```php
-public function getDocumentDespatchAdviceReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentDespatchAdviceReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1111,13 +1072,9 @@ _Get an additional receiving advice reference_
 #### Signature
 
 ```php
-public function getDocumentReceivingAdviceReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentReceivingAdviceReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1177,13 +1134,9 @@ _Get an additional delivery note reference_
 #### Signature
 
 ```php
-public function getDocumentDeliveryNoteReference(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-): static
+public function getDocumentDeliveryNoteReference(?string &$newReferenceNumber, ?\DateTimeInterface &$newReferenceDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1205,10 +1158,9 @@ _Get the date of the delivery_
 #### Signature
 
 ```php
-public function getDocumentSupplyChainEvent(?DateTimeInterface $newDate): static
+public function getDocumentSupplyChainEvent(?\DateTimeInterface &$newDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1229,10 +1181,9 @@ _Get the identifier assigned by the buyer and used for internal routing_
 #### Signature
 
 ```php
-public function getDocumentBuyerReference(?string $newBuyerReference): static
+public function getDocumentBuyerReference(?string &$newBuyerReference): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1253,10 +1204,9 @@ _Get information on the delivery conditions_
 #### Signature
 
 ```php
-public function getDocumentDeliveryTerms(?string $newCode = null): static
+public function getDocumentDeliveryTerms(?string &$newCode = null): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1277,10 +1227,9 @@ _Get the name of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerName(?string $newName): static
+public function getDocumentSellerName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1301,10 +1250,9 @@ _Get the description of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerDescription(?string $newDescription): static
+public function getDocumentSellerDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1325,10 +1273,9 @@ _Get the role code of the Seller trade party._
 #### Signature
 
 ```php
-public function getDocumentSellerRoleCode(?string $newRoleCode): static
+public function getDocumentSellerRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1387,10 +1334,9 @@ _Get the ID of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerId(?string $newId): static
+public function getDocumentSellerId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1449,10 +1395,9 @@ _Get the Global ID of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentSellerGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1512,13 +1457,9 @@ _Get the Tax Registration of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentSellerTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1579,17 +1520,16 @@ _Set the address of the seller/supplier party_
 
 ```php
 public function getDocumentSellerAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1654,10 +1594,13 @@ _Get the legal information of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentSellerLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1719,15 +1662,14 @@ _Get the contact information of the seller/supplier party_
 
 ```php
 public function getDocumentSellerContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1790,10 +1732,9 @@ _Get communication information of the seller/supplier party_
 #### Signature
 
 ```php
-public function getDocumentSellerCommunication(?string $newType, ?string $newUri): static
+public function getDocumentSellerCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1815,10 +1756,9 @@ _Get the name of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerName(?string $newName): static
+public function getDocumentBuyerName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1839,10 +1779,9 @@ _Get the description of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerDescription(?string $newDescription): static
+public function getDocumentBuyerDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1863,10 +1802,9 @@ _Get the role code of the Buyer trade party._
 #### Signature
 
 ```php
-public function getDocumentBuyerRoleCode(?string $newRoleCode): static
+public function getDocumentBuyerRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1925,10 +1863,9 @@ _Get the ID of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerId(?string $newId): static
+public function getDocumentBuyerId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -1987,10 +1924,9 @@ _Get the Global ID of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentBuyerGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2050,13 +1986,9 @@ _Get the Tax Registration of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentBuyerTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2117,17 +2049,16 @@ _Set the address of the buyer/customer party_
 
 ```php
 public function getDocumentBuyerAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2192,10 +2123,13 @@ _Get the legal information of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentBuyerLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2257,15 +2191,14 @@ _Get the contact information of the buyer/customer party_
 
 ```php
 public function getDocumentBuyerContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2328,10 +2261,9 @@ _Get communication information of the buyer/customer party_
 #### Signature
 
 ```php
-public function getDocumentBuyerCommunication(?string $newType, ?string $newUri): static
+public function getDocumentBuyerCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2353,10 +2285,9 @@ _Get the name of the seller's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeName(?string $newName): static
+public function getDocumentSellerTaxRepresentativeName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2377,10 +2308,9 @@ _Get the description of the seller's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeDescription(?string $newDescription): static
+public function getDocumentSellerTaxRepresentativeDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2401,10 +2331,9 @@ _Get the role code of the SellerTaxRepresentative trade party._
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeRoleCode(?string $newRoleCode): static
+public function getDocumentSellerTaxRepresentativeRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2463,10 +2392,9 @@ _Get the ID of the seller's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeId(?string $newId): static
+public function getDocumentSellerTaxRepresentativeId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2525,10 +2453,9 @@ _Get the Global ID of the seller's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentSellerTaxRepresentativeGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2588,13 +2515,9 @@ _Get the Tax Registration of the seller's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentSellerTaxRepresentativeTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2655,17 +2578,16 @@ _Set the address of the seller's tax representative party_
 
 ```php
 public function getDocumentSellerTaxRepresentativeAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2731,13 +2653,12 @@ _Get the legal information of the seller's tax representative party_
 
 ```php
 public function getDocumentSellerTaxRepresentativeLegalOrganisation(
-  ?string $newType,
-  ?string $newId,
-  ?string $newName,
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2799,15 +2720,14 @@ _Get the contact information of the seller's tax representative party_
 
 ```php
 public function getDocumentSellerTaxRepresentativeContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2870,10 +2790,9 @@ _Get communication information of the seller's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentSellerTaxRepresentativeCommunication(?string $newType, ?string $newUri): static
+public function getDocumentSellerTaxRepresentativeCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2895,10 +2814,9 @@ _Get the name of the buyer's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeName(?string $newName): static
+public function getDocumentBuyerTaxRepresentativeName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2919,10 +2837,9 @@ _Get the description of the buyer's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeDescription(?string $newDescription): static
+public function getDocumentBuyerTaxRepresentativeDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -2943,10 +2860,9 @@ _Get the role code of the BuyerTaxRepresentative trade party._
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeRoleCode(?string $newRoleCode): static
+public function getDocumentBuyerTaxRepresentativeRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3005,10 +2921,9 @@ _Get the ID of the buyer's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeId(?string $newId): static
+public function getDocumentBuyerTaxRepresentativeId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3067,10 +2982,9 @@ _Get the Global ID of the buyer's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentBuyerTaxRepresentativeGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3130,13 +3044,9 @@ _Get the Tax Registration of the buyer's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentBuyerTaxRepresentativeTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3197,17 +3107,16 @@ _Set the address of the buyer's tax representative party_
 
 ```php
 public function getDocumentBuyerTaxRepresentativeAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3273,13 +3182,12 @@ _Get the legal information of the buyer's tax representative party_
 
 ```php
 public function getDocumentBuyerTaxRepresentativeLegalOrganisation(
-  ?string $newType,
-  ?string $newId,
-  ?string $newName,
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3341,15 +3249,14 @@ _Get the contact information of the buyer's tax representative party_
 
 ```php
 public function getDocumentBuyerTaxRepresentativeContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3412,10 +3319,9 @@ _Get communication information of the buyer's tax representative party_
 #### Signature
 
 ```php
-public function getDocumentBuyerTaxRepresentativeCommunication(?string $newType, ?string $newUri): static
+public function getDocumentBuyerTaxRepresentativeCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3437,10 +3343,9 @@ _Get the name of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentName(?string $newName): static
+public function getDocumentSalesAgentName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3461,10 +3366,9 @@ _Get the description of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentDescription(?string $newDescription): static
+public function getDocumentSalesAgentDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3485,10 +3389,9 @@ _Get the role code of the SalesAgent trade party._
 #### Signature
 
 ```php
-public function getDocumentSalesAgentRoleCode(?string $newRoleCode): static
+public function getDocumentSalesAgentRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3547,10 +3450,9 @@ _Get the ID of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentId(?string $newId): static
+public function getDocumentSalesAgentId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3609,10 +3511,9 @@ _Get the Global ID of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentSalesAgentGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3672,13 +3573,9 @@ _Get the Tax Registration of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentSalesAgentTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3739,17 +3636,16 @@ _Set the address of the sales agent party_
 
 ```php
 public function getDocumentSalesAgentAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3814,10 +3710,13 @@ _Get the legal information of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentSalesAgentLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3879,15 +3778,14 @@ _Get the contact information of the sales agent party_
 
 ```php
 public function getDocumentSalesAgentContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3950,10 +3848,9 @@ _Get communication information of the sales agent party_
 #### Signature
 
 ```php
-public function getDocumentSalesAgentCommunication(?string $newType, ?string $newUri): static
+public function getDocumentSalesAgentCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3975,10 +3872,9 @@ _Get the name of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentName(?string $newName): static
+public function getDocumentBuyerAgentName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -3999,10 +3895,9 @@ _Get the description of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentDescription(?string $newDescription): static
+public function getDocumentBuyerAgentDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4023,10 +3918,9 @@ _Get the role code of the BuyerAgent trade party._
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentRoleCode(?string $newRoleCode): static
+public function getDocumentBuyerAgentRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4085,10 +3979,9 @@ _Get the ID of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentId(?string $newId): static
+public function getDocumentBuyerAgentId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4147,10 +4040,9 @@ _Get the Global ID of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentBuyerAgentGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4210,13 +4102,9 @@ _Get the Tax Registration of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentBuyerAgentTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4277,17 +4165,16 @@ _Set the address of the buyer agent party_
 
 ```php
 public function getDocumentBuyerAgentAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4352,10 +4239,13 @@ _Get the legal information of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentBuyerAgentLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4417,15 +4307,14 @@ _Get the contact information of the buyer agent party_
 
 ```php
 public function getDocumentBuyerAgentContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4488,10 +4377,9 @@ _Get communication information of the buyer agent party_
 #### Signature
 
 ```php
-public function getDocumentBuyerAgentCommunication(?string $newType, ?string $newUri): static
+public function getDocumentBuyerAgentCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4513,10 +4401,9 @@ _Get the name of the product end-user party_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserName(?string $newName): static
+public function getDocumentProductEndUserName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4537,10 +4424,9 @@ _Get the description of the product end user party_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserDescription(?string $newDescription): static
+public function getDocumentProductEndUserDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4561,10 +4447,9 @@ _Get the role code of the ProductEndUser trade party._
 #### Signature
 
 ```php
-public function getDocumentProductEndUserRoleCode(?string $newRoleCode): static
+public function getDocumentProductEndUserRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4623,10 +4508,9 @@ _Get the ID of the product end-user party_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserId(?string $newId): static
+public function getDocumentProductEndUserId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4685,10 +4569,9 @@ _Get the Global ID of the product end-user party_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentProductEndUserGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4748,13 +4631,9 @@ _Get the Tax Registration of the product end-user party_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentProductEndUserTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4815,17 +4694,16 @@ _Set the address of the product end-user party_
 
 ```php
 public function getDocumentProductEndUserAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4891,13 +4769,12 @@ _Get the legal information of the product end-user party_
 
 ```php
 public function getDocumentProductEndUserLegalOrganisation(
-  ?string $newType,
-  ?string $newId,
-  ?string $newName,
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -4959,15 +4836,14 @@ _Get the contact information of the product end-user party_
 
 ```php
 public function getDocumentProductEndUserContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5030,10 +4906,9 @@ _Get communication information of the product end-user party_
 #### Signature
 
 ```php
-public function getDocumentProductEndUserCommunication(?string $newType, ?string $newUri): static
+public function getDocumentProductEndUserCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5055,10 +4930,9 @@ _Get the name of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToName(?string $newName): static
+public function getDocumentShipToName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5079,10 +4953,9 @@ _Get the description of the ship-to party_
 #### Signature
 
 ```php
-public function getDocumentShipToDescription(?string $newDescription): static
+public function getDocumentShipToDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5103,10 +4976,9 @@ _Get the role code of the ShipTo trade party._
 #### Signature
 
 ```php
-public function getDocumentShipToRoleCode(?string $newRoleCode): static
+public function getDocumentShipToRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5165,10 +5037,9 @@ _Get the ID of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToId(?string $newId): static
+public function getDocumentShipToId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5227,10 +5098,9 @@ _Get the Global ID of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentShipToGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5290,13 +5160,9 @@ _Get the Tax Registration of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentShipToTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5357,17 +5223,16 @@ _Set the address of the Ship-To party_
 
 ```php
 public function getDocumentShipToAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5432,10 +5297,13 @@ _Get the legal information of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentShipToLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5497,15 +5365,14 @@ _Get the contact information of the Ship-To party_
 
 ```php
 public function getDocumentShipToContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5568,10 +5435,9 @@ _Get communication information of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentShipToCommunication(?string $newType, ?string $newUri): static
+public function getDocumentShipToCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5593,10 +5459,9 @@ _Get the name of the ultimate Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToName(?string $newName): static
+public function getDocumentUltimateShipToName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5617,10 +5482,9 @@ _Get the description of the ultimate ship-to party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToDescription(?string $newDescription): static
+public function getDocumentUltimateShipToDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5641,10 +5505,9 @@ _Get the role code of the UltimateShipTo trade party._
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToRoleCode(?string $newRoleCode): static
+public function getDocumentUltimateShipToRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5703,10 +5566,9 @@ _Get the ID of the ultimate Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToId(?string $newId): static
+public function getDocumentUltimateShipToId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5765,10 +5627,9 @@ _Get the Global ID of the ultimate Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentUltimateShipToGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5828,13 +5689,9 @@ _Get the Tax Registration of the ultimate Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentUltimateShipToTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5895,17 +5752,16 @@ _Set the address of the ultimate Ship-To party_
 
 ```php
 public function getDocumentUltimateShipToAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -5971,13 +5827,12 @@ _Get the legal information of the ultimate Ship-To party_
 
 ```php
 public function getDocumentUltimateShipToLegalOrganisation(
-  ?string $newType,
-  ?string $newId,
-  ?string $newName,
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6039,15 +5894,14 @@ _Get the contact information of the ultimate Ship-To party_
 
 ```php
 public function getDocumentUltimateShipToContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6110,10 +5964,9 @@ _Get communication information of the ultimate Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentUltimateShipToCommunication(?string $newType, ?string $newUri): static
+public function getDocumentUltimateShipToCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6135,10 +5988,9 @@ _Get the name of the Ship-From party_
 #### Signature
 
 ```php
-public function getDocumentShipFromName(?string $newName): static
+public function getDocumentShipFromName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6159,10 +6011,9 @@ _Get the description of the ship-from party_
 #### Signature
 
 ```php
-public function getDocumentShipFromDescription(?string $newDescription): static
+public function getDocumentShipFromDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6183,10 +6034,9 @@ _Get the role code of the ShipFrom trade party._
 #### Signature
 
 ```php
-public function getDocumentShipFromRoleCode(?string $newRoleCode): static
+public function getDocumentShipFromRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6245,10 +6095,9 @@ _Get the ID of the Ship-From party_
 #### Signature
 
 ```php
-public function getDocumentShipFromId(?string $newId): static
+public function getDocumentShipFromId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6307,10 +6156,9 @@ _Get the Global ID of the Ship-From party_
 #### Signature
 
 ```php
-public function getDocumentShipFromGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentShipFromGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6370,13 +6218,9 @@ _Get the Tax Registration of the Ship-From party_
 #### Signature
 
 ```php
-public function getDocumentShipFromTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentShipFromTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6437,17 +6281,16 @@ _Set the address of the Ship-From party_
 
 ```php
 public function getDocumentShipFromAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6512,10 +6355,13 @@ _Get the legal information of the Ship-From party_
 #### Signature
 
 ```php
-public function getDocumentShipFromLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentShipFromLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6577,15 +6423,14 @@ _Get the contact information of the Ship-From party_
 
 ```php
 public function getDocumentShipFromContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6648,10 +6493,9 @@ _Get communication information of the Ship-From party_
 #### Signature
 
 ```php
-public function getDocumentShipFromCommunication(?string $newType, ?string $newUri): static
+public function getDocumentShipFromCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6673,10 +6517,9 @@ _Get the name of the Invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerName(?string $newName): static
+public function getDocumentInvoicerName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6697,10 +6540,9 @@ _Get the description of the invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerDescription(?string $newDescription): static
+public function getDocumentInvoicerDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6721,10 +6563,9 @@ _Get the role code of the Invoicer trade party._
 #### Signature
 
 ```php
-public function getDocumentInvoicerRoleCode(?string $newRoleCode): static
+public function getDocumentInvoicerRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6783,10 +6624,9 @@ _Get the ID of the Invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerId(?string $newId): static
+public function getDocumentInvoicerId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6845,10 +6685,9 @@ _Get the Global ID of the Invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentInvoicerGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6908,13 +6747,9 @@ _Get the Tax Registration of the Invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentInvoicerTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -6975,17 +6810,16 @@ _Set the address of the Invoicer party_
 
 ```php
 public function getDocumentInvoicerAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7050,10 +6884,13 @@ _Get the legal information of the Invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentInvoicerLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7115,15 +6952,14 @@ _Get the contact information of the Invoicer party_
 
 ```php
 public function getDocumentInvoicerContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7186,10 +7022,9 @@ _Get communication information of the Invoicer party_
 #### Signature
 
 ```php
-public function getDocumentInvoicerCommunication(?string $newType, ?string $newUri): static
+public function getDocumentInvoicerCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7211,10 +7046,9 @@ _Get the name of the Invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeName(?string $newName): static
+public function getDocumentInvoiceeName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7235,10 +7069,9 @@ _Get the description of the invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeDescription(?string $newDescription): static
+public function getDocumentInvoiceeDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7259,10 +7092,9 @@ _Get the role code of the Invoicee trade party._
 #### Signature
 
 ```php
-public function getDocumentInvoiceeRoleCode(?string $newRoleCode): static
+public function getDocumentInvoiceeRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7321,10 +7153,9 @@ _Get the ID of the Invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeId(?string $newId): static
+public function getDocumentInvoiceeId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7383,10 +7214,9 @@ _Get the Global ID of the Invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentInvoiceeGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7446,13 +7276,9 @@ _Get the Tax Registration of the Invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentInvoiceeTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7513,17 +7339,16 @@ _Set the address of the Invoicee party_
 
 ```php
 public function getDocumentInvoiceeAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7588,10 +7413,13 @@ _Get the legal information of the Invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentInvoiceeLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7653,15 +7481,14 @@ _Get the contact information of the Invoicee party_
 
 ```php
 public function getDocumentInvoiceeContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7724,10 +7551,9 @@ _Get communication information of the Invoicee party_
 #### Signature
 
 ```php
-public function getDocumentInvoiceeCommunication(?string $newType, ?string $newUri): static
+public function getDocumentInvoiceeCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7749,10 +7575,9 @@ _Get the name of the Payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeName(?string $newName): static
+public function getDocumentPayeeName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7773,10 +7598,9 @@ _Get the description of the payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeDescription(?string $newDescription): static
+public function getDocumentPayeeDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7797,10 +7621,9 @@ _Get the role code of the Payee trade party._
 #### Signature
 
 ```php
-public function getDocumentPayeeRoleCode(?string $newRoleCode): static
+public function getDocumentPayeeRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7859,10 +7682,9 @@ _Get the ID of the Payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeId(?string $newId): static
+public function getDocumentPayeeId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7921,10 +7743,9 @@ _Get the Global ID of the Payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentPayeeGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -7984,13 +7805,9 @@ _Get the Tax Registration of the Payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentPayeeTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8051,17 +7868,16 @@ _Get the address of the Payee party_
 
 ```php
 public function getDocumentPayeeAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8126,10 +7942,13 @@ _Get the legal information of the Payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentPayeeLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8191,15 +8010,14 @@ _Get the contact information of the Payee party_
 
 ```php
 public function getDocumentPayeeContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8262,10 +8080,9 @@ _Get communication information of the Payee party_
 #### Signature
 
 ```php
-public function getDocumentPayeeCommunication(?string $newType, ?string $newUri): static
+public function getDocumentPayeeCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8287,10 +8104,9 @@ _Get the name of the Payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerName(?string $newName): static
+public function getDocumentPayerName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8311,10 +8127,9 @@ _Get the description of the payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerDescription(?string $newDescription): static
+public function getDocumentPayerDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8335,10 +8150,9 @@ _Get the role code of the Payer trade party._
 #### Signature
 
 ```php
-public function getDocumentPayerRoleCode(?string $newRoleCode): static
+public function getDocumentPayerRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8397,10 +8211,9 @@ _Get the ID of the Payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerId(?string $newId): static
+public function getDocumentPayerId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8459,10 +8272,9 @@ _Get the Global ID of the Payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentPayerGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8522,13 +8334,9 @@ _Get the Tax Registration of the Payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentPayerTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8589,17 +8397,16 @@ _Get the address of the Payer party_
 
 ```php
 public function getDocumentPayerAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8664,10 +8471,13 @@ _Get the legal information of the Payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerLegalOrganisation(?string $newType, ?string $newId, ?string $newName): static
+public function getDocumentPayerLegalOrganisation(
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
+): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8729,15 +8539,14 @@ _Get the contact information of the Payer party_
 
 ```php
 public function getDocumentPayerContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8800,10 +8609,9 @@ _Get communication information of the Payer party_
 #### Signature
 
 ```php
-public function getDocumentPayerCommunication(?string $newType, ?string $newUri): static
+public function getDocumentPayerCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8864,22 +8672,21 @@ _Get Payment mean_
 
 ```php
 public function getDocumentPaymentMean(
-  ?string $newTypeCode,
-  ?string $newName,
-  ?string $newFinancialCardId,
-  ?string $newFinancialCardHolder,
-  ?string $newBuyerIban,
-  ?string $newPayeeIban,
-  ?string $newPayeeAccountName,
-  ?string $newPayeeProprietaryId,
-  ?string $newPayeeBic,
-  ?string $newPaymentReference,
-  ?string $newMandate,
-  ?string $newBuyerAccountName = null,
+    ?string &$newTypeCode,
+    ?string &$newName,
+    ?string &$newFinancialCardId,
+    ?string &$newFinancialCardHolder,
+    ?string &$newBuyerIban,
+    ?string &$newPayeeIban,
+    ?string &$newPayeeAccountName,
+    ?string &$newPayeeProprietaryId,
+    ?string &$newPayeeBic,
+    ?string &$newPaymentReference,
+    ?string &$newMandate,
+    ?string &$newBuyerAccountName = null
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -8949,10 +8756,9 @@ _Get Unique bank details of the payee or the seller_
 #### Signature
 
 ```php
-public function getDocumentPaymentCreditorReferenceID(?string $newId): static
+public function getDocumentPaymentCreditorReferenceID(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9011,10 +8817,9 @@ _Get a link to the invoice issued by the seller_
 #### Signature
 
 ```php
-public function getDocumentPaymentReference(?string $newId): static
+public function getDocumentPaymentReference(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9074,13 +8879,12 @@ _Get payment term_
 
 ```php
 public function getDocumentPaymentTerm(
-  ?string $newDescription,
-  ?DateTimeInterface $newDueDate,
-  ?string $newMandate,
+    ?string &$newDescription,
+    ?\DateTimeInterface &$newDueDate,
+    ?string &$newMandate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9142,16 +8946,15 @@ _Get payment discount terms in latest resolved payment terms_
 
 ```php
 public function getDocumentPaymentDiscountTermsInLastPaymentTerm(
-  ?float $newBaseAmount,
-  ?float $newDiscountAmount,
-  ?float $newDiscountPercent,
-  ?DateTimeInterface $newBaseDate,
-  ?float $newBasePeriod,
-  ?string $newBasePeriodUnit,
+    ?float &$newBaseAmount,
+    ?float &$newDiscountAmount,
+    ?float &$newDiscountPercent,
+    ?\DateTimeInterface &$newBaseDate,
+    ?float &$newBasePeriod,
+    ?string &$newBasePeriodUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9216,16 +9019,15 @@ _Get payment penalty terms in latest resolved payment terms_
 
 ```php
 public function getDocumentPaymentPenaltyTermsInLastPaymentTerm(
-  ?float $newBaseAmount,
-  ?float $newPenaltyAmount,
-  ?float $newPenaltyPercent,
-  ?DateTimeInterface $newBaseDate,
-  ?float $newBasePeriod,
-  ?string $newBasePeriodUnit,
+    ?float &$newBaseAmount,
+    ?float &$newPenaltyAmount,
+    ?float &$newPenaltyPercent,
+    ?\DateTimeInterface &$newBaseDate,
+    ?float &$newBasePeriod,
+    ?string &$newBasePeriodUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9290,19 +9092,18 @@ _Get Document Tax Breakdown_
 
 ```php
 public function getDocumentTax(
-  ?string $newTaxCategory,
-  ?string $newTaxType,
-  ?float $newBasisAmount,
-  ?float $newTaxAmount,
-  ?float $newTaxPercent,
-  ?string $newExemptionReason,
-  ?string $newExemptionReasonCode,
-  ?DateTimeInterface $newTaxDueDate,
-  ?string $newTaxDueCode,
+    ?string &$newTaxCategory,
+    ?string &$newTaxType,
+    ?float &$newBasisAmount,
+    ?float &$newTaxAmount,
+    ?float &$newTaxPercent,
+    ?string &$newExemptionReason,
+    ?string &$newExemptionReasonCode,
+    ?\DateTimeInterface &$newTaxDueDate,
+    ?string &$newTaxDueCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9370,19 +9171,18 @@ _Get Document Allowance/Charge_
 
 ```php
 public function getDocumentAllowanceCharge(
-  ?bool $newChargeIndicator,
-  ?float $newAllowanceChargeAmount,
-  ?float $newAllowanceChargeBaseAmount,
-  ?string $newTaxCategory,
-  ?string $newTaxType,
-  ?float $newTaxPercent,
-  ?string $newAllowanceChargeReason,
-  ?string $newAllowanceChargeReasonCode,
-  ?float $newAllowanceChargePercent,
+    ?bool &$newChargeIndicator,
+    ?float &$newAllowanceChargeAmount,
+    ?float &$newAllowanceChargeBaseAmount,
+    ?string &$newTaxCategory,
+    ?string &$newTaxType,
+    ?float &$newTaxPercent,
+    ?string &$newAllowanceChargeReason,
+    ?string &$newAllowanceChargeReasonCode,
+    ?float &$newAllowanceChargePercent
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9450,15 +9250,14 @@ _Get Document Logistic Service Charge_
 
 ```php
 public function getDocumentLogisticServiceCharge(
-  ?float $newChargeAmount,
-  ?string $newDescription,
-  ?string $newTaxCategory,
-  ?string $newTaxType,
-  ?float $newTaxPercent,
+    ?float &$newChargeAmount,
+    ?string &$newDescription,
+    ?string &$newTaxCategory,
+    ?string &$newTaxType,
+    ?float &$newTaxPercent
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9484,20 +9283,19 @@ _Get the document summation_
 
 ```php
 public function getDocumentSummation(
-  ?float $newNetAmount,
-  ?float $newChargeTotalAmount,
-  ?float $newDiscountTotalAmount,
-  ?float $newTaxBasisAmount,
-  ?float $newTaxTotalAmount,
-  ?float $newTaxTotalAmount2,
-  ?float $newGrossAmount,
-  ?float $newDueAmount,
-  ?float $newPrepaidAmount,
-  ?float $newRoungingAmount,
+    ?float &$newNetAmount,
+    ?float &$newChargeTotalAmount,
+    ?float &$newDiscountTotalAmount,
+    ?float &$newTaxBasisAmount,
+    ?float &$newTaxTotalAmount,
+    ?float &$newTaxTotalAmount2,
+    ?float &$newGrossAmount,
+    ?float &$newDueAmount,
+    ?float &$newPrepaidAmount,
+    ?float &$newRoungingAmount
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9565,13 +9363,9 @@ _Get the current specified advance payment_
 #### Signature
 
 ```php
-public function getDocumentSpecifiedAdvancePayment(
-  ?float $newPaidAmount,
-  ?DateTimeInterface $newFormattedReceivedDateTime,
-): static
+public function getDocumentSpecifiedAdvancePayment(?float &$newPaidAmount, ?\DateTimeInterface &$newFormattedReceivedDateTime): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9632,16 +9426,15 @@ _Get tax information from the current specified advance payment_
 
 ```php
 public function getDocumentSpecifiedAdvancePaymentIncludedTradeTax(
-  ?string $newTaxCategory,
-  ?string $newTaxType,
-  ?float $newTaxAmount,
-  ?float $newTaxPercent,
-  ?string $newExemptionReason,
-  ?string $newExemptionReasonCode,
+    ?string &$newTaxCategory,
+    ?string &$newTaxType,
+    ?float &$newTaxAmount,
+    ?float &$newTaxPercent,
+    ?string &$newExemptionReason,
+    ?string &$newExemptionReasonCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9668,13 +9461,12 @@ _Get the invoice reference from the current specified advance payment_
 
 ```php
 public function getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument(
-  ?string $newReferenceNumber,
-  ?DateTimeInterface $newReferenceDate,
-  ?string $newTypeCode,
+    ?string &$newReferenceNumber,
+    ?\DateTimeInterface &$newReferenceDate,
+    ?string &$newTypeCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9736,14 +9528,13 @@ _Get position general information_
 
 ```php
 public function getDocumentPosition(
-  ?string $newPositionId,
-  ?string $newParentPositionId,
-  ?string $newLineStatusCode,
-  ?string $newLineStatusReasonCode,
+    ?string &$newPositionId,
+    ?string &$newParentPositionId,
+    ?string &$newLineStatusCode,
+    ?string &$newLineStatusReasonCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9806,13 +9597,12 @@ _Get text information from latest position_
 
 ```php
 public function getDocumentPositionNote(
-  ?string $newContent,
-  ?string $newContentCode,
-  ?string $newSubjectCode,
+    ?string &$newContent,
+    ?string &$newContentCode,
+    ?string &$newSubjectCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9836,23 +9626,22 @@ _Get product details from latest position_
 
 ```php
 public function getDocumentPositionProductDetails(
-  ?string $newProductId,
-  ?string $newProductName,
-  ?string $newProductDescription,
-  ?string $newProductSellerId,
-  ?string $newProductBuyerId,
-  ?string $newProductGlobalId,
-  ?string $newProductGlobalIdType,
-  ?string $newProductIndustryId,
-  ?string $newProductModelId,
-  ?string $newProductBatchId,
-  ?string $newProductBrandName,
-  ?string $newProductModelName,
-  ?string $newProductOriginTradeCountry,
+    ?string &$newProductId,
+    ?string &$newProductName,
+    ?string &$newProductDescription,
+    ?string &$newProductSellerId,
+    ?string &$newProductBuyerId,
+    ?string &$newProductGlobalId,
+    ?string &$newProductGlobalIdType,
+    ?string &$newProductIndustryId,
+    ?string &$newProductModelId,
+    ?string &$newProductBatchId,
+    ?string &$newProductBrandName,
+    ?string &$newProductModelName,
+    ?string &$newProductOriginTradeCountry
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9924,15 +9713,14 @@ _Get product characteristics from latest position_
 
 ```php
 public function getDocumentPositionProductCharacteristic(
-  ?string $newProductCharacteristicDescription,
-  ?string $newProductCharacteristicValue,
-  ?string $newProductCharacteristicType,
-  ?float $newProductCharacteristicMeasureValue,
-  ?string $newProductCharacteristicMeasureUnit,
+    ?string &$newProductCharacteristicDescription,
+    ?string &$newProductCharacteristicValue,
+    ?string &$newProductCharacteristicType,
+    ?float &$newProductCharacteristicMeasureValue,
+    ?string &$newProductCharacteristicMeasureUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -9996,14 +9784,13 @@ _Get product classification from latest position_
 
 ```php
 public function getDocumentPositionProductClassification(
-  ?string $newProductClassificationCode,
-  ?string $newProductClassificationListId,
-  ?string $newProductClassificationListVersionId,
-  ?string $newProductClassificationCodeClassname,
+    ?string &$newProductClassificationCode,
+    ?string &$newProductClassificationListId,
+    ?string &$newProductClassificationListVersionId,
+    ?string &$newProductClassificationCodeClassname
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10066,20 +9853,19 @@ _Get referenced product from latest position_
 
 ```php
 public function getDocumentPositionReferencedProduct(
-  ?string $newProductId,
-  ?string $newProductName,
-  ?string $newProductDescription,
-  ?string $newProductSellerId,
-  ?string $newProductBuyerId,
-  ?string $newProductGlobalId,
-  ?string $newProductGlobalIdType,
-  ?string $newProductIndustryId,
-  ?float $newProductUnitQuantity,
-  ?string $newProductUnitQuantityUnit,
+    ?string &$newProductId,
+    ?string &$newProductName,
+    ?string &$newProductDescription,
+    ?string &$newProductSellerId,
+    ?string &$newProductBuyerId,
+    ?string &$newProductGlobalId,
+    ?string &$newProductGlobalIdType,
+    ?string &$newProductIndustryId,
+    ?float &$newProductUnitQuantity,
+    ?string &$newProductUnitQuantityUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10148,13 +9934,12 @@ _Get the associated seller's order confirmation (line reference) from latest pos
 
 ```php
 public function getDocumentPositionSellerOrderReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10216,13 +10001,12 @@ _Get the associated buyer's order confirmation (line reference)._
 
 ```php
 public function getDocumentPositionBuyerOrderReference(
-  ?string $newReferenceNumber = null,
-  ?string $newReferenceLineNumber = null,
-  ?DateTimeInterface $newReferenceDate = null,
+    ?string &$newReferenceNumber = null,
+    ?string &$newReferenceLineNumber = null,
+    ?\DateTimeInterface &$newReferenceDate = null
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10284,13 +10068,12 @@ _Get the associated quotation (line reference)._
 
 ```php
 public function getDocumentPositionQuotationReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10352,13 +10135,12 @@ _Get the associated contract (line reference) from latest position_
 
 ```php
 public function getDocumentPositionContractReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10420,17 +10202,16 @@ _Get an additional associated document (line reference) from latest position_
 
 ```php
 public function getDocumentPositionAdditionalReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
-  ?string $newTypeCode,
-  ?string $newReferenceTypeCode,
-  ?string $newDescription,
-  ?horstoeko\invoicesuite\utils\InvoiceSuiteAttachment $newInvoiceSuiteAttachment,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate,
+    ?string &$newTypeCode,
+    ?string &$newReferenceTypeCode,
+    ?string &$newDescription,
+    ?\horstoeko\invoicesuite\utils\InvoiceSuiteAttachment &$newInvoiceSuiteAttachment
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10496,13 +10277,12 @@ _Get an additional ultimate customer order reference (line reference) from lates
 
 ```php
 public function getDocumentPositionUltimateCustomerOrderReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10564,13 +10344,12 @@ _Get an additional despatch advice reference (line reference) from latest positi
 
 ```php
 public function getDocumentPositionDespatchAdviceReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10632,13 +10411,12 @@ _Get an additional receiving advice reference (line reference) from latest posit
 
 ```php
 public function getDocumentPositionReceivingAdviceReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10700,13 +10478,12 @@ _Get an additional delivery note reference (line reference) from latest position
 
 ```php
 public function getDocumentPositionDeliveryNoteReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10768,14 +10545,13 @@ _Get an additional invoice document (reference to preceding invoice) (line refer
 
 ```php
 public function getDocumentPositionInvoiceReference(
-  ?string $newReferenceNumber,
-  ?string $newReferenceLineNumber,
-  ?DateTimeInterface $newReferenceDate,
-  ?string $newTypeCode,
+    ?string &$newReferenceNumber,
+    ?string &$newReferenceLineNumber,
+    ?\DateTimeInterface &$newReferenceDate,
+    ?string &$newTypeCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10838,13 +10614,12 @@ _Get an additional object reference_
 
 ```php
 public function getDocumentPositionAdditionalObjectReference(
-  ?string $newReferenceNumber = null,
-  ?string $newTypeCode = null,
-  ?string $newReferenceTypeCode = null,
+    ?string &$newReferenceNumber = null,
+    ?string &$newTypeCode = null,
+    ?string &$newReferenceTypeCode = null
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10887,13 +10662,12 @@ _Get the position's gross price from latest position_
 
 ```php
 public function getDocumentPositionGrossPrice(
-  ?float $newGrossPrice,
-  ?float $newGrossPriceBasisQuantity,
-  ?string $newGrossPriceBasisQuantityUnit,
+    ?float &$newGrossPrice,
+    ?float &$newGrossPriceBasisQuantity,
+    ?string &$newGrossPriceBasisQuantityUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -10955,16 +10729,15 @@ _Get discount or charge from the gross price from latest position_
 
 ```php
 public function getDocumentPositionGrossPriceAllowanceCharge(
-  ?float $newGrossPriceAllowanceChargeAmount,
-  ?bool $newIsCharge,
-  ?float $newGrossPriceAllowanceChargePercent,
-  ?float $newGrossPriceAllowanceChargeBasisAmount,
-  ?string $newGrossPriceAllowanceChargeReason,
-  ?string $newGrossPriceAllowanceChargeReasonCode,
+    ?float &$newGrossPriceAllowanceChargeAmount,
+    ?bool &$newIsCharge,
+    ?float &$newGrossPriceAllowanceChargePercent,
+    ?float &$newGrossPriceAllowanceChargeBasisAmount,
+    ?string &$newGrossPriceAllowanceChargeReason,
+    ?string &$newGrossPriceAllowanceChargeReasonCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11010,13 +10783,12 @@ _Get the position's net price from latest position_
 
 ```php
 public function getDocumentPositionNetPrice(
-  ?float $newNetPrice,
-  ?float $newNetPriceBasisQuantity,
-  ?string $newNetPriceBasisQuantityUnit,
+    ?float &$newNetPrice,
+    ?float &$newNetPriceBasisQuantity,
+    ?string &$newNetPriceBasisQuantityUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11040,16 +10812,15 @@ _Get the position's net price included tax from latest position_
 
 ```php
 public function getDocumentPositionNetPriceTax(
-  ?string $newTaxCategory,
-  ?string $newTaxType,
-  ?float $newTaxAmount,
-  ?float $newTaxPercent,
-  ?string $newExemptionReason,
-  ?string $newExemptionReasonCode,
+    ?string &$newTaxCategory,
+    ?string &$newTaxType,
+    ?float &$newTaxAmount,
+    ?float &$newTaxPercent,
+    ?string &$newExemptionReason,
+    ?string &$newExemptionReasonCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11076,18 +10847,17 @@ _Get the position's quantities from latest position_
 
 ```php
 public function getDocumentPositionQuantities(
-  ?float $newQuantity,
-  ?string $newQuantityUnit,
-  ?float $newChargeFreeQuantity,
-  ?string $newChargeFreeQuantityUnit,
-  ?float $newPackageQuantity,
-  ?string $newPackageQuantityUnit,
-  ?float $newPerPackageUnitQuantity,
-  ?string $newPerPackageUnitQuantityUnit,
+    ?float &$newQuantity,
+    ?string &$newQuantityUnit,
+    ?float &$newChargeFreeQuantity,
+    ?string &$newChargeFreeQuantityUnit,
+    ?float &$newPackageQuantity,
+    ?string &$newPackageQuantityUnit,
+    ?float &$newPerPackageUnitQuantity,
+    ?string &$newPerPackageUnitQuantityUnit
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11115,10 +10885,9 @@ _Get the name of the Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionShipToName(?string $newName): static
+public function getDocumentPositionShipToName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11139,10 +10908,9 @@ _Get the description of the position-level ship-to party_
 #### Signature
 
 ```php
-public function getDocumentPositionShipToDescription(?string $newDescription): static
+public function getDocumentPositionShipToDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11163,10 +10931,9 @@ _Get the role code of the PositionShipTo trade party._
 #### Signature
 
 ```php
-public function getDocumentPositionShipToRoleCode(?string $newRoleCode): static
+public function getDocumentPositionShipToRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11225,10 +10992,9 @@ _Get the ID of the Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentPositionShipToId(?string $newId): static
+public function getDocumentPositionShipToId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11287,10 +11053,9 @@ _Get the Global ID of the Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionShipToGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentPositionShipToGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11350,13 +11115,9 @@ _Get the Tax Registration of the Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionShipToTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentPositionShipToTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11417,17 +11178,16 @@ _Get the address of the Ship-To party from latest position_
 
 ```php
 public function getDocumentPositionShipToAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11493,13 +11253,12 @@ _Get the legal information of the Ship-To party from latest position_
 
 ```php
 public function getDocumentPositionShipToLegalOrganisation(
-  ?string $newType,
-  ?string $newId,
-  ?string $newName,
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11561,15 +11320,14 @@ _Get the contact information of the Ship-To party from latest position_
 
 ```php
 public function getDocumentPositionShipToContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11632,10 +11390,9 @@ _Get the communication information of the Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionShipToCommunication(?string $newType, ?string $newUri): static
+public function getDocumentPositionShipToCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11657,10 +11414,9 @@ _Get the name of the ultimate Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToName(?string $newName): static
+public function getDocumentPositionUltimateShipToName(?string &$newName): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11681,10 +11437,9 @@ _Get the description of the position-level ultimate ship-to party_
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToDescription(?string $newDescription): static
+public function getDocumentPositionUltimateShipToDescription(?string &$newDescription): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11705,10 +11460,9 @@ _Get the role code of the PositionUltimateShipTo trade party._
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToRoleCode(?string $newRoleCode): static
+public function getDocumentPositionUltimateShipToRoleCode(?string &$newRoleCode): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11767,10 +11521,9 @@ _Get the ID of the ultimate Ship-To party_
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToId(?string $newId): static
+public function getDocumentPositionUltimateShipToId(?string &$newId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11829,10 +11582,9 @@ _Get the Global ID of the ultimate Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+public function getDocumentPositionUltimateShipToGlobalId(?string &$newGlobalId, ?string &$newGlobalIdType): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11892,13 +11644,9 @@ _Get the Tax Registration of the ultimate Ship-To party from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToTaxRegistration(
-  ?string $newTaxRegistrationType,
-  ?string $newTaxRegistrationId,
-): static
+public function getDocumentPositionUltimateShipToTaxRegistration(?string &$newTaxRegistrationType, ?string &$newTaxRegistrationId): static
 {
 }
-
 ```
 #### Parameters
 
@@ -11959,17 +11707,16 @@ _Get the address of the ultimate Ship-To party from latest position_
 
 ```php
 public function getDocumentPositionUltimateShipToAddress(
-  ?string $newAddressLine1,
-  ?string $newAddressLine2,
-  ?string $newAddressLine3,
-  ?string $newPostcode,
-  ?string $newCity,
-  ?string $newCountryId,
-  ?string $newSubDivision,
+    ?string &$newAddressLine1,
+    ?string &$newAddressLine2,
+    ?string &$newAddressLine3,
+    ?string &$newPostcode,
+    ?string &$newCity,
+    ?string &$newCountryId,
+    ?string &$newSubDivision
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12035,13 +11782,12 @@ _Get the legal information of the ultimate Ship-To party from latest position_
 
 ```php
 public function getDocumentPositionUltimateShipToLegalOrganisation(
-  ?string $newType,
-  ?string $newId,
-  ?string $newName,
+    ?string &$newType,
+    ?string &$newId,
+    ?string &$newName
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12103,15 +11849,14 @@ _Get the contact information of the ultimate Ship-To party from latest position_
 
 ```php
 public function getDocumentPositionUltimateShipToContact(
-  ?string $newPersonName,
-  ?string $newDepartmentName,
-  ?string $newPhoneNumber,
-  ?string $newFaxNumber,
-  ?string $newEmailAddress,
+    ?string &$newPersonName,
+    ?string &$newDepartmentName,
+    ?string &$newPhoneNumber,
+    ?string &$newFaxNumber,
+    ?string &$newEmailAddress
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12174,10 +11919,9 @@ _Get the communication information of the ultimate Ship-To party from latest pos
 #### Signature
 
 ```php
-public function getDocumentPositionUltimateShipToCommunication(?string $newType, ?string $newUri): static
+public function getDocumentPositionUltimateShipToCommunication(?string &$newType, ?string &$newUri): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12199,10 +11943,9 @@ _Get the date of the delivery from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionSupplyChainEvent(?DateTimeInterface $newDate): static
+public function getDocumentPositionSupplyChainEvent(?\DateTimeInterface &$newDate): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12262,13 +12005,12 @@ _Get the start and/or end date of the billing period from latest position_
 
 ```php
 public function getDocumentPositionBillingPeriod(
-  ?DateTimeInterface $newStartDate,
-  ?DateTimeInterface $newEndDate,
-  ?string $newDescription,
+    ?\DateTimeInterface &$newStartDate,
+    ?\DateTimeInterface &$newEndDate,
+    ?string &$newDescription
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12330,16 +12072,15 @@ _Get the position's tax information from latest position_
 
 ```php
 public function getDocumentPositionTax(
-  ?string $newTaxCategory,
-  ?string $newTaxType,
-  ?float $newTaxAmount,
-  ?float $newTaxPercent,
-  ?string $newExemptionReason,
-  ?string $newExemptionReasonCode,
+    ?string &$newTaxCategory,
+    ?string &$newTaxType,
+    ?float &$newTaxAmount,
+    ?float &$newTaxPercent,
+    ?string &$newExemptionReason,
+    ?string &$newExemptionReasonCode
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12404,16 +12145,15 @@ _Get Document position Allowance/Charge from latest position_
 
 ```php
 public function getDocumentPositionAllowanceCharge(
-  ?bool $newChargeIndicator,
-  ?float $newAllowanceChargeAmount,
-  ?float $newAllowanceChargeBaseAmount,
-  ?string $newAllowanceChargeReason,
-  ?string $newAllowanceChargeReasonCode,
-  ?float $newAllowanceChargePercent,
+    ?bool &$newChargeIndicator,
+    ?float &$newAllowanceChargeAmount,
+    ?float &$newAllowanceChargeBaseAmount,
+    ?string &$newAllowanceChargeReason,
+    ?string &$newAllowanceChargeReasonCode,
+    ?float &$newAllowanceChargePercent
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12459,15 +12199,14 @@ _Get the document position summation from latest position_
 
 ```php
 public function getDocumentPositionSummation(
-  ?float $newNetAmount,
-  ?float $newChargeTotalAmount,
-  ?float $newDiscountTotalAmount,
-  ?float $newTaxTotalAmount,
-  ?float $newGrossAmount,
+    ?float &$newNetAmount,
+    ?float &$newChargeTotalAmount,
+    ?float &$newDiscountTotalAmount,
+    ?float &$newTaxTotalAmount,
+    ?float &$newGrossAmount
 ): static
 {
 }
-
 ```
 #### Parameters
 
@@ -12530,10 +12269,9 @@ _Get a position's posting reference from latest position_
 #### Signature
 
 ```php
-public function getDocumentPositionPostingReference(?string $newType, ?string $newAccountId): static
+public function getDocumentPositionPostingReference(?string &$newType, ?string &$newAccountId): static
 {
 }
-
 ```
 #### Parameters
 

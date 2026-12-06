@@ -3,13 +3,54 @@
 
 - [Overview](#overview)
 - [Validation concepts](#validation-concepts)
+  - [Factory methods](#factory-methods)
+  - [Validation does not return a boolean directly](#validation-does-not-return-a-boolean-directly)
+  - [Validators work on XML content, not on PDF containers](#validators-work-on-xml-content-not-on-pdf-containers)
 - [XSD validation](#xsd-validation)
+  - [What XSD validation is good for](#what-xsd-validation-is-good-for)
+  - [Provider-aware XSD resolution](#provider-aware-xsd-resolution)
+  - [Providers with XSD support in the current codebase](#providers-with-xsd-support-in-the-current-codebase)
+  - [Overriding the XSD file manually](#overriding-the-xsd-file-manually)
+  - [Limits of XSD validation](#limits-of-xsd-validation)
 - [KoSIT validation](#kosit-validation)
+  - [What KoSIT validation is good for](#what-kosit-validation-is-good-for)
+  - [Default local validation setup](#default-local-validation-setup)
+  - [Local mode requirements](#local-mode-requirements)
+  - [Local mode workflow](#local-mode-workflow)
+  - [Remote mode](#remote-mode)
+  - [Customizing the KoSIT setup](#customizing-the-kosit-setup)
+    - [Change the base directory](#change-the-base-directory)
+    - [Change download URLs](#change-download-urls)
+    - [Change archive and internal filenames](#change-archive-and-internal-filenames)
+    - [Keep downloaded and unpacked files for troubleshooting](#keep-downloaded-and-unpacked-files-for-troubleshooting)
 - [Docuflair validation](#docuflair-validation)
+  - [Requirements](#requirements)
+  - [Configure and run the validator](#configure-and-run-the-validator)
+  - [Result mapping](#result-mapping)
 - [Composite validation](#composite-validation)
 - [Working with validation results](#working-with-validation-results)
+  - [Message severities and their meaning](#message-severities-and-their-meaning)
+  - [Checking the result](#checking-the-result)
+  - [Iterating over all messages](#iterating-over-all-messages)
+  - [Reading severity-specific messages only](#reading-severity-specific-messages-only)
+  - [Validation finding metadata](#validation-finding-metadata)
+  - [Typical result behavior](#typical-result-behavior)
 - [Practical examples](#practical-examples)
+  - [Example 1: validate an existing XML file with XSD](#example-1-validate-an-existing-xml-file-with-xsd)
+  - [Example 2: validate generated XML directly from a builder](#example-2-validate-generated-xml-directly-from-a-builder)
+  - [Example 3: validate already-read XML from a reader](#example-3-validate-already-read-xml-from-a-reader)
+  - [Example 4: run KoSIT validation locally](#example-4-run-kosit-validation-locally)
+  - [Example 5: run KoSIT validation against a remote validator host](#example-5-run-kosit-validation-against-a-remote-validator-host)
+  - [Example 6: validate an XML invoice with Docuflair](#example-6-validate-an-xml-invoice-with-docuflair)
+  - [Example 7: validate an XML invoice extracted from a PDF invoice](#example-7-validate-an-xml-invoice-extracted-from-a-pdf-invoice)
 - [Recommendations](#recommendations)
+  - [Use XSD validation as the first validation step](#use-xsd-validation-as-the-first-validation-step)
+  - [Use KoSIT validation for XRechnung scenarios](#use-kosit-validation-for-xrechnung-scenarios)
+  - [Use Docuflair validation only when external validation is intended](#use-docuflair-validation-only-when-external-validation-is-intended)
+  - [Inspect the message bag, not just a single success flag](#inspect-the-message-bag-not-just-a-single-success-flag)
+  - [Treat internal errors as an inconclusive validation run](#treat-internal-errors-as-an-inconclusive-validation-run)
+  - [Keep cleanup disabled during setup and debugging](#keep-cleanup-disabled-during-setup-and-debugging)
+  - [Remember that validator support depends on the input and configuration](#remember-that-validator-support-depends-on-the-input-and-configuration)
 - [Related documentation](#related-documentation)
 
 # Overview
@@ -219,6 +260,10 @@ That currently includes:
 - `xrechnungublcreditnote`
 - `peppol30invoice`
 - `peppol30creditnote`
+- `peppol30ciusnlinvoice`
+- `peppol30ciusnlcreditnote`
+- `peppol30ciusatinvoice`
+- `peppol30ciusatcreditnote`
 - `peppol30selfbillinginvoice`
 - `peppol30selfbillingcreditnote`
 - `pinteuinvoice`

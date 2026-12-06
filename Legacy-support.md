@@ -408,7 +408,7 @@ horstoeko\zugferd\exception\ZugferdUnsupportedMimetype;
 
 Existing application code that catches one of these classes must be updated. The new exceptions live in:
 
-```php
+```text
 horstoeko\invoicesuite\exceptions
 ```
 

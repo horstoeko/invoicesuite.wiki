@@ -20,6 +20,8 @@ The library currently contains providers for these format families:
 - **Peppol BIS Billing 3.0** in UBL syntax
 - **Peppol BIS Self-Billing 3.0** in UBL syntax
 - **Peppol PINT-EU Billing** in UBL syntax
+- **Dutch NLCIUS / SI-UBL 2.0** in UBL 2.1 syntax
+- **Austrian CIUS-AT-GOV** in UBL 2.1 syntax
 - **CTC-FR EXTENDED (AFNOR XP Z12-012)** in CII and UBL syntax
 - **FatturaPA** as a bundled provider
 

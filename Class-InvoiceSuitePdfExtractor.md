@@ -141,10 +141,9 @@ _Get an attachment by index_
 #### Signature
 
 ```php
-public function offsetGet(mixed $offset): ?\InvoiceSuitePdfExtractorAttachment
+public function offsetGet(mixed $offset): ?\horstoeko\invoicesuite\pdfs\extractor\InvoiceSuitePdfExtractorAttachment
 {
 }
-
 ```
 #### Parameters
 

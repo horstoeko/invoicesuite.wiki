@@ -21,6 +21,7 @@
 
 - [Architecture](https://github.com/horstoeko/invoicesuite/wiki/Architecture)
 - [Class and method overview](https://github.com/horstoeko/invoicesuite/wiki/Class-and-method-overview)
+- [Built-in provider constants](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteBuiltInProviders)
 - [BT rules](https://github.com/horstoeko/invoicesuite/wiki/BT-rule-overview)
 - [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands)
 

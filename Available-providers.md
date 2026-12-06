@@ -10,6 +10,8 @@
   - [Peppol BIS Self-Billing 3.0 providers](#peppol-bis-self-billing-30-providers)
   - [Peppol PINT-EU Billing providers](#peppol-pint-eu-billing-providers)
   - [CTC-FR UBL providers](#ctc-fr-ubl-providers)
+  - [Dutch NLCIUS / SI-UBL 2.0 providers](#dutch-nlcius--si-ubl-20-providers)
+  - [Austrian CIUS-AT-GOV providers](#austrian-cius-at-gov-providers)
   - [FatturaPA provider](#fatturapa-provider)
 - [Capability overview](#capability-overview)
 - [Choosing the right provider](#choosing-the-right-provider)
@@ -66,6 +68,8 @@ The bundled providers are grouped into these families:
 - Peppol BIS Billing 3.0
 - Peppol BIS Self-Billing 3.0
 - Peppol PINT-EU Billing
+- Dutch NLCIUS / SI-UBL 2.0
+- Austrian CIUS-AT-GOV
 - CTC-FR EXTENDED
 - FatturaPA
 
@@ -172,6 +176,20 @@ $builder->setContextParameterProfileID('B1');
 
 The same call applies to `ctcfrublcreditnote`. Replace `B1` with the billing framework code required for the concrete document.
 
+## Dutch NLCIUS / SI-UBL 2.0 providers
+
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_NL_GOV_INVOICE` | `peppol30ciusnlinvoice` | UBL 2.1 | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_NL_GOV_CREDIT_NOTE` | `peppol30ciusnlcreditnote` | UBL 2.1 | Credit note | `1.0.0` | no | yes |
+
+## Austrian CIUS-AT-GOV providers
+
+| Constant | Provider unique ID | Syntax | Document type | Version | PDF | XSD |
+|:--|:--|:--|:--|:--|:--:|:--:|
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_AT_GOV_INVOICE` | `peppol30ciusatinvoice` | UBL 2.1 | Invoice | `1.0.0` | no | yes |
+| `InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_AT_GOV_CREDIT_NOTE` | `peppol30ciusatcreditnote` | UBL 2.1 | Credit note | `1.0.0` | no | yes |
+
 ## FatturaPA provider
 
 The bundled FatturaPA provider is represented by this unique ID:
@@ -205,6 +223,10 @@ Use this table when you need to choose a provider by capability rather than by f
 | `pinteucreditnote` | Peppol PINT-EU Billing | UBL | Credit note | yes | no | yes | XSD, plus process-specific Peppol validation outside this provider table when required |
 | `ctcfrublinvoice` | CTC-FR EXTENDED | UBL | Invoice | yes | no | yes | UBL XSD; additional CTC-FR business-rule checks are separate |
 | `ctcfrublcreditnote` | CTC-FR EXTENDED | UBL | Credit note | yes | no | yes | UBL XSD; additional CTC-FR business-rule checks are separate |
+| `peppol30ciusnlinvoice` | Dutch NLCIUS / SI-UBL 2.0 | UBL | Invoice | yes | no | yes | UBL XSD |
+| `peppol30ciusnlcreditnote` | Dutch NLCIUS / SI-UBL 2.0 | UBL | Credit note | yes | no | yes | UBL XSD |
+| `peppol30ciusatinvoice` | Austrian CIUS-AT-GOV | UBL | Invoice | yes | no | yes | UBL XSD |
+| `peppol30ciusatcreditnote` | Austrian CIUS-AT-GOV | UBL | Credit note | yes | no | yes | UBL XSD |
 | `fatturapa` | FatturaPA | FatturaPA XML | Invoice | yes | no | yes | XSD and target-platform checks |
 
 `Document create/read` means support through `InvoiceSuiteDocumentBuilder` and `InvoiceSuiteDocumentReader`. `PDF create/read` means hybrid-PDF support through `InvoiceSuitePdfDocumentBuilder` and `InvoiceSuitePdfDocumentReader`. A provider can still create or read structured invoice content even when it does not support PDF integration.
@@ -215,7 +237,7 @@ Keep the layers separate when reading this table: CII, UBL, and FatturaPA XML ar
 
 A good selection process is:
 
-1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol BIS Billing, Peppol BIS Self-Billing, Peppol PINT-EU Billing, CTC-FR EXTENDED, or FatturaPA.
+1. Identify the business format: Factur-X / ZUGFeRD, XRechnung, Peppol BIS Billing, Peppol BIS Self-Billing, Peppol PINT-EU Billing, Dutch NLCIUS, Austrian CIUS-AT-GOV, CTC-FR EXTENDED, or FatturaPA.
 2. Identify the syntax family if the format has more than one technical representation, especially CII vs. UBL.
 3. Identify the document type, for example invoice vs. credit note.
 4. Select the matching provider unique ID or `InvoiceSuiteBuiltInProviders` constant.
@@ -224,13 +246,17 @@ Practical shortcuts:
 
 - choose `zffx...` for Factur-X / ZUGFeRD
 - choose `xrechnung...` for XRechnung
-- choose `peppol30...` for Peppol BIS Billing 3.0
+- choose `peppol30invoice` or `peppol30creditnote` for standard Peppol BIS Billing 3.0
+- choose `peppol30ciusnl...` for Dutch NLCIUS / SI-UBL 2.0
+- choose `peppol30ciusat...` for Austrian CIUS-AT-GOV
 - choose `peppol30selfbilling...` for Peppol BIS Self-Billing 3.0
 - choose `pinteu...` for Peppol PINT-EU Billing
 - choose `zffxextendedctcfr` for CTC-FR in CII syntax or `ctcfrubl...` for CTC-FR in UBL syntax
 - choose `fatturapa` for FatturaPA
 
 If you need a hybrid PDF invoice, also check whether the provider supports PDF integration. That is covered on the [Creating an electronic invoice PDF document](https://github.com/horstoeko/invoicesuite/wiki/Creating-an-electronic-invoice-pdf-document) page.
+
+Use the current constant names from [InvoiceSuiteBuiltInProviders](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuiteBuiltInProviders).
 
 # Related examples
 

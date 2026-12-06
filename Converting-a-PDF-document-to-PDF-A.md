@@ -6,6 +6,7 @@
 - [Converting PDF content](#converting-pdf-content)
 - [Configuring metadata](#configuring-metadata)
 - [Choosing a conformance level](#choosing-a-conformance-level)
+- [Transparency groups for imported pages](#transparency-groups-for-imported-pages)
 - [Static file conversion](#static-file-conversion)
 - [Legacy support](#legacy-support)
 - [Output and limitations](#output-and-limitations)
@@ -81,7 +82,9 @@ The converter provides these metadata methods:
 
 The setters return the same converter instance. Configure them before calling an output method.
 
-These values are written to the new document's PDF information dictionary and corresponding XMP metadata. The source PDF's title, author and creator are not copied automatically.
+The title and author are written to the PDF information dictionary and corresponding XMP metadata. `getCreatorTool()` returns the configured application string. During generation, the converter builds a creator value containing `InvoiceSuite PHP library v<installed version> by HorstOeko`. A non-empty application string is prepended with ` / `, for example `My ERP System / InvoiceSuite PHP library v<installed version> by HorstOeko`. The same generated creator value is used in the PDF information dictionary and XMP `CreatorTool`.
+
+The source PDF's title, author and creator are not copied automatically.
 
 # Choosing a conformance level
 
@@ -111,6 +114,17 @@ $pdfConverter->generatePdfDocumentAndSaveToFile(__DIR__ . '/document-pdfa-unicod
 
 The selected value controls `pdfaid:conformance` in the XMP metadata. The PDF/A part remains `3`. Selecting `ACCESSIBLE` or `UNICODE` does not perform an accessibility or Unicode audit of the source document and does not replace PDF/A validation.
 
+# Transparency groups for imported pages
+
+Imported pages use transparency groups by default. The fluent setter and getter are:
+
+```php
+$pdfConverter->setImportPagesAsTransparencyGroup(false);
+$usesTransparencyGroups = $pdfConverter->getImportPagesAsTransparencyGroup();
+```
+
+The default is `true`. This setting is passed to FPDI page import; it does not repair transparency in the source PDF or establish PDF/A conformance. Select it for the source documents you process and validate the resulting PDF independently.
+
 # Static file conversion
 
 For a single file-to-file operation, use `convertPdfFile()`:
@@ -125,7 +139,8 @@ InvoiceSuitePdfAConverter::convertPdfFile(
     'Supporting document',
     'Supplier Ltd.',
     'My ERP System',
-    InvoiceSuitePdfAConformanceLevel::BASIC
+    InvoiceSuitePdfAConformanceLevel::BASIC,
+    true
 );
 ```
 
@@ -139,14 +154,15 @@ The parameters are:
 | 4 | `$author` | `string` | Required |
 | 5 | `$creatorTool` | `string` | Optional; `''` |
 | 6 | `$pdfAConformanceLevel` | `InvoiceSuitePdfAConformanceLevel` | Optional; `InvoiceSuitePdfAConformanceLevel::BASIC` |
+| 7 | `$importPagesAsTransparencyGroup` | `bool` | Optional; `true` |
 
-The optional conformance parameter follows `$creatorTool`. Existing calls that omit it continue to use `BASIC`.
+The optional conformance parameter follows `$creatorTool`; the transparency-group flag follows the conformance parameter. Existing calls that omit these options use `BASIC` and `true`.
 
 `convertPdfFile()` writes the destination file and returns `void`.
 
 # Legacy support
 
-The compatibility layer provides `horstoeko\zugferd\ZugferdPdfAConverter`. It inherits the native converter's factory, metadata, conformance and output methods, including the static `convertPdfFile()` method.
+The compatibility layer provides `horstoeko\zugferd\ZugferdPdfAConverter`. It inherits the native converter's factory, metadata, conformance, transparency-group and output methods, including all seven parameters of the static `convertPdfFile()` method.
 
 ```php
 use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel;
@@ -159,6 +175,7 @@ $pdfConverter
     ->setAuthor('Supplier Ltd.')
     ->setCreatorTool('My ERP System')
     ->setPdfAConformanceLevel(InvoiceSuitePdfAConformanceLevel::BASIC)
+    ->setImportPagesAsTransparencyGroup(true)
     ->generatePdfDocumentAndSaveToFile(__DIR__ . '/document-pdfa-legacy.pdf');
 ```
 
@@ -218,6 +235,8 @@ verapdf --format text --flavour 3u document-pdfa-unicode.pdf
 Use `3a` for `ACCESSIBLE`. Inspect the validation report to determine whether the generated document satisfies the selected profile.
 
 The invoice XML validators described in [Validation](https://github.com/horstoeko/invoicesuite/wiki/Validation) validate structured invoice content. They do not establish PDF/A conformance of the PDF itself.
+
+The complete converter API is listed in [InvoiceSuitePdfAConverter](https://github.com/horstoeko/invoicesuite/wiki/Class-InvoiceSuitePdfAConverter).
 
 # Related documentation
 

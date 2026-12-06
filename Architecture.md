@@ -46,6 +46,8 @@ That separation allows application code to work with the same central classes re
 - Peppol BIS Billing 3.0
 - Peppol BIS Self-Billing 3.0
 - Peppol PINT-EU Billing
+- Dutch NLCIUS / SI-UBL 2.0
+- Austrian CIUS-AT-GOV
 - CTC-FR EXTENDED in CII and UBL syntax
 - FatturaPA
 - ...
@@ -393,6 +395,14 @@ In the current codebase, the provider architecture is grouped around a few impor
   - `zffxextendedctcfr` in CII syntax
   - `ctcfrublinvoice` in UBL Invoice syntax
   - `ctcfrublcreditnote` in UBL CreditNote syntax
+
+- **Dutch NLCIUS / SI-UBL 2.0**
+  - `peppol30ciusnlinvoice`
+  - `peppol30ciusnlcreditnote`
+
+- **Austrian CIUS-AT-GOV**
+  - `peppol30ciusatinvoice`
+  - `peppol30ciusatcreditnote`
 
 - **FatturaPA**
   - `fatturapa`

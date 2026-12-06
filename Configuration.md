@@ -333,6 +333,8 @@ This applies to:
   - Peppol BIS Billing 3.0
   - Peppol BIS Self-Billing 3.0
   - Peppol PINT-EU Billing
+  - Dutch NLCIUS / SI-UBL 2.0
+  - Austrian CIUS-AT-GOV
   - CTC-FR UBL
 - **XRechnung**
   - `xrechnungcii` through the CII/ZUGFeRD path

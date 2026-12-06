@@ -30,10 +30,9 @@ _Returns the content type of the (invoice) document_
 #### Signature
 
 ```php
-public function getContentType(): \InvoiceSuiteContentType
+public function getContentType(): \horstoeko\invoicesuite\utils\InvoiceSuiteContentType
 {
 }
-
 ```
 
 #### Returns
