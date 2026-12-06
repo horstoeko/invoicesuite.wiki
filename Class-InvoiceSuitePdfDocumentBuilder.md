@@ -280,9 +280,10 @@ _Get the relationship type of the attached invoice document_
 #### Signature
 
 ```php
-public function getDocumentRelationshipType(): \horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAttachmentRelationship
+public function getDocumentRelationshipType(): \InvoiceSuitePdfAttachmentRelationship
 {
 }
+
 ```
 
 #### Returns
@@ -324,9 +325,10 @@ _Set the type of relationship for the XML attachment to "Data"_
 #### Signature
 
 ```php
-public function setDocumentRelationshipTypeToData()
+public function setDocumentRelationshipTypeToData(): static
 {
 }
+
 ```
 
 #### Returns
@@ -342,9 +344,10 @@ _Set the type of relationship for the XML attachment to "Alternative"_
 #### Signature
 
 ```php
-public function setDocumentRelationshipTypeToAlternative()
+public function setDocumentRelationshipTypeToAlternative(): static
 {
 }
+
 ```
 
 #### Returns
@@ -360,9 +363,10 @@ _Set the type of relationship for the XML attachment to "Source"_
 #### Signature
 
 ```php
-public function setDocumentRelationshipTypeToSource()
+public function setDocumentRelationshipTypeToSource(): static
 {
 }
+
 ```
 
 #### Returns
@@ -373,14 +377,15 @@ Returns a value of type __static__
 
 #### Summary
 
-_Returns the configured InvoiceSuitePdfAConformanceLevel enum case. Its value property contains "A", "B" or "U"._
+_Returns the PDF/A Conformance Level. This will return "A", "B" or "U"_
 
 #### Signature
 
 ```php
-public function getPdfAConformanceLevel(): \horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel
+public function getPdfAConformanceLevel(): \InvoiceSuitePdfAConformanceLevel
 {
 }
+
 ```
 
 #### Returns
@@ -837,9 +842,10 @@ _Get the callback for metainformation_
 #### Signature
 
 ```php
-public function getMetaInformationCallback(): ?callable
+public function getMetaInformationCallback(): null|callable
 {
 }
+
 ```
 
 #### Returns
@@ -960,9 +966,10 @@ _Returns the requested format provider_
 #### Signature
 
 ```php
-public function getCurrentDocumentFormatProvider(): ?\horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider
+public function getCurrentDocumentFormatProvider(): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 
 #### Returns
@@ -1047,9 +1054,10 @@ _Returns the parameter value for the request parameter for the requested format 
 #### Signature
 
 ```php
-public function getCurrentDocumentFormatProviderParameterValue(string $parameterName, $defaultValue)
+public function getCurrentDocumentFormatProviderParameterValue(string $parameterName, mixed $defaultValue): mixed
 {
 }
+
 ```
 #### Parameters
 
@@ -1192,9 +1200,12 @@ _Find a format provider by it's id_
 #### Signature
 
 ```php
-public function findDocumentFormatProviderByUniqueId(string $formatProviderUniqueId)
+public function findDocumentFormatProviderByUniqueId(
+  string $formatProviderUniqueId,
+): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 #### Parameters
 
@@ -1215,9 +1226,12 @@ _Find a format provider by it's id. When no provider for the given unique id was
 #### Signature
 
 ```php
-public function findDocumentFormatProviderByUniqueIdOrFail(string $formatProviderUniqueId)
+public function findDocumentFormatProviderByUniqueIdOrFail(
+  string $formatProviderUniqueId,
+): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 #### Parameters
 

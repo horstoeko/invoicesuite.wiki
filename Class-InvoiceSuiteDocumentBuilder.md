@@ -13,9 +13,10 @@ _Dynamically pass missing methods to the builder provided by format provider_
 #### Signature
 
 ```php
-public function __call($method, $parameters)
+public function __call(mixed $method, mixed $parameters): mixed
 {
 }
+
 ```
 #### Parameters
 
@@ -100,9 +101,10 @@ _Copy Builder to a Reader instance_
 #### Signature
 
 ```php
-public function copyToReader(): \horstoeko\invoicesuite\InvoiceSuiteDocumentReader
+public function copyToReader(): \InvoiceSuiteDocumentReader
 {
 }
+
 ```
 
 #### Returns
@@ -13183,9 +13185,10 @@ _Returns the requested format provider_
 #### Signature
 
 ```php
-public function getCurrentDocumentFormatProvider(): ?\horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider
+public function getCurrentDocumentFormatProvider(): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 
 #### Returns
@@ -13270,9 +13273,10 @@ _Returns the parameter value for the request parameter for the requested format 
 #### Signature
 
 ```php
-public function getCurrentDocumentFormatProviderParameterValue(string $parameterName, $defaultValue)
+public function getCurrentDocumentFormatProviderParameterValue(string $parameterName, mixed $defaultValue): mixed
 {
 }
+
 ```
 #### Parameters
 
@@ -13415,9 +13419,12 @@ _Find a format provider by it's id_
 #### Signature
 
 ```php
-public function findDocumentFormatProviderByUniqueId(string $formatProviderUniqueId)
+public function findDocumentFormatProviderByUniqueId(
+  string $formatProviderUniqueId,
+): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 #### Parameters
 
@@ -13438,9 +13445,12 @@ _Find a format provider by it's id. When no provider for the given unique id was
 #### Signature
 
 ```php
-public function findDocumentFormatProviderByUniqueIdOrFail(string $formatProviderUniqueId)
+public function findDocumentFormatProviderByUniqueIdOrFail(
+  string $formatProviderUniqueId,
+): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 #### Parameters
 

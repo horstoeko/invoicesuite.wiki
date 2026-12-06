@@ -80,9 +80,10 @@ _Returns the document reader_
 #### Signature
 
 ```php
-public function getDocumentReader(): \horstoeko\invoicesuite\InvoiceSuiteDocumentReader
+public function getDocumentReader(): \InvoiceSuiteDocumentReader
 {
 }
+
 ```
 
 #### Returns
@@ -98,9 +99,10 @@ _Get the invoice document attachment_
 #### Signature
 
 ```php
-public function getInvoiceDocumentAttachment(): ?\horstoeko\invoicesuite\pdfs\extractor\InvoiceSuitePdfExtractorAttachment
+public function getInvoiceDocumentAttachment(): null|\InvoiceSuitePdfExtractorAttachment
 {
 }
+
 ```
 
 #### Returns
@@ -173,9 +175,10 @@ _Returns the requested format provider_
 #### Signature
 
 ```php
-public function getCurrentDocumentFormatProvider(): ?\horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider
+public function getCurrentDocumentFormatProvider(): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 
 #### Returns
@@ -260,9 +263,10 @@ _Returns the parameter value for the request parameter for the requested format 
 #### Signature
 
 ```php
-public function getCurrentDocumentFormatProviderParameterValue(string $parameterName, $defaultValue)
+public function getCurrentDocumentFormatProviderParameterValue(string $parameterName, mixed $defaultValue): mixed
 {
 }
+
 ```
 #### Parameters
 
@@ -405,9 +409,12 @@ _Find a format provider by it's id_
 #### Signature
 
 ```php
-public function findDocumentFormatProviderByUniqueId(string $formatProviderUniqueId)
+public function findDocumentFormatProviderByUniqueId(
+  string $formatProviderUniqueId,
+): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 #### Parameters
 
@@ -428,9 +435,12 @@ _Find a format provider by it's id. When no provider for the given unique id was
 #### Signature
 
 ```php
-public function findDocumentFormatProviderByUniqueIdOrFail(string $formatProviderUniqueId)
+public function findDocumentFormatProviderByUniqueIdOrFail(
+  string $formatProviderUniqueId,
+): null|\InvoiceSuiteAbstractDocumentFormatProvider
 {
 }
+
 ```
 #### Parameters
 
