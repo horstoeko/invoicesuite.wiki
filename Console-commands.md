@@ -33,7 +33,7 @@ They cover these workflows:
 - exporting embedded and additional attachments from a hybrid PDF invoice document
 - validating XML invoice documents with XSD, KoSIT, and/or Docuflair
 - rendering XML or JSON invoice documents as PDF or HTML
-- clearing and rebuilding InvoiceSuite cache files
+- clearing and rebuilding InvoiceSuite class finder cache files
 
 The console layer uses the same provider-based architecture as the PHP API. This means provider detection, reader creation, builder creation, validation support, and PDF support all depend on the providers available to InvoiceSuite.
 
@@ -85,7 +85,9 @@ vendor/bin/invoicesuite invoicesuite:providers:list \
 
 Supplied namespaces replace the configured list. Keep `horstoeko\invoicesuite` when built-in providers and validators should remain available, and supply these options on each CLI invocation that needs the external namespace. In application PHP code, use `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()` to extend the current list instead. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for PHP configuration and resetting the default.
 
-Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work.
+Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work. It overrides only the JMS serializer cache directory, not the common cache root or the class finder cache directory.
+
+`InvoiceSuiteSettings::setCacheRootDirectory()` and `setClassFinderCacheDirectory()` are PHP configuration methods; there are no corresponding CLI options. Settings are process-local. A standalone console invocation does not inherit directory settings from an application bootstrap in another PHP process. Unless configured within the console process itself, the class finder cache uses `<system temporary directory>/invoicesuite/cache/classfinder`. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) for the resolution rules.
 
 | Option | Available for |
 |:--|:--|
@@ -103,7 +105,7 @@ Commands that initialize a reader or visualizer can also set the JMS serializer 
 | `invoicesuite:pdfattachmentsexport` | Exports attachments from a hybrid PDF invoice document. |
 | `invoicesuite:validate` | Validates XML invoices or the embedded invoice XML from PDF documents with XSD, KoSIT, and/or Docuflair. |
 | `invoicesuite:visualize` | Visualizes an XML or JSON invoice document as PDF or HTML. |
-| `invoicesuite:cache:clear` | Clears InvoiceSuite cache files. |
+| `invoicesuite:cache:clear` | Clears InvoiceSuite class finder cache files. |
 | `invoicesuite:cache:rebuild` | Rebuilds InvoiceSuite class finder cache files. |
 
 # `invoicesuite:providers:list`
@@ -790,9 +792,9 @@ vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf -
 
 # `invoicesuite:cache:clear`
 
-Clears InvoiceSuite cache files.
+Clears InvoiceSuite class finder cache files.
 
-This command is useful after adding, removing, or changing custom providers when you want to refresh InvoiceSuite's cached class discovery data manually.
+This command is useful after adding, removing, or changing custom providers when you want to refresh InvoiceSuite's cached class discovery data manually. It removes readable `*.cache` files from the class finder cache directory resolved in the console process. It does not clear the JMS serializer cache or cache files in other directories.
 
 ## Usage
 
@@ -810,7 +812,7 @@ This command has no command-specific options.
 
 ## Examples
 
-Clear InvoiceSuite cache files:
+Clear InvoiceSuite class finder cache files:
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:cache:clear
@@ -820,7 +822,7 @@ vendor/bin/invoicesuite invoicesuite:cache:clear
 
 Rebuilds InvoiceSuite class finder cache files.
 
-The command first clears the existing InvoiceSuite cache files. Afterwards, it resolves all available document format providers and writes a fresh class finder cache file.
+The command first clears the existing class finder cache files in the resolved directory. Afterwards, it resolves document format providers within the configured discovery namespaces and writes a fresh class finder cache file. It does not prebuild validator discovery cache entries.
 
 This command is useful after adding, removing, or changing custom providers when you want to make sure the provider discovery cache is recreated immediately.
 
@@ -844,7 +846,7 @@ This command has no command-specific arguments.
 
 ## Examples
 
-Rebuild InvoiceSuite cache files:
+Rebuild InvoiceSuite class finder cache files:
 
 ```sh
 vendor/bin/invoicesuite invoicesuite:cache:rebuild
@@ -861,7 +863,7 @@ The console commands are thin command-line entry points around the same core API
 - `invoicesuite:pdfattachmentsexport` exports invoice and additional attachments from a hybrid PDF invoice document.
 - `invoicesuite:validate` runs XSD, KoSIT, and/or Docuflair validation.
 - `invoicesuite:visualize` creates human-readable PDF or HTML output from an electronic invoice document.
-- `invoicesuite:cache:clear` clears InvoiceSuite cache files.
+- `invoicesuite:cache:clear` clears InvoiceSuite class finder cache files.
 - `invoicesuite:cache:rebuild` clears and rebuilds InvoiceSuite class finder cache files.
 
 For application code, the PHP API remains the primary integration point. The console commands are useful for manual checks, automation, CI jobs, and development workflows around the supported providers and document formats.

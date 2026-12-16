@@ -361,7 +361,9 @@ ZugferdSettings::setMeasureDecimals(3);
 ZugferdSettings::setUnitAmountDecimals(6);
 ZugferdSettings::setDecimalSeparator('.');
 ZugferdSettings::setThousandsSeparator('');
+ZugferdSettings::setCacheRootDirectory(__DIR__ . '/cache/invoicesuite');
 ZugferdSettings::setSerializerCacheDirectory(__DIR__ . '/cache/jms');
+ZugferdSettings::setClassFinderCacheDirectory(__DIR__ . '/cache/classfinder');
 ```
 
 This is useful when you want to keep the old configuration style even though the implementation is already based on `InvoiceSuiteSettings`.
@@ -372,12 +374,40 @@ The settings facade still exposes:
 - decimal and thousands separators
 - special decimal overrides for XML node paths
 - unit amount precision helper
+- common cache root directory
 - serializer cache directory
+- class finder cache directory
 - PDF parser configuration through `setPdfParserConfig()` / `getPdfParserConfig()`
 - compatibility path helpers for assets, YAML, schema, schematron, and XSLT locations
 - ICC profile and XMP metadata filenames
 
 That makes it suitable for legacy bootstrap code and legacy helper functions that still expect a `ZugferdSettings` class.
+
+All three cache directory settings are available through the legacy facade:
+
+| Setting | Setter | Getter | Check |
+|:--|:--|:--|:--|
+| Common cache root | `setCacheRootDirectory(string $cacheRootDirectory)` | `getCacheRootDirectory()` | `hasCacheRootDirectory()` |
+| JMS serializer cache | `setSerializerCacheDirectory(string $serializerCacheDirectory)` | `getSerializerCacheDirectory()` | `hasSerializerCacheDirectory()` |
+| Class finder cache | `setClassFinderCacheDirectory(string $classFinderCacheDirectory)` | `getClassFinderCacheDirectory()` | `hasClassFinderCacheDirectory()` |
+
+The setters and getters delegate to the corresponding methods of `InvoiceSuiteSettings`. Both settings classes share the same configuration in the current PHP process. There is no separate legacy cache configuration.
+
+When only the common root is configured, the JMS serializer uses its `jms` subdirectory and the class finder uses its `classfinder` subdirectory. An explicitly configured serializer or class finder directory overrides the common root for that cache only. In the bootstrap example above, both cache-specific directories are explicitly configured and therefore take precedence over `cache/invoicesuite`.
+
+The getters return the configured values, not the resolved cache paths. The `has...()` methods indicate whether a non-empty, non-whitespace value is configured; they do not check whether the directory exists or is writable. Pass an empty string to the corresponding setter to restore its fallback behavior. This does not disable caching.
+
+For example, to configure only the common root and use its default subdirectories, including when cache-specific overrides were previously configured:
+
+```php
+use horstoeko\zugferd\ZugferdSettings;
+
+ZugferdSettings::setCacheRootDirectory(__DIR__ . '/cache/invoicesuite');
+ZugferdSettings::setSerializerCacheDirectory('');
+ZugferdSettings::setClassFinderCacheDirectory('');
+```
+
+Configure the cache directories during application bootstrap, before creating readers, builders or composite validators. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) for the default locations, resolution rules and helpers for inspecting the effective directories.
 
 At the same time, the same general limitation as in native InvoiceSuite still applies:
 

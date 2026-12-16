@@ -200,7 +200,9 @@ Replace the example namespace with your provider namespace. For several namespac
 
 If the provider does not appear, check both its Composer class-map entry and the configured discovery namespaces. A class that is only available through a PSR-4 lookup is not enumerated by the ClassFinder.
 
-`InvoiceSuiteClassFinder` also caches subclass lookups. Clearing the cache after autoload changes avoids confusing old results:
+`InvoiceSuiteClassFinder` also caches subclass lookups in memory and on disk. Clearing the file-based cache after autoload changes avoids confusing old results. By default, the file-based cache uses the `classfinder` subdirectory of the common cache root. Configure `InvoiceSuiteSettings::setCacheRootDirectory()` or `setClassFinderCacheDirectory()` before discovery if your application needs a different location. See [Class finder cache directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#class-finder-cache-directory) for details.
+
+For the default cache location, use:
 
 ```bash
 vendor/bin/invoicesuite invoicesuite:cache:clear
@@ -219,7 +221,7 @@ A project can also wire cache clearing into Composer:
 }
 ```
 
-Then `composer dump-autoload` also clears the InvoiceSuite class finder cache.
+Then `composer dump-autoload` also clears the InvoiceSuite class finder cache resolved in the Composer process. If your application configures a custom cache location, ensure the same setting is applied in the process that clears the cache. Neither this helper nor the cache commands clears the JMS serializer cache.
 
 # Step 2: Start with the provider scaffold
 
@@ -1192,7 +1194,7 @@ vendor/bin/invoicesuite invoicesuite:cache:rebuild --discovery-namespace='horsto
 vendor/bin/invoicesuite invoicesuite:providers:list --discovery-namespace='horstoeko\invoicesuite' --discovery-namespace='MyCompany\InvoiceSuiteExtensions'
 ```
 
-Replace the example namespace with your provider namespace. Each CLI invocation needs its own options. In the application, configure discovery as shown in Step 1 before testing the provider through the public facade classes.
+Replace the example namespace with your provider namespace. Each CLI invocation needs its own options. These commands do not inherit custom cache directory settings from a separate application process. In the application, configure discovery and any custom cache directories as shown in Step 1 before testing the provider through the public facade classes.
 
 For building:
 

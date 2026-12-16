@@ -533,6 +533,8 @@ The current implementation does not convert the API's `warningCount` into Invoic
 
 Discovery uses `InvoiceSuiteSettings::getDiscoveryNamespaces()`, which defaults to `['horstoeko\invoicesuite']`. Add external validator namespaces with `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()` before creating the composite validator. Both methods preserve the current namespace list; `setDiscoveryNamespaces()` replaces it. To refresh an existing instance after changing the namespace list, call `init()`. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces).
 
+Validator discovery uses the same class finder cache as provider discovery. Configure `InvoiceSuiteSettings::setCacheRootDirectory()` or `setClassFinderCacheDirectory()` before creating the composite validator if a different cache directory is needed. See [Class finder cache directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#class-finder-cache-directory).
+
 All discovered validators are enabled by default. Their individual requirements still apply, including Java for local KoSIT validation and an API key for Docuflair. Disable validators that are not part of the intended validation run.
 
 The following example uses only XSD validation with an explicit local schema:

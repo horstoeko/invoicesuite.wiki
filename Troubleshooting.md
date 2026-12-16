@@ -108,7 +108,22 @@ If a setting appears to have no effect, check these points:
 - Is the setting applied before the document is generated?
 - Does the selected provider use this setting?
 - Are you inspecting newly generated output rather than an old file?
-- Is serializer cache data involved in the current runtime environment?
+- Are the cache settings applied before reader, builder or validator initialization?
+- Are the resolved cache directories readable and writable by the PHP process?
+- Does an explicit serializer or class finder cache directory override the common cache root?
+
+To inspect the effective cache directories, including fallback paths, use:
+
+```php
+use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
+
+$serializerCacheDirectory = InvoiceSuiteCacheUtils::getSerializerCacheDirectory();
+$classFinderCacheDirectory = InvoiceSuiteCacheUtils::getClassFinderCacheDirectory();
+```
+
+An empty value returned by an `InvoiceSuiteSettings` cache directory getter means no explicit override is configured; it does not disable caching. If a custom provider or validator is missing, verify that cache clearing targets the same class finder directory as the application. The console commands operate on the directory resolved in their own PHP process and do not clear JMS serializer cache data. In a long-running PHP process, also consider the in-memory discovery results and already registered providers or validators.
+
+See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) and [Class finder cache directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#class-finder-cache-directory) for configuration details.
 
 When in doubt, create a small isolated example that generates fresh structured invoice content into a new file and compare only that output.
 
