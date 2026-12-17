@@ -288,6 +288,8 @@ InvoiceSuiteSettings::setVisualizerCacheDirectory(__DIR__ . '/cache/visualizer')
 
 This setting controls the `tempDir` passed to mPDF for PDF visualization. Without an explicit override, it uses the `visualizer` subdirectory of the resolved cache root. mPDF manages its own subdirectories within that directory. The pre-init callback can override `tempDir` for the PDF engine. See [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization#visualizer-cache-directory).
 
+The same cache configuration methods are also available through `ZugferdSettings`. Both settings classes share the configured values. See [Legacy support](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support#configuration-and-settings).
+
 ## Provider discovery namespaces
 
 `getDiscoveryNamespaces()` returns the configured namespace prefixes. By default, discovery is restricted to `horstoeko\invoicesuite`, which keeps unrelated application and dependency classes out of the scan.
