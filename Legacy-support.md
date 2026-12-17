@@ -375,6 +375,7 @@ The settings facade still exposes:
 - common cache root directory
 - serializer cache directory
 - class finder cache directory
+- visualizer cache directory
 - PDF parser configuration through `setPdfParserConfig()` / `getPdfParserConfig()`
 - compatibility path helpers for assets, YAML, schema, schematron, and XSLT locations
 - ICC profile and XMP metadata filenames
@@ -388,8 +389,9 @@ The legacy cache configuration provides the following methods:
 | Common cache root | `setCacheRootDirectory()` | `getCacheRootDirectory()` | `hasCacheRootDirectory()` |
 | JMS serializer | `setSerializerCacheDirectory()` | `getSerializerCacheDirectory()` | `hasSerializerCacheDirectory()` |
 | Class finder | `setClassFinderCacheDirectory()` | `getClassFinderCacheDirectory()` | `hasClassFinderCacheDirectory()` |
+| Visualizer | `setVisualizerCacheDirectory()` | `getVisualizerCacheDirectory()` | `hasVisualizerCacheDirectory()` |
 
-Both settings classes share the same configured values. The same defaults, override rules and empty-string fallback behavior apply. The common root also controls the visualizer fallback directory; an individual visualizer override is available only through `InvoiceSuiteSettings::setVisualizerCacheDirectory()`. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory).
+Both settings classes share the same configured values. The same defaults, override rules and empty-string fallback behavior apply. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory).
 
 At the same time, the same general limitation as in native InvoiceSuite still applies:
 
