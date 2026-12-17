@@ -14,6 +14,7 @@
   - [Cache root directory](#cache-root-directory)
   - [Serializer cache directory](#serializer-cache-directory)
   - [Class finder cache directory](#class-finder-cache-directory)
+  - [Visualizer cache directory](#visualizer-cache-directory)
   - [Provider discovery namespaces](#provider-discovery-namespaces)
   - [PDF parser configuration](#pdf-parser-configuration)
   - [Package path helpers](#package-path-helpers)
@@ -33,7 +34,7 @@ InvoiceSuite exposes a central configuration class named `InvoiceSuiteSettings`.
 
 This class provides **global, static settings** for numeric formatting, cache directories, discovery namespaces and optional PDF parser configuration.
 
-Numeric formatting support depends on the active provider and its serializer handlers. The shared reader and builder infrastructure uses the cache-directory and discovery settings across provider families.
+Numeric formatting support depends on the active provider and its serializer handlers. The shared reader and builder infrastructure uses the serializer-cache and discovery settings across provider families.
 
 # Configuration model
 
@@ -68,6 +69,7 @@ Out of the box, the class defines these defaults:
 - cache root directory: empty string
 - serializer cache directory: empty string
 - class finder cache directory: empty string
+- visualizer cache directory: empty string
 - discovery namespaces: `['horstoeko\invoicesuite']`
 - PDF parser configuration: `null`
 
@@ -208,13 +210,11 @@ That is often exactly what you want for invoices with:
 
 ## Cache root directory
 
-The common root directory for InvoiceSuite caches is controlled through:
+The common root directory for the InvoiceSuite caches is controlled through:
 
 - `setCacheRootDirectory(string $cacheRootDirectory)`
 - `getCacheRootDirectory()`
 - `hasCacheRootDirectory()`
-
-Use this setting to relocate both the JMS serializer cache and the class finder cache without configuring each directory separately:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
@@ -222,20 +222,17 @@ use horstoeko\invoicesuite\InvoiceSuiteSettings;
 InvoiceSuiteSettings::setCacheRootDirectory(__DIR__ . '/var/cache/invoicesuite');
 ```
 
-The default cache root is `<system temporary directory>/invoicesuite/cache`. The two cache directories are resolved independently:
+Without an explicit root, InvoiceSuite uses `<system temporary directory>/invoicesuite/cache`, also when running from a PHAR.
 
-| Cache | Default directory | Directory with a custom cache root | Explicit override |
-|:--|:--|:--|:--|
-| JMS serializer | `<system temporary directory>/invoicesuite/cache/jms` | `<cache root>/jms` | `setSerializerCacheDirectory()` |
-| Class finder | `<system temporary directory>/invoicesuite/cache/classfinder` | `<cache root>/classfinder` | `setClassFinderCacheDirectory()` |
+| Cache | Directory relative to the resolved root | Explicit override |
+|:--|:--|:--|
+| JMS serializer | `jms` | `setSerializerCacheDirectory()` |
+| Class finder | `classfinder` | `setClassFinderCacheDirectory()` |
+| Visualizer | `visualizer` | `setVisualizerCacheDirectory()` |
 
-An explicit cache-specific directory takes precedence over the common root. It is used directly, without appending `jms` or `classfinder`. Changing the common root does not replace an existing explicit override.
+Each explicit override takes precedence over the common root for that cache only and is used directly. All four getters return the configured values, not the resolved paths. The `has...()` methods check whether a non-empty, non-whitespace value is configured, not whether the directory exists or is writable. Pass an empty string to the corresponding setter to restore its fallback behavior; this does not disable caching.
 
-All three settings default to an empty string. Their getters return the configured values, not the resolved paths. Their `has...()` methods indicate whether a non-empty, non-whitespace value is configured; they do not check whether the directory exists or is writable. Pass an empty string to the corresponding setter to restore its fallback behavior. An empty value does not disable caching.
-
-The same resolution rules apply when InvoiceSuite runs from a PHAR. Configure the directories during application bootstrap, before creating readers, builders or composite validators. Choose directories that the PHP process can create if necessary and read and write afterwards. Changing the settings does not move or delete existing cache files.
-
-Applications using the legacy `horstoeko\zugferd` namespace can configure all three cache directories through `ZugferdSettings` using the same setter, getter and `has...()` methods. Both settings classes share the same underlying values and follow the same resolution rules. See [Configuration and settings in the legacy support guide](https://github.com/horstoeko/invoicesuite/wiki/Legacy-support#configuration-and-settings) for examples.
+Configure the directories during application bootstrap, before reader, builder or validator initialization or PDF visualization. The PHP process must be able to create and write to the required directories. Changing the settings does not move or delete existing cache files.
 
 ## Serializer cache directory
 
@@ -253,25 +250,7 @@ use horstoeko\invoicesuite\InvoiceSuiteSettings;
 InvoiceSuiteSettings::setSerializerCacheDirectory(__DIR__ . '/cache/jms');
 ```
 
-This setting affects the internal JMS serializer that InvoiceSuite builds in the abstract reader and builder classes.
-
-The settings getter is useful if your application wants to inspect the explicit override:
-
-```php
-if (InvoiceSuiteSettings::hasSerializerCacheDirectory()) {
-    $serializerCacheDirectory = InvoiceSuiteSettings::getSerializerCacheDirectory();
-}
-```
-
-Without an explicit override, the serializer cache uses the `jms` subdirectory of the resolved cache root. The serializer setting does not change the class finder cache directory. Configure it before creating readers or builders, because the directory is applied when their serializer is initialized.
-
-To inspect the effective directory, including any fallback, use:
-
-```php
-use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
-
-$serializerCacheDirectory = InvoiceSuiteCacheUtils::getSerializerCacheDirectory();
-```
+This setting affects the internal JMS serializer that InvoiceSuite builds in the abstract reader and builder classes. Without an explicit override, it uses the `jms` subdirectory of the resolved cache root.
 
 ## Class finder cache directory
 
@@ -281,7 +260,7 @@ The class finder cache configuration is controlled through:
 - `getClassFinderCacheDirectory()`
 - `hasClassFinderCacheDirectory()`
 
-This setting controls the file-based cache used by `InvoiceSuiteClassFinder` for class discovery, including document format providers and composite validators. It does not configure the JMS serializer cache.
+Example:
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
@@ -289,17 +268,25 @@ use horstoeko\invoicesuite\InvoiceSuiteSettings;
 InvoiceSuiteSettings::setClassFinderCacheDirectory(__DIR__ . '/cache/classfinder');
 ```
 
-Without an explicit override, the class finder cache uses the `classfinder` subdirectory of the resolved cache root. To inspect the effective directory, use:
+This setting affects the file-based class discovery cache for providers and validators. Without an explicit override, it uses the `classfinder` subdirectory of the resolved cache root. Changing the directory does not reset in-memory discovery results.
+
+## Visualizer cache directory
+
+The visualizer cache configuration is controlled through:
+
+- `setVisualizerCacheDirectory(string $visualizerCacheDirectory)`
+- `getVisualizerCacheDirectory()`
+- `hasVisualizerCacheDirectory()`
+
+Example:
 
 ```php
-use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 
-$classFinderCacheDirectory = InvoiceSuiteCacheUtils::getClassFinderCacheDirectory();
+InvoiceSuiteSettings::setVisualizerCacheDirectory(__DIR__ . '/cache/visualizer');
 ```
 
-The class finder also caches subclass lookups in memory. Changing the cache directory does not reset those results. Configure the directory before discovery starts. `InvoiceSuiteClassFinder::clearCache()` removes readable `*.cache` files from the currently resolved class finder cache directory; it does not clear the JMS serializer cache or the in-memory results. `InvoiceSuiteClassFinder::factory()->init()` resets the in-memory lookup results and reloads the Composer class map.
-
-The console cache commands use the class finder cache directory resolved in their own PHP process. See [Console commands](https://github.com/horstoeko/invoicesuite/wiki/Console-commands#invoicesuite-settings-options) for the distinction between PHP settings and CLI options.
+This setting controls the `tempDir` passed to mPDF for PDF visualization. Without an explicit override, it uses the `visualizer` subdirectory of the resolved cache root. mPDF manages its own subdirectories within that directory. The pre-init callback can override `tempDir` for the PDF engine. See [Visualization](https://github.com/horstoeko/invoicesuite/wiki/Visualization#visualizer-cache-directory).
 
 ## Provider discovery namespaces
 
@@ -376,7 +363,7 @@ These methods are mainly useful in infrastructure code, debugging, testing, or e
 
 # How the settings are used internally
 
-Numeric formatting, serializer setup, class discovery and PDF attachment extraction consume their respective settings.
+Numeric formatting and serializer setup are two internal usage paths; provider discovery and PDF attachment extraction also consume their respective settings.
 
 First, supported serializer handlers read the numeric formatting settings when values are converted to their serialized string representation. This means the settings mainly affect **document generation**, for example when you call:
 
@@ -384,16 +371,13 @@ First, supported serializer handlers read the numeric formatting settings when v
 $documentContent = $builder->getContent();
 ```
 
-Second, the resolved serializer cache directory is used when InvoiceSuite initializes its internal JMS serializer in the abstract reader and builder base classes.
-
-Third, the resolved class finder cache directory is used for file-based subclass lookups and cache clearing.
+Second, the cache directories are resolved internally when setting up the JMS serializer, discovering classes or initializing the visualizer for PDF output.
 
 So in practice:
 
 - precision and separator settings influence generated invoice content where the active serializer handler supports them
 - serializer-cache settings influence serializer setup across readers and builders
-- class finder cache settings influence file-based provider and validator discovery
-- the common cache root provides the fallback location for both caches
+- class finder and visualizer cache settings control their respective runtime directories
 
 # Provider support and limitations
 
@@ -424,7 +408,7 @@ InvoiceSuiteSettings::setDecimalSeparator('.');
 InvoiceSuiteSettings::setUnitAmountDecimals(6);
 ```
 
-The cache directory settings are broader in scope because readers and builders across provider families use the same serializer setup and class discovery paths. Composite validator discovery also uses the class finder cache.
+The serializer cache directory is broader in scope because readers and builders across provider families use the same serializer setup path.
 
 # Practical usage patterns
 
@@ -444,7 +428,7 @@ InvoiceSuiteSettings::setMeasureDecimals(3);
 InvoiceSuiteSettings::setUnitAmountDecimals(6);
 InvoiceSuiteSettings::setDecimalSeparator('.');
 InvoiceSuiteSettings::setThousandsSeparator('');
-InvoiceSuiteSettings::setCacheRootDirectory(__DIR__ . '/var/cache/invoicesuite');
+InvoiceSuiteSettings::setCacheRootDirectory(__DIR__ . '/cache');
 ```
 
 Typical places for this are:
@@ -488,19 +472,18 @@ This is useful when a line such as `0.123456` must stay precise even though the 
 
 ## Example for serializer cache configuration
 
-In production environments, it can be useful to configure a common cache root and override the serializer cache directory independently.
+In production environments, it can be useful to define the serializer cache explicitly.
 
 ```php
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
-InvoiceSuiteSettings::setCacheRootDirectory(__DIR__ . '/var/cache/invoicesuite');
-InvoiceSuiteSettings::setSerializerCacheDirectory(__DIR__ . '/var/cache/serializer');
+InvoiceSuiteSettings::setSerializerCacheDirectory(__DIR__ . '/var/cache/invoicesuite');
 
 $reader = InvoiceSuiteDocumentReader::createFromContent($documentContent);
 ```
 
-In this example, the JMS serializer uses `var/cache/serializer`, while the class finder uses `var/cache/invoicesuite/classfinder`, both relative to the directory containing the bootstrap code. To override the class finder location as well, call `setClassFinderCacheDirectory()` before creating the reader. This keeps the cache locations predictable and easier to manage operationally.
+This keeps the cache location predictable and easier to manage operationally.
 
 # What `InvoiceSuiteSettings` does not do
 

@@ -14,6 +14,7 @@
 - [Customizing PDF generation](#customizing-pdf-generation)
   - [Paper size](#paper-size)
   - [Fonts](#fonts)
+  - [Visualizer cache directory](#visualizer-cache-directory)
   - [Pre-init callback](#pre-init-callback)
   - [Post-init callback](#post-init-callback)
 - [Using the built-in default template](#using-the-built-in-default-template)
@@ -418,6 +419,18 @@ $visualizer
 
 This is useful when your invoice template must use a corporate font or when you need font support beyond the default mPDF setup.
 
+## Visualizer cache directory
+
+By default, the visualizer uses `<system temporary directory>/invoicesuite/cache/visualizer` as the mPDF `tempDir`. Configure the common cache root or override the visualizer directory before rendering PDF output:
+
+```php
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
+
+InvoiceSuiteSettings::setVisualizerCacheDirectory(__DIR__ . '/cache/visualizer');
+```
+
+mPDF creates and manages its own subdirectories within this writable directory. See [Visualizer cache directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#visualizer-cache-directory) for the configuration rules.
+
 ## Pre-init callback
 
 The pre-init callback lets you change the mPDF configuration array **before** the mPDF instance is created.
@@ -436,7 +449,7 @@ $visualizer->setPdfPreInitCallback(
 );
 ```
 
-This is the right hook if you want to modify low-level mPDF options.
+This is the right hook if you want to modify low-level mPDF options, including overriding the resolved `tempDir`.
 
 ## Post-init callback
 

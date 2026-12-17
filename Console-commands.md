@@ -85,9 +85,7 @@ vendor/bin/invoicesuite invoicesuite:providers:list \
 
 Supplied namespaces replace the configured list. Keep `horstoeko\invoicesuite` when built-in providers and validators should remain available, and supply these options on each CLI invocation that needs the external namespace. In application PHP code, use `InvoiceSuiteSettings::addDiscoveryNamespace()` or `addDiscoveryNamespaces()` to extend the current list instead. See [Provider discovery namespaces](https://github.com/horstoeko/invoicesuite/wiki/Configuration#provider-discovery-namespaces) for PHP configuration and resetting the default.
 
-Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work. It overrides only the JMS serializer cache directory, not the common cache root or the class finder cache directory.
-
-`InvoiceSuiteSettings::setCacheRootDirectory()` and `setClassFinderCacheDirectory()` are PHP configuration methods; there are no corresponding CLI options. Settings are process-local. A standalone console invocation does not inherit directory settings from an application bootstrap in another PHP process. Unless configured within the console process itself, the class finder cache uses `<system temporary directory>/invoicesuite/cache/classfinder`. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) for the resolution rules.
+Commands that initialize a reader or visualizer can also set the JMS serializer cache directory with `-c` / `--cache-directory`. The value is passed to `InvoiceSuiteSettings::setSerializerCacheDirectory()` before the command performs its work. This option does not set the common cache root, class finder or visualizer cache directory. There are no separate CLI options for those settings; the commands use the configuration of their own PHP process, not that of a separate application process. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory).
 
 | Option | Available for |
 |:--|:--|
@@ -794,7 +792,7 @@ vendor/bin/invoicesuite invoicesuite:visualize invoice.xml invoice-preview.pdf -
 
 Clears InvoiceSuite class finder cache files.
 
-This command is useful after adding, removing, or changing custom providers when you want to refresh InvoiceSuite's cached class discovery data manually. It removes readable `*.cache` files from the class finder cache directory resolved in the console process. It does not clear the JMS serializer cache or cache files in other directories.
+This command is useful after adding, removing, or changing custom providers when you want to refresh InvoiceSuite's cached class discovery data manually.
 
 ## Usage
 
@@ -822,11 +820,11 @@ vendor/bin/invoicesuite invoicesuite:cache:clear
 
 Rebuilds InvoiceSuite class finder cache files.
 
-The command first clears the existing class finder cache files in the resolved directory. Afterwards, it resolves document format providers within the configured discovery namespaces and writes a fresh class finder cache file. It does not prebuild validator discovery cache entries.
+The command first clears the existing InvoiceSuite class finder cache files. Afterwards, it resolves all available document format providers and writes a fresh class finder cache file.
 
 This command is useful after adding, removing, or changing custom providers when you want to make sure the provider discovery cache is recreated immediately.
 
-The JMS serializer cache is still created by the serializer itself when invoice documents are read or written.
+Neither cache command clears the JMS serializer or visualizer cache. The JMS serializer cache is still created by the serializer itself when invoice documents are read or written.
 
 ## Usage
 

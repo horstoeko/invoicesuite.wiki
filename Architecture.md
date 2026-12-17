@@ -274,7 +274,7 @@ The general idea is:
 3. register them as available providers
 4. cache the result
 
-`InvoiceSuiteClassFinder` caches subclass lookups in memory and on disk. The file-based cache uses the `classfinder` subdirectory of the common cache root by default, or an explicit directory configured with `InvoiceSuiteSettings::setClassFinderCacheDirectory()`. `InvoiceSuiteSettings::setCacheRootDirectory()` changes the common root for both the class finder and JMS serializer caches unless a cache-specific override is configured. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) for the resolution rules.
+The file-based class finder cache uses the `classfinder` subdirectory of the common cache root unless an explicit directory is configured. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) for the shared cache configuration.
 
 Custom providers must therefore be present in Composer's class map. An explicit `autoload.classmap` entry in the application or provider package ensures this without requiring an optimized autoloader. A PSR-4 entry can autoload a known class, but does not by itself guarantee that it is listed in the class map.
 
