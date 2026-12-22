@@ -2344,6 +2344,548 @@ public function getDocumentBuyerCommunication(?string $newType, ?string $newUri)
 
 Returns a value of type __static__
 
+### getDocumentBuyerRequisitionerName
+
+#### Summary
+
+_Get the name of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerName(?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentBuyerRequisitionerDescription
+
+#### Summary
+
+_Get the description of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerDescription(?string $newDescription): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the buyer requisitioner party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentBuyerRequisitionerRoleCode
+
+#### Summary
+
+_Get the role code of the BuyerRequisitioner trade party._
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerId
+
+#### Summary
+
+_Go to the first ID of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerId
+
+#### Summary
+
+_Go to the next ID of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerId
+
+#### Summary
+
+_Get the ID of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerId(?string $newId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerGlobalId
+
+#### Summary
+
+_Go to the first global ID of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerGlobalId
+
+#### Summary
+
+_Go to the next global ID of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerGlobalId
+
+#### Summary
+
+_Get the Global ID of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerGlobalId(?string $newGlobalId, ?string $newGlobalIdType): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerTaxRegistration
+
+#### Summary
+
+_Go to the first Tax Registration of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerTaxRegistration
+
+#### Summary
+
+_Go to the next Tax Registration of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerTaxRegistration
+
+#### Summary
+
+_Get the Tax Registration of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerTaxRegistration(
+  ?string $newTaxRegistrationType,
+  ?string $newTaxRegistrationId,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerAddress
+
+#### Summary
+
+_Go to the first address of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerAddress
+
+#### Summary
+
+_Go to the next address of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerAddress
+
+#### Summary
+
+_Get the address of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerAddress(
+  ?string $newAddressLine1,
+  ?string $newAddressLine2,
+  ?string $newAddressLine3,
+  ?string $newPostcode,
+  ?string $newCity,
+  ?string $newCountryId,
+  ?string $newSubDivision,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerLegalOrganisation
+
+#### Summary
+
+_Go to the first the legal information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerLegalOrganisation
+
+#### Summary
+
+_Go to the next the legal information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerLegalOrganisation
+
+#### Summary
+
+_Get the legal information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerLegalOrganisation(
+  ?string $newType,
+  ?string $newId,
+  ?string $newName,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerContact
+
+#### Summary
+
+_Go to the first contact information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerContact
+
+#### Summary
+
+_Go to the next contact information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerContact
+
+#### Summary
+
+_Get the contact information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerContact(
+  ?string $newPersonName,
+  ?string $newDepartmentName,
+  ?string $newPhoneNumber,
+  ?string $newFaxNumber,
+  ?string $newEmailAddress,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentBuyerRequisitionerCommunication
+
+#### Summary
+
+_Go to the first communication information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentBuyerRequisitionerCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentBuyerRequisitionerCommunication
+
+#### Summary
+
+_Go to the next communication information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentBuyerRequisitionerCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentBuyerRequisitionerCommunication
+
+#### Summary
+
+_Get communication information of the buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentBuyerRequisitionerCommunication(?string $newType, ?string $newUri): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
+
+#### Returns
+
+Returns a value of type __static__
+
 ### getDocumentSellerTaxRepresentativeName
 
 #### Summary
@@ -11030,6 +11572,44 @@ public function getDocumentPositionNetPrice(
 
 Returns a value of type __static__
 
+### firstDocumentPositionNetPriceTax
+
+#### Summary
+
+_Go to the first position's net price included tax from latest position_
+
+#### Signature
+
+```php
+public function firstDocumentPositionNetPriceTax(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionNetPriceTax
+
+#### Summary
+
+_Go to the next position's net price included tax from latest position_
+
+#### Signature
+
+```php
+public function nextDocumentPositionNetPriceTax(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
 ### getDocumentPositionNetPriceTax
 
 #### Summary
@@ -11084,6 +11664,10 @@ public function getDocumentPositionQuantities(
   ?string $newPackageQuantityUnit,
   ?float $newPerPackageUnitQuantity,
   ?string $newPerPackageUnitQuantityUnit,
+  ?float $newRequestedQuantity,
+  ?string $newRequestedQuantityUnit,
+  ?float $newAgreedQuantity,
+  ?string $newAgreedQuantityUnit,
 ): static
 {
 }
@@ -11101,6 +11685,555 @@ public function getDocumentPositionQuantities(
 | newPackageQuantityUnit | string | :heavy_check_mark: | __BT-X-47-0, From EXTENDED__ Package quantity unit
 | newPerPackageUnitQuantity | float | :heavy_check_mark: | __BT-X-561, From EXTENDED__ Per Package unit quantity
 | newPerPackageUnitQuantityUnit | string | :heavy_check_mark: | __BT-X-561-0, From EXTENDED__ Per Package unit quantity unit
+| newRequestedQuantity | float | :heavy_check_mark: | Requested quantity
+| newRequestedQuantityUnit | string | :heavy_check_mark: | Requested quantity unit
+| newAgreedQuantity | float | :heavy_check_mark: | Agreed quantity
+| newAgreedQuantityUnit | string | :heavy_check_mark: | Agreed quantity unit
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentPositionBuyerRequisitionerName
+
+#### Summary
+
+_Get the name of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerName(?string $newName): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newName | string | :heavy_check_mark: | the full formal name under which the party is registered
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentPositionBuyerRequisitionerDescription
+
+#### Summary
+
+_Get the description of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerDescription(?string $newDescription): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newDescription | string | :heavy_check_mark: | Additional information about the position-level buyer requisitioner party
+
+#### Returns
+
+Returns a value of type __static__
+
+### getDocumentPositionBuyerRequisitionerRoleCode
+
+#### Summary
+
+_Get the role code of the PositionBuyerRequisitioner trade party._
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerRoleCode(?string $newRoleCode): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newRoleCode | string | :heavy_check_mark: | The role code (UNTDID 3035)
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerId
+
+#### Summary
+
+_Go to the first ID of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerId
+
+#### Summary
+
+_Go to the next ID of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerId
+
+#### Summary
+
+_Get the ID of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerId(?string $newId): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newId | string | :heavy_check_mark: | An identifier of the party. In many systems, identification is key information.
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerGlobalId
+
+#### Summary
+
+_Go to the first global ID of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerGlobalId
+
+#### Summary
+
+_Go to the next global ID of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerGlobalId(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerGlobalId
+
+#### Summary
+
+_Get the Global ID of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerGlobalId(
+  ?string $newGlobalId,
+  ?string $newGlobalIdType,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newGlobalId | string | :heavy_check_mark: | a global identifier of the party
+| newGlobalIdType | string | :heavy_check_mark: | type of the global identifier of the party
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerTaxRegistration
+
+#### Summary
+
+_Go to the first Tax Registration of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerTaxRegistration
+
+#### Summary
+
+_Go to the next Tax Registration of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerTaxRegistration(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerTaxRegistration
+
+#### Summary
+
+_Get the Tax Registration of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerTaxRegistration(
+  ?string $newTaxRegistrationType,
+  ?string $newTaxRegistrationId,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newTaxRegistrationType | string | :heavy_check_mark: | Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+| newTaxRegistrationId | string | :heavy_check_mark: | tax identification number
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerAddress
+
+#### Summary
+
+_Go to the first address of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerAddress
+
+#### Summary
+
+_Go to the next address of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerAddress(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerAddress
+
+#### Summary
+
+_Get the address of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerAddress(
+  ?string $newAddressLine1,
+  ?string $newAddressLine2,
+  ?string $newAddressLine3,
+  ?string $newPostcode,
+  ?string $newCity,
+  ?string $newCountryId,
+  ?string $newSubDivision,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newAddressLine1 | string | :heavy_check_mark: | The main line in the address. This is usually the street name and house number or the post office box.
+| newAddressLine2 | string | :heavy_check_mark: | Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newAddressLine3 | string | :heavy_check_mark: | Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+| newPostcode | string | :heavy_check_mark: | zip code of the city or municipality in which the party's address is located
+| newCity | string | :heavy_check_mark: | name of the city or municipality in which the party's address is located
+| newCountryId | string | :heavy_check_mark: | country in which the party's address is located
+| newSubDivision | string | :heavy_check_mark: | region or federal state in which the party's address is located
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerLegalOrganisation
+
+#### Summary
+
+_Go to the first the legal information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerLegalOrganisation
+
+#### Summary
+
+_Go to the next the legal information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerLegalOrganisation(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerLegalOrganisation
+
+#### Summary
+
+_Get the legal information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerLegalOrganisation(
+  ?string $newType,
+  ?string $newId,
+  ?string $newName,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | type of the identification number of the legal registration of the party
+| newId | string | :heavy_check_mark: | identification number of the legal registration of the party
+| newName | string | :heavy_check_mark: | name by which the party is known, if different from the party's name
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerContact
+
+#### Summary
+
+_Go to the first contact information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerContact
+
+#### Summary
+
+_Go to the next contact information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerContact(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerContact
+
+#### Summary
+
+_Get the contact information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerContact(
+  ?string $newPersonName,
+  ?string $newDepartmentName,
+  ?string $newPhoneNumber,
+  ?string $newFaxNumber,
+  ?string $newEmailAddress,
+): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newPersonName | string | :heavy_check_mark: | name of contact person or department or office for the contact point
+| newDepartmentName | string | :heavy_check_mark: | name of the department for the contact point
+| newPhoneNumber | string | :heavy_check_mark: | telephone number for the contact point
+| newFaxNumber | string | :heavy_check_mark: | fax number of the contact point
+| newEmailAddress | string | :heavy_check_mark: | E-Mail address of the contact point
+
+#### Returns
+
+Returns a value of type __static__
+
+### firstDocumentPositionBuyerRequisitionerCommunication
+
+#### Summary
+
+_Go to the first communication information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function firstDocumentPositionBuyerRequisitionerCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### nextDocumentPositionBuyerRequisitionerCommunication
+
+#### Summary
+
+_Go to the next communication information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function nextDocumentPositionBuyerRequisitionerCommunication(): bool
+{
+}
+
+```
+
+#### Returns
+
+Returns a value of type __bool__
+
+### getDocumentPositionBuyerRequisitionerCommunication
+
+#### Summary
+
+_Get communication information of the position-level buyer requisitioner party_
+
+#### Signature
+
+```php
+public function getDocumentPositionBuyerRequisitionerCommunication(?string $newType, ?string $newUri): static
+{
+}
+
+```
+#### Parameters
+
+| Name | Type | Allows Null | Description
+| :------ | :------ | :-----: | :------
+| newType | string | :heavy_check_mark: | the type for the party's electronic address
+| newUri | string | :heavy_check_mark: | the party's electronic address
 
 #### Returns
 
