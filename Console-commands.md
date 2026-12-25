@@ -531,7 +531,7 @@ vendor/bin/invoicesuite invoicesuite:validate [options] [--] <input-file>
 | `--kosit-keep-files` | - | none | `false` | Keeps KoSIT validator downloads and temporary files. |
 | `--kosit-remote-host` | - | required string | none | Remote KoSIT validator host. |
 | `--kosit-remote-port` | - | required integer | `0` | Remote KoSIT validator port. |
-| `--docuflair-base-url` | - | required string | none | Overrides the Docuflair API base URL. Without this option, the validator default `https://invoice.docuflair.com` is used. |
+| `--docuflair-base-url` | - | required string | none | Overrides the Docuflair API base URL (HTTPS only). Without this option, the validator default `https://invoice.docuflair.com` is used. |
 | `--docuflair-api-key` | - | required string | none | Sets the personal API key required for Docuflair validation. |
 | `--discovery-namespace` | `-N` | optional string, repeatable | none | Restricts provider discovery to the supplied namespace or namespaces. |
 

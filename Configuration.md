@@ -234,6 +234,8 @@ Each explicit override takes precedence over the common root for that cache only
 
 Configure the directories during application bootstrap, before reader, builder or validator initialization or PDF visualization. The PHP process must be able to create and write to the required directories. Changing the settings does not move or delete existing cache files.
 
+The InvoiceSuite directory utility uses permission mode `0700` by default on systems supporting Unix permissions. Existing directory permissions are not changed automatically. Use application-specific cache directories that are not writable by untrusted users, especially on shared systems.
+
 ## Serializer cache directory
 
 The serializer cache configuration is controlled through:

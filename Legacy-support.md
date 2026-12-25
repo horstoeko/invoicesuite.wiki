@@ -576,10 +576,14 @@ $validator = ZugferdKositValidator::fromZugferdDocument($document)
 
 $validator->validate();
 
-if ($validator->hasValidationErrors()) {
+if ($validator->hasProcessErrors()) {
+    print_r($validator->getProcessErrors());
+} elseif ($validator->hasValidationErrors()) {
     print_r($validator->getValidationErrors());
 }
 ```
+
+Process errors and document validation errors are reported separately. A successful validation requires both `hasNoProcessErrors()` and `hasNoValidationErrors()` to return `true`.
 
 This keeps the old validator-oriented usage style while delegating to the native `InvoiceSuiteKositDocumentValidator`.
 

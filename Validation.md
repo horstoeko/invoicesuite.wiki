@@ -379,7 +379,7 @@ This is useful if:
 - you want to centralize validator management
 - you want to control the validator version outside the PHP application
 
-In remote mode, the validator sends the XML document to the configured host by HTTP POST with content type `application/xml`.
+In remote mode, the validator sends the XML document to the configured host by HTTP POST with content type `application/xml`. Use a trusted or otherwise protected network, as the built-in remote connection uses unencrypted HTTP.
 
 A complete setup looks like this:
 
@@ -411,6 +411,16 @@ Configuration methods for the local KoSIT runtime, such as custom download URLs,
 - a remote port must be configured
 - the remote validator endpoint must be reachable
 
+The HTTP response is handled as follows:
+
+| HTTP status code | Handling |
+|:--|:--|
+| `200` | Processes the validation report. |
+| `406` | Reports a validation error (`ERROR`), even if no validation findings can be extracted from the response. |
+| All other HTTP status codes | Reports a technical failure (`INTERNALERROR`). |
+
+Connection failures are also reported as `INTERNALERROR` messages.
+
 ## Customizing the KoSIT setup
 
 The KoSIT validator offers several configuration methods that are useful in real projects. These options only make sense when KoSIT validation is executed **locally**. In **remote mode**, the PHP side does not control the remote validator installation, scenario package, working directory, or local cleanup behavior, so these settings are generally not relevant there.
@@ -425,7 +435,7 @@ You can change the base directory like this:
 $validator->setBaseDirectory(__DIR__ . '/var/kosit');
 ```
 
-This is useful if you want more control over temporary files or want to keep validator artifacts in a project-specific location.
+This is useful if you want more control over temporary files or want to keep validator artifacts in a project-specific location. Use a directory that is not writable by untrusted users, especially on shared systems.
 
 ### Change download URLs
 
@@ -487,7 +497,10 @@ Docuflair validation requires:
 - XML content that can be assigned to a registered InvoiceSuite provider
 - the PHP `curl` extension
 - a personal Docuflair API key
-- network access to the configured Docuflair base URL
+- network access to the configured Docuflair base URL via HTTPS
+- a server certificate trusted by the PHP/cURL runtime and matching the configured hostname
+
+The validator verifies the server certificate and hostname for both requests and does not follow HTTP redirects. TLS verification failures are reported as `INTERNALERROR` messages.
 
 Missing configuration, connectivity problems, HTTP/API failures, and invalid response data are reported as `INTERNALERROR` messages whenever the validator can convert the failure into a validation result.
 
@@ -506,7 +519,7 @@ $validator->validate();
 
 Keep the API key in your application's secret configuration and do not commit it to source control.
 
-For a compatible self-hosted endpoint or a different service base URL, call `setBaseUrl(...)`. A trailing slash is removed automatically:
+For a compatible self-hosted HTTPS endpoint or a different HTTPS service base URL, call `setBaseUrl(...)`. A trailing slash is removed automatically:
 
 ```php
 $validator = InvoiceSuiteDocuflairDocumentValidator::createFromContent($xmlContent)

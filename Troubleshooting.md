@@ -87,13 +87,14 @@ For local KoSIT validation, check these points:
 - Downloaded KoSIT artifacts are available locally.
 - The selected validation scenario matches the document type and syntax.
 
-For remote KoSIT validation, check host, port, URL path, TLS setup, firewall rules, and whether the remote service is reachable from the PHP runtime.
+For remote KoSIT validation, check host, port, firewall rules, and whether the remote service is reachable from the PHP runtime. The built-in remote connection uses HTTP; use a trusted or otherwise protected network.
 
 For Docuflair validation, check these points:
 
 - The PHP `curl` extension is enabled.
 - A non-empty personal API key was supplied with `setApiKey(...)` or `--docuflair-api-key`.
-- The configured base URL is valid and reachable from the PHP runtime.
+- The configured base URL uses HTTPS and is reachable from the PHP runtime.
+- The server certificate is trusted by PHP/cURL and matches the configured hostname.
 - The service accepts the uploaded XML document and returns valid JSON.
 - Uploading the invoice content to the external service is permitted by your security and privacy requirements.
 
@@ -110,7 +111,7 @@ If a setting appears to have no effect, check these points:
 - Are you inspecting newly generated output rather than an old file?
 - Are the cache settings applied before the relevant component is initialized?
 - Does an explicit cache directory override the common cache root?
-- Can the PHP process create and write to the resolved directories?
+- Does the PHP process have the permissions required to create, read and write the resolved cache directories?
 - Does the visualizer pre-init callback override `tempDir`?
 
 An empty cache getter value means that the fallback directory is used, not that caching is disabled. See [Cache root directory](https://github.com/horstoeko/invoicesuite/wiki/Configuration#cache-root-directory) for the effective locations. When clearing the class finder cache, make sure the command runs with the same cache configuration as the application. Neither cache command clears JMS serializer or visualizer cache data. In long-running processes, in-memory discovery results may also need to be refreshed.
